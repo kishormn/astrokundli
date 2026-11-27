@@ -417,9 +417,9 @@ function syncChartHighlights() {
   allRegions.forEach((el) => {
     const h = Number(el.dataset.house);
     const isLagna = h === 1;
-    let fill = isLagna ? '#FAF0E6' : '#FCFBF7';
-    if (state.hoveredHouse === h) fill = '#F5E6D3';
-    if (state.selectedHouse === h) fill = '#F3DFC8';
+    let fill = isLagna ? '#FFF3D9' : '#FFFDF8';
+    if (state.hoveredHouse === h) fill = '#FDE8BF';
+    if (state.selectedHouse === h) fill = '#FAD99C';
     el.setAttribute('fill', fill);
   });
 }

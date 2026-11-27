@@ -9,20 +9,20 @@ import { RASHIS, HOUSE_INFO } from './jyotish.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
-// Palette embedded into SVG so standalone exported SVG & PNG match the parchment UI
+// Palette embedded into SVG so standalone exported SVG & PNG match the Royal Observatory UI
 const THEME = {
-  bg: '#FCFBF7',
-  bgLagna: '#FAF0E6',
-  bgHover: '#F5E6D3',
-  bgActive: '#F3DFC8',
-  borderOuter: '#8B5A3C',
-  borderInner: '#B9926E',
-  borderSubtle: '#D9C6B2',
-  inkPrimary: '#2C221B',
-  inkMuted: '#7A6A5E',
-  accent: '#C64325',
-  gold: '#A67519',
-  rashiNum: '#8F6A48',
+  bg: '#FFFDF8',
+  bgLagna: '#FFF3D9',
+  bgHover: '#FDE8BF',
+  bgActive: '#FAD99C',
+  borderOuter: '#1C3B5A',
+  borderInner: '#5E7A94',
+  borderSubtle: '#D6C7B2',
+  inkPrimary: '#16283B',
+  inkMuted: '#5C6B7A',
+  accent: '#D9431F',
+  gold: '#D48A15',
+  rashiNum: '#1C6475',
 };
 
 /**
