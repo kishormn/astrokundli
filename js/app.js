@@ -149,11 +149,19 @@ const els = {
   chatClearBtn: document.getElementById('chat-clear-btn'),
 
   printModal: document.getElementById('print-modal'),
+  printModalTitle: document.getElementById('print-modal-title'),
   printModalContext: document.getElementById('print-modal-context'),
   printModalClose: document.getElementById('print-modal-close'),
   printModalCancel: document.getElementById('print-modal-cancel'),
+  printStepSelect: document.getElementById('print-step-select'),
+  printStepSupport: document.getElementById('print-step-support'),
   btnPrintChart: document.getElementById('btn-print-chart'),
   btnPrintFull: document.getElementById('btn-print-full'),
+  btnSupportBack: document.getElementById('btn-support-back'),
+  printSkipCountdown: document.getElementById('print-skip-countdown'),
+  printSkipCountdownText: document.getElementById('print-skip-countdown-text'),
+  printSkipProgress: document.getElementById('print-skip-progress'),
+  btnSkipToPrint: document.getElementById('btn-skip-to-print'),
   printActiveBadge: document.getElementById('print-active-badge'),
   printActiveTitle: document.getElementById('print-active-title'),
   printActiveDesc: document.getElementById('print-active-desc'),
@@ -2013,16 +2021,93 @@ function init() {
     document.body.classList.remove('print-mode-chart', 'print-mode-active-subpage', 'print-mode-full');
   };
 
-  const openPrintModal = () => {
-    if (!els.printModal) {
-      window.print();
-      return;
+  let pendingPrintMode = null;
+  let supportCountdownTimer = null;
+
+  const stopSupportCountdown = () => {
+    if (supportCountdownTimer) {
+      clearInterval(supportCountdownTimer);
+      supportCountdownTimer = null;
     }
+  };
+
+  const showSelectStep = () => {
+    stopSupportCountdown();
+    pendingPrintMode = null;
+    if (els.printModalTitle) els.printModalTitle.textContent = 'Print / Save as PDF';
     const k = state.kundli;
     if (k && els.printModalContext) {
       const moon = k.planets.find((p) => p.id === 'Moon');
       els.printModalContext.textContent = `${k.meta.name} · ${k.ascendant.rashi.sa} Lagna · ${moon.rashi.sa} Rashi`;
     }
+    if (els.printStepSelect) els.printStepSelect.hidden = false;
+    if (els.printStepSupport) els.printStepSupport.hidden = true;
+  };
+
+  const showSupportStep = (mode) => {
+    stopSupportCountdown();
+    pendingPrintMode = mode;
+
+    if (els.printModalTitle) els.printModalTitle.textContent = 'Support AstroKundli';
+    if (els.printModalContext) {
+      const targetLabel =
+        mode === 'full'
+          ? 'Entire Analysis Report'
+          : state.currentView === 'home'
+          ? getActiveChartInfo().chartTitle
+          : VIEW_TITLES[state.currentView] || 'Active Report';
+      els.printModalContext.textContent = `Prepared: ${targetLabel}`;
+    }
+
+    if (els.printStepSelect) els.printStepSelect.hidden = true;
+    if (els.printStepSupport) els.printStepSupport.hidden = false;
+
+    const totalSec = 5;
+    let remaining = totalSec;
+
+    if (els.printSkipCountdown) els.printSkipCountdown.hidden = false;
+    if (els.btnSkipToPrint) els.btnSkipToPrint.hidden = true;
+    if (els.printSkipCountdownText) {
+      els.printSkipCountdownText.textContent = `Skip to Print available in ${remaining}s…`;
+    }
+    if (els.printSkipProgress) {
+      els.printSkipProgress.style.transition = 'none';
+      els.printSkipProgress.style.width = '0%';
+      // Trigger smooth 5-second linear progress bar fill on next frame
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          if (els.printSkipProgress) {
+            els.printSkipProgress.style.transition = `width ${totalSec}s linear`;
+            els.printSkipProgress.style.width = '100%';
+          }
+        });
+      });
+    }
+
+    supportCountdownTimer = setInterval(() => {
+      remaining -= 1;
+      if (remaining > 0) {
+        if (els.printSkipCountdownText) {
+          els.printSkipCountdownText.textContent = `Skip to Print available in ${remaining}s…`;
+        }
+      } else {
+        stopSupportCountdown();
+        if (els.printSkipCountdown) els.printSkipCountdown.hidden = true;
+        if (els.btnSkipToPrint) {
+          els.btnSkipToPrint.hidden = false;
+          els.btnSkipToPrint.focus();
+        }
+      }
+    }, 1000);
+  };
+
+  const openPrintModal = () => {
+    if (!els.printModal) {
+      window.print();
+      return;
+    }
+
+    showSelectStep();
 
     if (state.currentView === 'home') {
       const { chartTitle, styleLabel } = getActiveChartInfo();
@@ -2045,7 +2130,10 @@ function init() {
   };
 
   const closePrintModal = () => {
+    stopSupportCountdown();
     if (els.printModal) els.printModal.hidden = true;
+    if (els.printStepSelect) els.printStepSelect.hidden = false;
+    if (els.printStepSupport) els.printStepSupport.hidden = true;
   };
 
   const triggerPrint = (mode) => {
@@ -2114,8 +2202,13 @@ function init() {
   els.btnPrint.addEventListener('click', openPrintModal);
   els.printModalClose?.addEventListener('click', closePrintModal);
   els.printModalCancel?.addEventListener('click', closePrintModal);
-  els.btnPrintChart?.addEventListener('click', () => triggerPrint('chart'));
-  els.btnPrintFull?.addEventListener('click', () => triggerPrint('full'));
+  els.btnPrintChart?.addEventListener('click', () => showSupportStep('chart'));
+  els.btnPrintFull?.addEventListener('click', () => showSupportStep('full'));
+  els.btnSupportBack?.addEventListener('click', showSelectStep);
+  els.btnSkipToPrint?.addEventListener('click', () => {
+    const modeToRun = pendingPrintMode || 'chart';
+    triggerPrint(modeToRun);
+  });
   els.printModal?.addEventListener('click', (e) => {
     if (e.target === els.printModal) closePrintModal();
   });

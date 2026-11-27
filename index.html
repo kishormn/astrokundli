@@ -22,7 +22,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="./css/styles.css?v=9" />
+  <link rel="stylesheet" href="./css/styles.css?v=10" />
 </head>
 <body>
   <!-- Masthead -->
@@ -624,37 +624,79 @@
         <button type="button" id="print-modal-close" class="chat-icon-btn" aria-label="Close print options" title="Close (Esc)">✕</button>
       </div>
 
-      <div class="print-modal-body">
-        <p class="print-modal-prompt">Print only your currently active view/chart, or generate the entire Vedic analysis dossier?</p>
+      <!-- Step 1: Choose Print Scope -->
+      <div id="print-step-select">
+        <div class="print-modal-body">
+          <p class="print-modal-prompt">Print only your currently active view/chart, or generate the entire Vedic analysis dossier?</p>
 
-        <div class="print-modal-options">
-          <button type="button" id="btn-print-chart" class="print-option-card print-option-card--chart">
-            <span class="print-option-top">
-              <span id="print-active-badge" class="print-option-badge">Active Chart</span>
-              <span class="print-option-arrow" aria-hidden="true">→</span>
-            </span>
-            <span id="print-active-title" class="print-option-title">Only Active Chart</span>
-            <span id="print-active-desc" class="print-option-desc">
-              Prints only the currently selected chart &amp; style with the birth details banner and summary ribbon.
-            </span>
-          </button>
+          <div class="print-modal-options">
+            <button type="button" id="btn-print-chart" class="print-option-card print-option-card--chart">
+              <span class="print-option-top">
+                <span id="print-active-badge" class="print-option-badge">Active Chart</span>
+                <span class="print-option-arrow" aria-hidden="true">→</span>
+              </span>
+              <span id="print-active-title" class="print-option-title">Only Active Chart</span>
+              <span id="print-active-desc" class="print-option-desc">
+                Prints only the currently selected chart &amp; style with the birth details banner and summary ribbon.
+              </span>
+            </button>
 
-          <button type="button" id="btn-print-full" class="print-option-card print-option-card--full">
-            <span class="print-option-top">
-              <span class="print-option-badge">Bespoke Dossier</span>
-              <span class="print-option-arrow" aria-hidden="true">→</span>
-            </span>
-            <span class="print-option-title">Entire Analysis Report</span>
-            <span class="print-option-desc">
-              Personalized cover pages, Executive Profile &amp; TOC, all Divisional Charts (D-1, D-9, Chandra &amp; D-10), Birth Analysis, Shadbala &amp; Ashtakavarga, Future Predictions, Graha Sthiti, Dasha, Panchang &amp; Yogas.
-            </span>
-          </button>
+            <button type="button" id="btn-print-full" class="print-option-card print-option-card--full">
+              <span class="print-option-top">
+                <span class="print-option-badge">Bespoke Dossier</span>
+                <span class="print-option-arrow" aria-hidden="true">→</span>
+              </span>
+              <span class="print-option-title">Entire Analysis Report</span>
+              <span class="print-option-desc">
+                Personalized cover pages, Executive Profile &amp; TOC, all Divisional Charts (D-1, D-9, Chandra &amp; D-10), Birth Analysis, Shadbala &amp; Ashtakavarga, Future Predictions, Graha Sthiti, Dasha, Panchang &amp; Yogas.
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <div class="print-modal-foot">
+          <span class="print-modal-tip">Tip: Select <strong>Save as PDF</strong> and enable <strong>Background graphics</strong> for full-color charts &amp; heat-maps.</span>
+          <button type="button" id="print-modal-cancel" class="btn btn-xs">Cancel</button>
         </div>
       </div>
 
-      <div class="print-modal-foot">
-        <span class="print-modal-tip">Tip: Select <strong>Save as PDF</strong> and enable <strong>Background graphics</strong> for full-color charts &amp; heat-maps.</span>
-        <button type="button" id="print-modal-cancel" class="btn btn-xs">Cancel</button>
+      <!-- Step 2: Voluntary Patron Support (Dakshina) with QR Code & 5s Delayed Skip to Print -->
+      <div id="print-step-support" class="support-step" hidden>
+        <div class="print-modal-body support-step-body">
+          <div class="support-eyebrow">Dakshina · Voluntary Patron Support</div>
+          <h4 class="support-heading">Support Free, Classical Vedic Jyotish</h4>
+          <p class="support-copy">
+            AstroKundli is built to stay <strong>100% free, private, and ad-free</strong> — computing authentic BPHS &amp; Brihat Jataka charts locally in your browser. If your horoscope brings you clarity, consider scanning the QR below to support the cause.
+          </p>
+
+          <div class="support-qr-card">
+            <img
+              src="./assets/support-qr.png"
+              alt="UPI QR code to financially support AstroKundli"
+              class="support-qr-img"
+              width="200"
+              height="200"
+            />
+          </div>
+          <div class="support-qr-caption">Scan with any UPI app · GPay · PhonePe · Paytm · BHIM · iMobile</div>
+        </div>
+
+        <div class="print-modal-foot support-step-foot">
+          <button type="button" id="btn-support-back" class="btn btn-xs">← Back</button>
+
+          <div class="support-action-slot">
+            <div id="print-skip-countdown" class="support-countdown" aria-live="polite">
+              <span id="print-skip-countdown-text">Skip to Print available in 5s…</span>
+              <span class="support-progress-track" aria-hidden="true">
+                <span id="print-skip-progress" class="support-progress-fill"></span>
+              </span>
+            </div>
+
+            <button type="button" id="btn-skip-to-print" class="btn btn-primary support-skip-btn" hidden>
+              Skip to Print →
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   </div>

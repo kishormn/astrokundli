@@ -2985,9 +2985,136 @@ button, input, select {
   color: var(--ink-secondary);
 }
 
+/* Step 2: Patron Financial Support (Dakshina) QR Screen */
+.support-step[hidden],
+.support-countdown[hidden],
+.support-skip-btn[hidden] {
+  display: none !important;
+}
+
+.support-step-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 22px 26px 20px;
+}
+
+.support-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #E6C36E;
+  background: hsla(41, 68%, 44%, 0.16);
+  border: 1px solid hsla(41, 60%, 64%, 0.34);
+  border-radius: 999px;
+  padding: 3px 12px;
+  margin-bottom: 10px;
+}
+
+.support-heading {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: #F4DFB0;
+  margin: 0 0 8px;
+}
+
+.support-copy {
+  margin: 0 0 18px;
+  max-width: 470px;
+  font-size: 0.85rem;
+  line-height: 1.58;
+  color: var(--ink-secondary);
+}
+
+.support-copy strong {
+  color: var(--ink-primary);
+}
+
+.support-qr-card {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  background: #FFFFFF;
+  border-radius: 14px;
+  border: 2px solid hsla(41, 72%, 66%, 0.78);
+  box-shadow: 0 14px 34px -10px rgba(2, 6, 16, 0.78);
+}
+
+.support-qr-img {
+  display: block;
+  width: 200px;
+  height: 200px;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.support-qr-caption {
+  margin-top: 11px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  letter-spacing: 0.02em;
+}
+
+.support-step-foot {
+  min-height: 62px;
+}
+
+.support-action-slot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.support-countdown {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink-secondary);
+}
+
+.support-progress-track {
+  display: block;
+  width: 185px;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.support-progress-fill {
+  display: block;
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #45C9D6 0%, #E6C36E 100%);
+}
+
+.support-skip-btn {
+  padding: 8px 18px;
+  font-size: 0.85rem;
+  animation: oracleFadeIn 220ms ease;
+}
+
 @media (max-width: 600px) {
   .print-modal-options {
     grid-template-columns: 1fr;
+  }
+  .support-qr-img {
+    width: 176px;
+    height: 176px;
+  }
+  .support-progress-track {
+    width: 150px;
   }
 }
 
