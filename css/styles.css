@@ -1,46 +1,47 @@
 /* ==========================================================================
-   AstroKundli — Royal Observatory & Panchang Silk Design System
-   Deep celestial indigo, sunlit ivory, sacred vermilion, marigold saffron & peacock teal.
+   AstroKundli — Nebula Slate & Brushed Champagne Gold Design System
+   Deep celestial observatory slate, brushed champagne gold, peacock teal & amber-vermilion.
    ========================================================================== */
 
 :root {
-  /* Palette (HSL curated — Royal Indigo, Peacock Teal, Marigold & Vermilion) */
-  --bg-canvas: hsl(38, 48%, 95%);
-  --bg-surface: hsl(40, 60%, 99%);
-  --bg-surface-alt: hsl(36, 40%, 91%);
-  --bg-highlight: hsl(37, 94%, 92%);
-  --bg-active: hsl(36, 92%, 86%);
+  /* Palette (HSL curated — Nebula Slate, Brushed Champagne Gold, Peacock Teal & Vermilion) */
+  --bg-canvas: hsl(220, 44%, 10%);
+  --bg-surface: hsla(218, 42%, 14%, 0.90);
+  --bg-surface-solid: hsl(218, 42%, 14%);
+  --bg-surface-alt: hsl(218, 36%, 18%);
+  --bg-highlight: hsla(40, 56%, 32%, 0.28);
+  --bg-active: hsla(40, 62%, 38%, 0.36);
 
-  --royal-indigo: hsl(212, 55%, 18%);
-  --royal-indigo-mid: hsl(210, 48%, 25%);
-  --peacock-teal: hsl(190, 64%, 29%);
-  --peacock-soft: hsl(190, 52%, 93%);
+  --royal-indigo: hsl(218, 52%, 11%);
+  --royal-indigo-mid: hsl(216, 46%, 19%);
+  --peacock-teal: hsl(186, 62%, 54%);
+  --peacock-soft: hsla(186, 58%, 34%, 0.24);
 
-  --ink-primary: hsl(212, 42%, 15%);
-  --ink-secondary: hsl(212, 20%, 34%);
-  --ink-muted: hsl(212, 14%, 49%);
+  --ink-primary: hsl(40, 46%, 93%);
+  --ink-secondary: hsl(216, 30%, 79%);
+  --ink-muted: hsl(216, 22%, 63%);
 
-  --accent: hsl(11, 78%, 49%);
-  --accent-hover: hsl(11, 82%, 41%);
-  --accent-soft: hsl(14, 92%, 95%);
+  --accent: hsl(18, 86%, 58%);
+  --accent-hover: hsl(22, 92%, 62%);
+  --accent-soft: hsla(18, 76%, 46%, 0.22);
 
-  --brass: hsl(35, 86%, 41%);
-  --brass-bright: hsl(38, 92%, 53%);
-  --brass-soft: hsl(40, 92%, 93%);
+  --brass: hsl(41, 70%, 66%);
+  --brass-bright: hsl(42, 86%, 68%);
+  --brass-soft: hsla(41, 68%, 44%, 0.20);
 
-  --border-strong: hsl(212, 24%, 68%);
-  --border-hairline: hsl(34, 28%, 83%);
-  --border-subtle: hsl(36, 26%, 89%);
+  --border-strong: hsla(41, 58%, 66%, 0.44);
+  --border-hairline: hsla(41, 44%, 64%, 0.22);
+  --border-subtle: hsla(216, 34%, 72%, 0.14);
 
-  /* Semantic jewel-mineral pigments */
-  --sage: hsl(156, 62%, 28%);
-  --sage-bg: hsl(154, 48%, 93%);
-  --indigo: hsl(214, 58%, 34%);
-  --indigo-bg: hsl(212, 52%, 93%);
-  --sienna: hsl(9, 68%, 45%);
-  --sienna-bg: hsl(12, 74%, 94%);
-  --ochre: hsl(34, 84%, 38%);
-  --ochre-bg: hsl(39, 88%, 92%);
+  /* Semantic jewel-mineral pigments calibrated for dark Nebula Slate */
+  --sage: hsl(152, 68%, 62%);
+  --sage-bg: hsla(152, 58%, 34%, 0.24);
+  --indigo: hsl(204, 82%, 72%);
+  --indigo-bg: hsla(206, 60%, 38%, 0.24);
+  --sienna: hsl(10, 86%, 68%);
+  --sienna-bg: hsla(10, 66%, 40%, 0.24);
+  --ochre: hsl(39, 88%, 66%);
+  --ochre-bg: hsla(39, 72%, 38%, 0.24);
 
   /* Typography */
   --font-serif: 'Cormorant Garamond', 'Noto Serif Devanagari', 'Noto Serif Kannada', Georgia, serif;
@@ -49,10 +50,10 @@
 
   /* Spacing & Radius */
   --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-  --shadow-paper: 0 2px 6px hsla(212, 42%, 15%, 0.05), 0 12px 28px -14px hsla(212, 42%, 15%, 0.12);
-  --shadow-dropdown: 0 14px 36px -6px hsla(212, 45%, 14%, 0.22);
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --shadow-paper: 0 10px 30px -12px rgba(2, 6, 16, 0.72), inset 0 1px 0 rgba(230, 195, 110, 0.10);
+  --shadow-dropdown: 0 18px 42px -6px rgba(2, 6, 16, 0.78);
   --transition: 220ms cubic-bezier(0.22, 1, 0.36, 1);
 
   --max-width: 1180px;
@@ -67,6 +68,7 @@
 
 html {
   font-size: 16px;
+  color-scheme: dark;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   scroll-behavior: smooth;
@@ -76,12 +78,15 @@ body {
   margin: 0;
   font-family: var(--font-sans);
   color: var(--ink-primary);
-  background-color: var(--bg-canvas);
-  /* Warm sunlit saffron-ivory & subtle peacock ambient light with cotton paper grain */
+  background-color: #09101E;
+  /* Layered Nebula Slate celestial atmosphere: subtle champagne gold & peacock teal depth with starlight grain */
   background-image:
-    radial-gradient(ellipse at 12% 0%, hsla(39, 96%, 92%, 0.85) 0%, transparent 52%),
-    radial-gradient(ellipse at 88% 4%, hsla(190, 56%, 87%, 0.36) 0%, transparent 48%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.028'/%3E%3C/svg%3E");
+    radial-gradient(ellipse 68% 46% at 10% 0%, hsla(39, 74%, 44%, 0.16) 0%, transparent 62%),
+    radial-gradient(ellipse 60% 48% at 92% 8%, hsla(192, 70%, 34%, 0.20) 0%, transparent 60%),
+    radial-gradient(ellipse 75% 55% at 50% 100%, hsla(214, 56%, 22%, 0.45) 0%, transparent 72%),
+    linear-gradient(180deg, #09101E 0%, #0D1628 48%, #0A1221 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
+  background-attachment: fixed;
   line-height: 1.55;
   min-height: 100vh;
 }
@@ -89,7 +94,7 @@ body {
 h1, h2, h3, h4 {
   font-family: var(--font-serif);
   font-weight: 600;
-  color: var(--ink-primary);
+  color: #F4DFB0;
   margin: 0;
   letter-spacing: -0.015em;
   line-height: 1.18;
@@ -110,12 +115,14 @@ button, input, select {
 }
 
 /* ==========================================================================
-   Masthead / Header — Deep Celestial Indigo & Marigold Accent
+   Masthead / Header — Deep Celestial Slate & Champagne Gold Accent
    ========================================================================== */
 .site-header {
-  background: linear-gradient(105deg, #0E1526 0%, #14243D 55%, #16334A 100%);
-  border-bottom: 2px solid hsla(41, 66%, 64%, 0.55);
-  box-shadow: 0 6px 24px -10px hsla(220, 55%, 8%, 0.55);
+  background: linear-gradient(105deg, rgba(11, 18, 34, 0.94) 0%, rgba(18, 31, 54, 0.94) 55%, rgba(19, 44, 66, 0.94) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1.5px solid hsla(41, 66%, 64%, 0.45);
+  box-shadow: 0 8px 28px -10px rgba(2, 6, 16, 0.72);
   position: sticky;
   top: 0;
   z-index: 40;
@@ -147,13 +154,13 @@ button, input, select {
   height: 46px;
   object-fit: contain;
   flex-shrink: 0;
-  filter: drop-shadow(0 2px 6px rgba(223, 186, 105, 0.25));
+  filter: drop-shadow(0 2px 8px rgba(230, 195, 110, 0.30));
   transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), filter 320ms ease;
 }
 
 .brand:hover .brand-emblem {
   transform: rotate(10deg) scale(1.06);
-  filter: drop-shadow(0 4px 10px rgba(244, 198, 98, 0.42));
+  filter: drop-shadow(0 4px 12px rgba(244, 202, 100, 0.48));
 }
 
 .brand-text h1 {
@@ -167,7 +174,7 @@ button, input, select {
 .brand-sub {
   display: block;
   font-size: 0.72rem;
-  color: #E3BE72;
+  color: #E6C36E;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   margin-top: 3px;
@@ -192,7 +199,7 @@ button, input, select {
   padding: 9px 16px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-hairline);
-  background: var(--bg-surface);
+  background: var(--bg-surface-alt);
   color: var(--ink-primary);
   font-size: 0.86rem;
   font-weight: 600;
@@ -208,10 +215,10 @@ button, input, select {
 
 .btn:hover {
   background: var(--bg-highlight);
-  border-color: var(--peacock-teal);
-  color: var(--royal-indigo);
+  border-color: var(--brass);
+  color: #FFFBF2;
   transform: translateY(-2px);
-  box-shadow: 0 8px 18px -10px hsla(212, 48%, 16%, 0.25);
+  box-shadow: 0 8px 20px -10px rgba(2, 6, 16, 0.65);
 }
 
 .btn:active {
@@ -224,33 +231,33 @@ button, input, select {
 }
 
 .btn-header {
-  background: hsla(0, 0%, 100%, 0.11);
-  border-color: hsla(40, 75%, 86%, 0.28);
+  background: hsla(216, 40%, 88%, 0.08);
+  border-color: hsla(41, 66%, 72%, 0.28);
   color: #FFF9EE;
 }
 
 .btn-header:hover {
-  background: hsla(40, 90%, 60%, 0.22);
+  background: hsla(41, 78%, 58%, 0.20);
   border-color: var(--brass-bright);
   color: #FFFFFF;
-  box-shadow: 0 8px 20px -10px hsla(38, 90%, 40%, 0.45);
+  box-shadow: 0 8px 20px -10px rgba(230, 195, 110, 0.35);
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, hsl(14, 84%, 52%) 0%, hsl(8, 78%, 45%) 100%);
-  border-color: hsl(10, 78%, 43%);
+  background: linear-gradient(135deg, hsl(24, 88%, 54%) 0%, hsl(12, 82%, 47%) 100%);
+  border-color: hsla(36, 92%, 68%, 0.45);
   color: #FFFBF7;
   font-weight: 600;
   padding: 10px 22px;
-  box-shadow: 0 4px 12px -3px hsla(11, 78%, 38%, 0.36);
+  box-shadow: 0 6px 18px -4px hsla(14, 84%, 40%, 0.52);
 }
 
 .btn-primary:hover {
-  background: linear-gradient(135deg, hsl(18, 88%, 54%) 0%, hsl(10, 82%, 44%) 100%);
-  border-color: hsl(26, 90%, 52%);
+  background: linear-gradient(135deg, hsl(28, 92%, 58%) 0%, hsl(14, 86%, 50%) 100%);
+  border-color: var(--brass-bright);
   color: #FFFFFF;
   transform: translateY(-2px);
-  box-shadow: 0 10px 24px -6px hsla(11, 80%, 35%, 0.48);
+  box-shadow: 0 12px 26px -6px hsla(16, 86%, 42%, 0.62);
 }
 
 .btn-ghost {
@@ -275,7 +282,7 @@ button, input, select {
 .segmented {
   display: inline-flex;
   align-items: center;
-  background: var(--bg-surface-alt);
+  background: rgba(9, 16, 30, 0.68);
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-sm);
   padding: 3px;
@@ -297,23 +304,23 @@ button, input, select {
 }
 
 .segmented button:hover {
-  color: var(--royal-indigo);
-  background: hsla(40, 70%, 98%, 0.6);
+  color: #FFFBF2;
+  background: hsla(41, 56%, 64%, 0.14);
   transform: translateY(-1px);
 }
 
 .segmented button.is-active,
 .segmented button[aria-pressed="true"] {
-  background: var(--bg-surface);
-  color: var(--accent);
+  background: linear-gradient(135deg, #E6C36E 0%, #CFA24A 100%);
+  color: #0D1525;
   font-weight: 700;
-  box-shadow: 0 2px 6px hsla(212, 42%, 15%, 0.1);
+  box-shadow: 0 2px 10px rgba(230, 195, 110, 0.28);
 }
 
 /* Header-adapted Segmented Control */
 .segmented--header {
-  background: hsla(0, 0%, 100%, 0.1);
-  border-color: hsla(40, 75%, 86%, 0.25);
+  background: hsla(0, 0%, 100%, 0.08);
+  border-color: hsla(41, 66%, 72%, 0.26);
 }
 
 .segmented--header button {
@@ -327,10 +334,10 @@ button, input, select {
 
 .segmented--header button.is-active,
 .segmented--header button[aria-pressed="true"] {
-  background: var(--brass-bright);
-  color: var(--royal-indigo);
+  background: linear-gradient(135deg, #F0CE78 0%, #D4A94F 100%);
+  color: #0D1525;
   font-weight: 700;
-  box-shadow: 0 2px 8px hsla(38, 92%, 35%, 0.35);
+  box-shadow: 0 2px 10px rgba(240, 206, 120, 0.32);
 }
 
 /* ==========================================================================
@@ -466,6 +473,8 @@ button, input, select {
 
 .panel {
   background: var(--bg-surface);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-paper);
@@ -474,7 +483,7 @@ button, input, select {
 .birth-panel {
   padding: 22px 24px 20px;
   margin-bottom: 24px;
-  border-top: 3px solid var(--brass-bright);
+  border-top: 3px solid var(--brass);
 }
 
 .birth-panel-head {
@@ -506,7 +515,7 @@ button, input, select {
 }
 
 .preset-btn {
-  background: var(--bg-canvas);
+  background: rgba(11, 18, 33, 0.72);
   border: 1px solid var(--border-hairline);
   border-radius: 999px;
   padding: 5px 12px;
@@ -519,10 +528,10 @@ button, input, select {
 
 .preset-btn:hover {
   border-color: var(--peacock-teal);
-  color: var(--royal-indigo);
+  color: #FFFBF2;
   background: var(--peacock-soft);
   transform: translateY(-2px);
-  box-shadow: 0 6px 14px -8px hsla(190, 64%, 25%, 0.32);
+  box-shadow: 0 6px 14px -8px rgba(58, 193, 206, 0.38);
 }
 
 /* Form Grid */
@@ -556,10 +565,15 @@ button, input, select {
   padding: 0 12px;
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-sm);
-  background: var(--bg-canvas);
+  background: rgba(10, 17, 32, 0.85);
   color: var(--ink-primary);
   font-size: 0.92rem;
   transition: border-color var(--transition), background var(--transition), box-shadow var(--transition);
+}
+
+.field select option {
+  background: #121D33;
+  color: #F5EFE4;
 }
 
 .field input:hover,
@@ -570,9 +584,9 @@ button, input, select {
 .field input:focus,
 .field select:focus {
   outline: none;
-  border-color: var(--accent);
-  background: var(--bg-surface);
-  box-shadow: 0 0 0 3px hsla(11, 68%, 46%, 0.12);
+  border-color: var(--brass-bright);
+  background: #101A2F;
+  box-shadow: 0 0 0 3px hsla(41, 78%, 62%, 0.16);
 }
 
 .field-submit {
@@ -591,7 +605,7 @@ button, input, select {
   top: calc(100% + 4px);
   left: 0;
   right: 0;
-  background: var(--bg-surface);
+  background: #131E34;
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
   box-shadow: var(--shadow-dropdown);
@@ -1070,7 +1084,7 @@ button, input, select {
 }
 
 .jyotish-table tbody tr:hover {
-  background: hsla(38, 42%, 94%, 0.65);
+  background: hsla(41, 58%, 62%, 0.08);
 }
 
 .mono {
@@ -1122,7 +1136,7 @@ button, input, select {
 .dignity--own { background: var(--indigo-bg); color: var(--indigo); }
 .dignity--debilitated { background: var(--sienna-bg); color: var(--sienna); }
 .dignity--friend { background: var(--bg-surface-alt); color: var(--ink-primary); }
-.dignity--enemy { background: hsla(12, 30%, 92%, 0.7); color: var(--ink-secondary); }
+.dignity--enemy { background: hsla(12, 48%, 36%, 0.22); color: var(--ink-secondary); }
 .dignity--neutral { color: var(--ink-muted); padding-left: 0; font-weight: 400; }
 
 /* Vimshottari Dasha Accordion */
@@ -1540,7 +1554,7 @@ button, input, select {
   padding: 20px 22px;
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-md);
-  background: linear-gradient(180deg, hsla(40, 48%, 99%, 1) 0%, hsla(38, 36%, 95%, 1) 100%);
+  background: linear-gradient(180deg, rgba(24, 38, 64, 0.90) 0%, rgba(15, 24, 42, 0.94) 100%);
   margin-bottom: 24px;
 }
 
@@ -2009,19 +2023,24 @@ button, input, select {
     box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.report-nav-btn--indigo { --card-accent: hsl(212, 58%, 26%); }
-.report-nav-btn--vermilion { --card-accent: hsl(11, 78%, 49%); }
-.report-nav-btn--teal { --card-accent: hsl(190, 66%, 30%); }
-.report-nav-btn--marigold { --card-accent: hsl(35, 88%, 45%); }
-.report-nav-btn--emerald { --card-accent: hsl(156, 62%, 30%); }
-.report-nav-btn--crimson { --card-accent: hsl(346, 64%, 42%); }
+.report-nav-btn--indigo { --card-accent: #7CC0FA; }
+.report-nav-btn--vermilion { --card-accent: #F47A4C; }
+.report-nav-btn--teal { --card-accent: #45C9D6; }
+.report-nav-btn--marigold { --card-accent: #F4BF54; }
+.report-nav-btn--emerald { --card-accent: #52E09E; }
+.report-nav-btn--crimson { --card-accent: #F47896; }
+.report-nav-btn--gold { --card-accent: #E6C36E; }
+
+.report-nav-btn--wide {
+  grid-column: 1 / -1;
+}
 
 .report-nav-btn:hover,
 .report-nav-btn:focus-visible {
   border-color: var(--card-accent);
-  background: linear-gradient(180deg, #FFFFFF 0%, hsl(39, 70%, 96%) 100%);
+  background: linear-gradient(180deg, rgba(31, 47, 77, 0.96) 0%, rgba(20, 32, 54, 0.96) 100%);
   transform: translateY(-4px);
-  box-shadow: 0 14px 30px -14px hsla(212, 52%, 16%, 0.24);
+  box-shadow: 0 16px 34px -14px rgba(2, 6, 16, 0.78);
 }
 
 .report-nav-btn:active {
@@ -2045,7 +2064,7 @@ button, input, select {
   font-family: var(--font-serif);
   font-size: 1.28rem;
   font-weight: 700;
-  color: var(--ink-primary);
+  color: #F4DFB0;
   transition: color var(--transition);
 }
 
@@ -2061,7 +2080,7 @@ button, input, select {
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: var(--bg-surface-alt);
+  background: rgba(11, 18, 33, 0.72);
   color: var(--card-accent);
   font-size: 0.95rem;
   font-weight: 700;
@@ -2072,7 +2091,7 @@ button, input, select {
 .report-nav-btn:hover .report-nav-arrow,
 .report-nav-btn:focus-visible .report-nav-arrow {
   background: var(--card-accent);
-  color: #FFFFFF;
+  color: #0D1525;
   transform: translateX(4px);
 }
 
@@ -2132,7 +2151,7 @@ button, input, select {
 .subpage-bar {
   padding: 14px 20px;
   margin-bottom: 20px;
-  border-top: 3px solid var(--peacock-teal);
+  border-top: 3px solid var(--brass);
 }
 
 .subpage-bar-top {
@@ -2148,7 +2167,7 @@ button, input, select {
 
 .subpage-context {
   font-size: 0.86rem;
-  color: var(--royal-indigo);
+  color: var(--brass);
   font-weight: 600;
 }
 
@@ -2161,7 +2180,7 @@ button, input, select {
 .subpage-pill {
   position: relative;
   border: 1px solid var(--border-hairline);
-  background: var(--bg-canvas);
+  background: rgba(11, 18, 33, 0.72);
   color: var(--ink-secondary);
   border-radius: var(--radius-sm);
   padding: 6px 13px;
@@ -2174,17 +2193,17 @@ button, input, select {
 .subpage-pill:hover {
   border-color: var(--peacock-teal);
   background: var(--peacock-soft);
-  color: var(--royal-indigo);
+  color: #FFFBF2;
   transform: translateY(-2px);
-  box-shadow: 0 6px 14px -8px hsla(190, 64%, 25%, 0.32);
+  box-shadow: 0 6px 14px -8px rgba(58, 193, 206, 0.38);
 }
 
 .subpage-pill.is-active {
-  background: var(--royal-indigo);
-  border-color: var(--royal-indigo);
-  color: #FFF9EE;
-  font-weight: 600;
-  box-shadow: 0 4px 10px -4px hsla(212, 55%, 18%, 0.42);
+  background: linear-gradient(135deg, #E6C36E 0%, #CFA24A 100%);
+  border-color: #F4D58D;
+  color: #0D1525;
+  font-weight: 700;
+  box-shadow: 0 4px 12px -4px rgba(230, 195, 110, 0.44);
 }
 
 .subpage-content {
@@ -2208,6 +2227,200 @@ button, input, select {
 }
 
 /* ==========================================================================
+   Planetary Strength — Shadbala Bar Chart & Ashtakavarga Heat-Map Matrix
+   ========================================================================== */
+.shadbala-chart-card {
+  padding: 20px 22px 16px;
+  margin-bottom: 24px;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  background: linear-gradient(180deg, rgba(25, 39, 66, 0.86) 0%, rgba(14, 23, 41, 0.94) 100%);
+  box-shadow: inset 0 1px 0 rgba(230, 195, 110, 0.14);
+}
+
+.shadbala-chart-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.shadbala-chart-head h3 {
+  font-size: 1.32rem;
+  font-weight: 700;
+  color: #F4DFB0;
+}
+
+.shadbala-chart-sub {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+.shadbala-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.74rem;
+  color: var(--ink-secondary);
+}
+
+.shadbala-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.shadbala-legend i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+}
+
+.shadbala-svg-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.shadbala-svg {
+  width: 100%;
+  min-width: 520px;
+  max-height: 290px;
+  display: block;
+}
+
+.shadbala-bar-group rect {
+  transition: opacity 180ms ease, filter 180ms ease;
+}
+
+.shadbala-bar-group:hover rect {
+  opacity: 1;
+  filter: brightness(1.12);
+}
+
+/* Bhinnashtakavarga 7x12 Matrix + Color-Coded SAV Heat-Map Row */
+.bav-matrix-table {
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: rgba(12, 20, 36, 0.75);
+}
+
+.bav-matrix-table th,
+.bav-matrix-table td {
+  text-align: center;
+  padding: 9px 7px;
+  border-right: 1px solid hsla(216, 34%, 72%, 0.10);
+}
+
+.bav-matrix-table th:first-child,
+.bav-matrix-table td:first-child {
+  text-align: left;
+  padding-left: 14px;
+  padding-right: 14px;
+  min-width: 112px;
+}
+
+.bav-matrix-table th:last-child,
+.bav-matrix-table td:last-child {
+  border-right: none;
+}
+
+.bav-matrix-table thead th {
+  background: rgba(20, 32, 54, 0.92);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.bav-glyph {
+  font-size: 1.05rem;
+  line-height: 1.1;
+  color: #E6C36E;
+}
+
+.bav-rashi {
+  font-size: 0.67rem;
+  color: var(--ink-muted);
+  margin-top: 2px;
+  letter-spacing: 0.04em;
+}
+
+.bav-cell--high {
+  color: #6CE8A9;
+  font-weight: 700;
+  background: rgba(76, 217, 139, 0.11);
+}
+
+.bav-cell--low {
+  color: #F58976;
+  background: rgba(232, 115, 74, 0.09);
+}
+
+.bav-row-total {
+  color: #F2D28B;
+  font-weight: 700;
+  background: rgba(230, 195, 110, 0.09);
+}
+
+.sav-heatmap-row td {
+  border-top: 2px solid hsla(41, 58%, 66%, 0.45);
+  border-bottom: none;
+  padding: 12px 7px;
+}
+
+.sav-heatmap-label {
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #F4DFB0;
+  background: rgba(20, 32, 54, 0.96);
+  white-space: nowrap;
+}
+
+.sav-heat-cell {
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.sav-heat--peak {
+  background: #3CA368;
+  color: #091810;
+}
+
+.sav-heat--strong {
+  background: #77BA6E;
+  color: #102114;
+}
+
+.sav-heat--mid {
+  background: #DEC472;
+  color: #1F1A0D;
+}
+
+.sav-heat--warm {
+  background: #DF8255;
+  color: #210F09;
+}
+
+.sav-heat--low {
+  background: #C94545;
+  color: #FFF5F5;
+}
+
+.sav-heat-total {
+  background: #1A2942;
+  color: #F4CA64;
+  font-weight: 800;
+  font-size: 0.95rem;
+  border-left: 1px solid hsla(41, 58%, 66%, 0.35);
+}
+
+/* ==========================================================================
    Floating Chat Launcher & Pop-Up Interactive Jyotishi Chat Window
    ========================================================================== */
 .chat-fab {
@@ -2220,21 +2433,21 @@ button, input, select {
   gap: 9px;
   padding: 13px 22px;
   border-radius: 999px;
-  border: 1.5px solid hsla(38, 92%, 62%, 0.7);
-  background: linear-gradient(135deg, hsl(212, 56%, 19%) 0%, hsl(194, 62%, 25%) 100%);
+  border: 1.5px solid hsla(41, 78%, 66%, 0.65);
+  background: linear-gradient(135deg, hsl(214, 52%, 18%) 0%, hsl(194, 58%, 24%) 100%);
   color: #FFF9EE;
   font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 12px 30px -6px hsla(212, 58%, 12%, 0.46);
+  box-shadow: 0 12px 32px -6px rgba(2, 6, 16, 0.72);
   transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), background var(--transition), box-shadow var(--transition), border-color var(--transition);
 }
 
 .chat-fab:hover {
-  background: linear-gradient(135deg, hsl(14, 84%, 50%) 0%, hsl(8, 78%, 43%) 100%);
+  background: linear-gradient(135deg, hsl(22, 86%, 52%) 0%, hsl(12, 80%, 44%) 100%);
   border-color: var(--brass-bright);
   transform: translateY(-3px) scale(1.02);
-  box-shadow: 0 16px 36px -6px hsla(11, 78%, 32%, 0.48);
+  box-shadow: 0 16px 36px -6px hsla(14, 82%, 34%, 0.56);
 }
 
 .chat-fab.is-hidden {
@@ -2250,10 +2463,10 @@ button, input, select {
   z-index: 100;
   display: flex;
   flex-direction: column;
-  background: var(--bg-surface);
+  background: var(--bg-surface-solid);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
-  box-shadow: 0 24px 56px -12px hsla(212, 52%, 12%, 0.34);
+  box-shadow: 0 26px 60px -10px rgba(2, 6, 16, 0.85);
   overflow: hidden;
   animation: chatPopIn 200ms cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -2273,8 +2486,8 @@ button, input, select {
   justify-content: space-between;
   gap: 10px;
   padding: 14px 16px;
-  background: linear-gradient(105deg, hsl(214, 58%, 17%) 0%, hsl(196, 56%, 24%) 100%);
-  border-bottom: 2px solid hsla(38, 92%, 53%, 0.55);
+  background: linear-gradient(105deg, hsl(216, 54%, 15%) 0%, hsl(196, 54%, 22%) 100%);
+  border-bottom: 1.5px solid hsla(41, 70%, 64%, 0.45);
 }
 
 .chat-header h3 {
@@ -2286,7 +2499,7 @@ button, input, select {
 
 .chat-subtitle {
   font-size: 0.72rem;
-  color: hsla(40, 82%, 86%, 0.85);
+  color: hsla(41, 78%, 82%, 0.88);
   margin-top: 2px;
 }
 
@@ -2310,7 +2523,7 @@ button, input, select {
 
 .chat-icon-btn:hover {
   border-color: var(--brass-bright);
-  background: hsla(38, 92%, 53%, 0.25);
+  background: hsla(41, 80%, 58%, 0.25);
   color: #FFFFFF;
 }
 
@@ -2349,13 +2562,13 @@ button, input, select {
 }
 
 .chat-msg--user .chat-bubble {
-  background: var(--accent);
+  background: linear-gradient(135deg, hsl(22, 86%, 52%) 0%, hsl(12, 80%, 45%) 100%);
   color: #FFFBF7;
   border-bottom-right-radius: 3px;
 }
 
 .chat-msg--bot .chat-bubble {
-  background: var(--bg-surface);
+  background: var(--bg-surface-alt);
   color: var(--ink-primary);
   border: 1px solid var(--border-hairline);
   border-bottom-left-radius: 3px;
@@ -2412,7 +2625,7 @@ button, input, select {
 .chat-quick-chip {
   flex-shrink: 0;
   border: 1px solid var(--border-hairline);
-  background: var(--bg-surface);
+  background: var(--bg-canvas);
   color: var(--ink-secondary);
   border-radius: 999px;
   padding: 4px 10px;
@@ -2423,16 +2636,16 @@ button, input, select {
 }
 
 .chat-quick-chip:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-  background: var(--accent-soft);
+  border-color: var(--brass);
+  color: #FFFBF2;
+  background: var(--brass-soft);
 }
 
 .chat-composer {
   display: flex;
   gap: 8px;
   padding: 10px 12px;
-  background: var(--bg-surface);
+  background: var(--bg-surface-solid);
   border-top: 1px solid var(--border-hairline);
 }
 
@@ -2450,8 +2663,8 @@ button, input, select {
 
 .chat-input:focus {
   outline: none;
-  border-color: var(--accent);
-  background: var(--bg-surface);
+  border-color: var(--brass-bright);
+  background: #101A2F;
 }
 
 .chat-send-btn {
@@ -2568,11 +2781,40 @@ button, input, select {
 }
 
 /* ==========================================================================
-   Print / Save as PDF Stylesheet
+   Print / Save as PDF Stylesheet — Crisp Paper & Dark Ink
    ========================================================================== */
 @media print {
+  html {
+    color-scheme: light;
+  }
+  :root {
+    --bg-canvas: #FFFFFF;
+    --bg-surface: #FFFFFF;
+    --bg-surface-solid: #FFFFFF;
+    --bg-surface-alt: #F6F4EF;
+    --ink-primary: #1A1410;
+    --ink-secondary: #3A322C;
+    --ink-muted: #5F564F;
+    --border-hairline: #D4C8B8;
+    --border-strong: #A69682;
+    --border-subtle: #E6DDD0;
+    --brass: #7B581C;
+    --brass-soft: #F7EFE0;
+    --sage: #1E6B47;
+    --sage-bg: #EAF6EF;
+    --sienna: #9E3422;
+    --sienna-bg: #FBECE9;
+    --ochre: #8A5A12;
+    --ochre-bg: #FBF3E2;
+  }
   body {
     background: #FFFFFF !important;
+    background-image: none !important;
+    color: #1A1410 !important;
+  }
+  h1, h2, h3, h4,
+  .shadbala-chart-head h3,
+  .sav-heatmap-label {
     color: #1A1410 !important;
   }
   .site-header,
@@ -2587,9 +2829,16 @@ button, input, select {
   .site-footer {
     display: none !important;
   }
-  .panel {
+  .panel,
+  .shadbala-chart-card,
+  .bav-matrix-table {
+    background: #FFFFFF !important;
     box-shadow: none !important;
     border: 1px solid #C8B8A6 !important;
+  }
+  .bav-matrix-table thead th,
+  .sav-heatmap-label {
+    background: #F6F4EF !important;
   }
   .charts-grid {
     grid-template-columns: repeat(2, 1fr) !important;

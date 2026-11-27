@@ -254,6 +254,161 @@ export function computeAshtakavarga(kundli) {
 }
 
 /**
+ * BPHS Ch. 27: Six-Fold Planetary Strength (Shadbala) in Virupas (Shashtiamsas) and Rupas (Virupas / 60).
+ * Computes Sthana, Dig, Kala, Cheshta, Naisargika, and Drik Bala for all 7 visible Grahas.
+ */
+export function computeShadbala(kundli, aspects) {
+  const sevenIds = ['Sun', 'Moon', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn'];
+  const byId = Object.fromEntries(kundli.planets.map((p) => [p.id, p]));
+  const sun = byId.Sun;
+  const moon = byId.Moon;
+
+  // BPHS Ch. 27 exact exaltation deep-point longitudes (sidereal degrees)
+  const exaltPoints = {
+    Sun: 10,      // 10° Aries
+    Moon: 33,     // 3° Taurus
+    Mars: 298,    // 28° Capricorn
+    Mercury: 165, // 15° Virgo
+    Jupiter: 95,  // 5° Cancer
+    Venus: 357,   // 27° Pisces
+    Saturn: 200,  // 20° Libra
+  };
+
+  // BPHS Ch. 27 exact Naisargika Bala (Natural Strength in Virupas)
+  const naisargika = {
+    Sun: 60.0,
+    Moon: 51.43,
+    Venus: 42.86,
+    Jupiter: 34.29,
+    Mercury: 25.71,
+    Mars: 17.14,
+    Saturn: 8.57,
+  };
+
+  // BPHS Ch. 27 Minimum Required Shadbala in Rupas
+  const minRequiredRupas = {
+    Sun: 6.5,
+    Moon: 6.0,
+    Mars: 5.0,
+    Mercury: 7.0,
+    Jupiter: 6.5,
+    Venus: 5.5,
+    Saturn: 5.0,
+  };
+
+  // Moon-Sun elongation for Paksha Bala (0..180°)
+  let moonSunDiff = ((moon.siderealLon - sun.siderealLon) % 360 + 360) % 360;
+  if (moonSunDiff > 180) moonSunDiff = 360 - moonSunDiff;
+  const pakshaBenefic = (moonSunDiff / 180) * 60; // Full Moon = 60, New Moon = 0
+  const pakshaMalefic = 60 - pakshaBenefic;       // New Moon = 60 for malefics
+
+  // Approximate local solar hour for Nathonnata (day/night strength)
+  const localHour = (kundli.meta.hour || 12) + (kundli.meta.minute || 0) / 60;
+  const distFromNoon = Math.min(Math.abs(localHour - 12), 24 - Math.abs(localHour - 12));
+  const dayFactor = (12 - distFromNoon) / 12; // 1 at noon, 0 at midnight
+
+  const rows = sevenIds.map((id) => {
+    const p = byId[id];
+
+    // 1. Sthana Bala (Uchcha Bala + Saptavargaja/Dignity + Kendradi Bala + Ojayugma)
+    let debilLon = (exaltPoints[id] + 180) % 360;
+    let arcFromDebil = Math.abs(p.siderealLon - debilLon);
+    if (arcFromDebil > 180) arcFromDebil = 360 - arcFromDebil;
+    const uchchaBala = (arcFromDebil / 180) * 60; // 0..60 Virupas
+
+    const digMap = {
+      exalted: 90,
+      moolatrikona: 84,
+      own: 78,
+      friend: 58,
+      neutral: 44,
+      enemy: 28,
+      debilitated: 18,
+    };
+    const vargaBala = (digMap[p.dignity.code] ?? 44) + (p.rashiNum === p.navamshaNum ? 24 : 0);
+    const kendradi = [1, 4, 7, 10].includes(p.house) ? 60 : [2, 5, 8, 11].includes(p.house) ? 30 : 15;
+    const sthana = uchchaBala + vargaBala + kendradi;
+
+    // 2. Dig Bala (0..60 Virupas)
+    const dig = (computeDigBalaPct(id, p.house) / 100) * 60;
+
+    // 3. Kala Bala (Paksha + Nathonnata + Tribhaga baseline)
+    const isNatBenefic = ['Jupiter', 'Venus', 'Mercury', 'Moon'].includes(id);
+    const paksha = id === 'Moon' ? pakshaBenefic * 1.4 : isNatBenefic ? pakshaBenefic : pakshaMalefic;
+    let nathonnata = 30;
+    if (['Sun', 'Jupiter', 'Venus'].includes(id)) nathonnata = dayFactor * 60;
+    else if (['Moon', 'Mars', 'Saturn'].includes(id)) nathonnata = (1 - dayFactor) * 60;
+    else nathonnata = 60; // Mercury strong both day and night
+    const kala = paksha + nathonnata + 24;
+
+    // 4. Cheshta / Ayana Bala (Motional + Declination)
+    let cheshta = 30;
+    if (id === 'Sun' || id === 'Moon') {
+      // Ayana / Uttarayana-style solar/lunar seasonal strength
+      const trop = p.tropicalLon ?? p.siderealLon;
+      cheshta = 30 + 25 * Math.sin(((trop + 90) * Math.PI) / 180);
+    } else if (p.isRetrograde) {
+      cheshta = 56; // High Cheshta Bala in Vakri state (BPHS Ch. 27)
+    } else if (p.isCombust) {
+      cheshta = 14;
+    } else {
+      cheshta = 32;
+    }
+
+    // 5. Naisargika Bala (fixed BPHS table)
+    const naisargikaVal = naisargika[id];
+
+    // 6. Drik Bala (Aspectual strength from aspects falling on planet's house)
+    const incoming = aspects.aspectsOnHouse[p.house] || [];
+    let drik = 0;
+    for (const aspId of incoming) {
+      if (aspId === id) continue;
+      if (aspId === 'Jupiter') drik += 18;
+      else if (aspId === 'Venus') drik += 12;
+      else if (aspId === 'Mercury' || aspId === 'Moon') drik += 8;
+      else if (aspId === 'Saturn') drik -= 12;
+      else if (aspId === 'Mars') drik -= 10;
+      else if (aspId === 'Sun') drik -= 4;
+    }
+    drik = Math.max(-30, Math.min(45, drik));
+
+    const totalVirupas = Math.max(120, sthana + dig + kala + cheshta + naisargikaVal + drik);
+    const totalRupas = totalVirupas / 60;
+    const required = minRequiredRupas[id];
+    const ratio = totalRupas / required;
+
+    return {
+      id,
+      planet: p,
+      sthana: Number(sthana.toFixed(1)),
+      dig: Number(dig.toFixed(1)),
+      kala: Number(kala.toFixed(1)),
+      cheshta: Number(cheshta.toFixed(1)),
+      naisargika: naisargikaVal,
+      drik: Number(drik.toFixed(1)),
+      totalVirupas: Number(totalVirupas.toFixed(1)),
+      totalRupas: Number(totalRupas.toFixed(2)),
+      requiredRupas: required,
+      ratio: Number(ratio.toFixed(2)),
+      pctOfRequired: Math.round(ratio * 100),
+      meetsRequirement: totalRupas >= required,
+    };
+  });
+
+  // Rank planets by ratio (1 = strongest)
+  const sortedByRatio = [...rows].sort((a, b) => b.ratio - a.ratio);
+  sortedByRatio.forEach((item, idx) => {
+    item.rank = idx + 1;
+  });
+
+  return {
+    planets: rows,
+    strongest: sortedByRatio[0],
+    weakest: sortedByRatio[sortedByRatio.length - 1],
+  };
+}
+
+/**
  * BPHS Ch. 32: Compute 7 Chara Karakas (ordered by descending degrees inside sign among Sun..Saturn).
  */
 export function computeCharaKarakas(planets) {
@@ -758,6 +913,7 @@ export function generateClassicalAnalysis(kundli, referenceDate = new Date()) {
 
   const aspects = computePlanetaryAspects(kundli.planets);
   const ashtakavarga = computeAshtakavarga(kundli);
+  const shadbala = computeShadbala(kundli, aspects);
   const charaKarakas = computeCharaKarakas(kundli.planets);
   const arudhaLagna = computeArudhaLagna(kundli);
   const planetaryProfiles = buildPlanetaryProfiles(kundli);
@@ -857,6 +1013,7 @@ export function generateClassicalAnalysis(kundli, referenceDate = new Date()) {
     lagnaRoles: roles,
     aspects,
     ashtakavarga,
+    shadbala,
     charaKarakas,
     arudhaLagna,
     planetaryProfiles,

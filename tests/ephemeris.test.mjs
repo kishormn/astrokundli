@@ -6,6 +6,7 @@ import { renderNorthIndianSVG, renderSouthIndianSVG } from '../js/charts.js';
 import {
   computeAshtakavarga,
   computeAvasthas,
+  computeShadbala,
   generateClassicalAnalysis,
 } from '../js/predictions.js';
 import { parseQuestion, answerAstroQuestion } from '../js/oracle.js';
@@ -187,6 +188,18 @@ test('BPHS + Brihat Jataka analysis: exact 337-Bindu Ashtakavarga, Baladi Avasth
   assert.equal(analysis.futureForecast.yearlyTimeline.length, 5);
   assert.equal(analysis.futureForecast.yearlyTimeline[0].year, 2026);
   assert.equal(analysis.futureForecast.yearlyTimeline[4].year, 2030);
+
+  // BPHS Ch. 27: Six-fold Shadbala validation
+  const sb = analysis.shadbala;
+  assert.equal(typeof computeShadbala, 'function');
+  assert.equal(sb.planets.length, 7);
+  const sunSb = sb.planets.find((p) => p.id === 'Sun');
+  const satSb = sb.planets.find((p) => p.id === 'Saturn');
+  assert.equal(sunSb.naisargika, 60.0);
+  assert.equal(satSb.naisargika, 8.57);
+  assert.ok(sb.planets.every((p) => p.totalRupas > 0 && p.rank >= 1 && p.rank <= 7));
+  assert.equal(sb.strongest.rank, 1);
+  assert.equal(sb.weakest.rank, 7);
 });
 
 test('Interactive Q&A Oracle parses domain + target year and computes Prashna + timing windows', () => {

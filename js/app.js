@@ -128,6 +128,7 @@ const els = {
   exportSouthPng: document.getElementById('export-south-png'),
 
   analysisContainer: document.getElementById('analysis-container'),
+  strengthContainer: document.getElementById('strength-container'),
   predictionsContainer: document.getElementById('predictions-container'),
   planetsTbody: document.getElementById('planets-tbody'),
   dashaContainer: document.getElementById('dasha-container'),
@@ -417,9 +418,9 @@ function syncChartHighlights() {
   allRegions.forEach((el) => {
     const h = Number(el.dataset.house);
     const isLagna = h === 1;
-    let fill = isLagna ? '#FFF3D9' : '#FFFDF8';
-    if (state.hoveredHouse === h) fill = '#FDE8BF';
-    if (state.selectedHouse === h) fill = '#FAD99C';
+    let fill = isLagna ? '#28231A' : '#121C30';
+    if (state.hoveredHouse === h) fill = '#1D2C47';
+    if (state.selectedHouse === h) fill = '#2D271C';
     el.setAttribute('fill', fill);
   });
 }
@@ -852,7 +853,7 @@ const QUICK_QUESTIONS = [
   'Health and peace of mind right now?',
 ];
 
-const VALID_VIEWS = ['home', 'analysis', 'predictions', 'planets', 'dasha', 'panchang', 'yogas'];
+const VALID_VIEWS = ['home', 'analysis', 'strength', 'predictions', 'planets', 'dasha', 'panchang', 'yogas'];
 
 function updateSubpageContext() {
   const k = state.kundli;
@@ -1143,11 +1144,261 @@ function renderYogasTab() {
     .join('');
 }
 
+const ZODIAC_GLYPHS = ['♈', '♉', '♊', '♋', '♌', '♍', '♎', '♏', '♐', '♑', '♒', '♓'];
+
+function renderStrengthPage() {
+  const k = state.kundli;
+  const a = state.analysis;
+  if (!k || !a || !els.strengthContainer) return;
+
+  const sb = a.shadbala;
+  const av = a.ashtakavarga;
+  const lang = state.lang;
+
+  const gName = (id) => {
+    const g = GRAHAS[id];
+    if (!g) return id;
+    return lang === 'hi' ? g.hi : lang === 'kn' ? g.kn : g.en;
+  };
+  const rShort = (r) => (lang === 'hi' ? r.hi : lang === 'kn' ? r.kn : r.shortSa);
+
+  // Build crisp SVG Vertical Bar Chart for Shadbala (Rupas)
+  const maxRupas = Math.max(9.5, ...sb.planets.map((p) => p.totalRupas)) * 1.12;
+  const chartW = 760;
+  const chartH = 260;
+  const padL = 52;
+  const padR = 24;
+  const padT = 26;
+  const padB = 46;
+  const plotW = chartW - padL - padR;
+  const plotH = chartH - padT - padB;
+  const slotW = plotW / sb.planets.length;
+  const barW = Math.min(52, slotW * 0.56);
+
+  const yTicks = [0, 2, 4, 6, 8, 10].filter((v) => v <= Math.ceil(maxRupas));
+  const yGridSvg = yTicks
+    .map((val) => {
+      const y = padT + plotH - (val / maxRupas) * plotH;
+      return `
+        <line x1="${padL}" y1="${y.toFixed(1)}" x2="${chartW - padR}" y2="${y.toFixed(1)}" stroke="rgba(227,190,114,0.14)" stroke-dasharray="${val === 0 ? '' : '3 4'}"/>
+        <text x="${padL - 10}" y="${y.toFixed(1)}" text-anchor="end" dominant-baseline="central" font-size="11" fill="#9FB0CA" font-family="'JetBrains Mono', monospace">${val}R</text>
+      `;
+    })
+    .join('');
+
+  const barsSvg = sb.planets
+    .map((row, idx) => {
+      const cx = padL + slotW * idx + slotW / 2;
+      const barH = Math.max(8, (row.totalRupas / maxRupas) * plotH);
+      const x = cx - barW / 2;
+      const y = padT + plotH - barH;
+      const reqY = padT + plotH - (row.requiredRupas / maxRupas) * plotH;
+
+      let barFill = '#E6C36E'; // Gold balanced
+      if (row.rank === 1) barFill = '#F4C95D'; // Luminous Sovereign Gold
+      else if (row.pctOfRequired >= 115) barFill = '#4CD98B'; // Vibrant Emerald
+      else if (row.pctOfRequired >= 95) barFill = '#E2B857'; // Warm Gold
+      else barFill = '#E8734A'; // Warm Terracotta
+
+      return `
+        <g class="shadbala-bar-group">
+          <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${barH.toFixed(1)}" rx="5" fill="${barFill}" opacity="0.92"/>
+          <!-- BPHS Minimum Required Rupa marker -->
+          <line x1="${(x - 5).toFixed(1)}" y1="${reqY.toFixed(1)}" x2="${(x + barW + 5).toFixed(1)}" y2="${reqY.toFixed(1)}" stroke="#F5EFE2" stroke-width="1.6" stroke-dasharray="3 2" opacity="0.8"/>
+          <text x="${cx.toFixed(1)}" y="${(y - 8).toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#F5EFE2" font-family="'JetBrains Mono', monospace">${row.totalRupas.toFixed(1)}R</text>
+          <text x="${cx.toFixed(1)}" y="${(padT + plotH + 18).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="600" fill="#E6C36E">${escapeHtml(gName(row.id))}</text>
+          <text x="${cx.toFixed(1)}" y="${(padT + plotH + 34).toFixed(1)}" text-anchor="middle" font-size="10" fill="#9FB0CA" font-family="'JetBrains Mono', monospace">${row.pctOfRequired}% (#${row.rank})</text>
+        </g>
+      `;
+    })
+    .join('');
+
+  const barChartHtml = `
+    <div class="shadbala-chart-card">
+      <div class="shadbala-chart-head">
+        <div>
+          <h3>Shadbala Planetary Strength (Rupas)</h3>
+          <span class="shadbala-chart-sub">Six-fold Parashari strength vs dashed BPHS minimum requirement markers</span>
+        </div>
+        <div class="shadbala-legend">
+          <span><i style="background:#F4C95D"></i> Rank #1</span>
+          <span><i style="background:#4CD98B"></i> Strong (≥115%)</span>
+          <span><i style="background:#E2B857"></i> Adequate</span>
+          <span><i style="background:#E8734A"></i> Sensitive (&lt;95%)</span>
+        </div>
+      </div>
+      <div class="shadbala-svg-wrap">
+        <svg viewBox="0 0 ${chartW} ${chartH}" class="shadbala-svg" role="img" aria-label="Shadbala planetary strength vertical bar chart">
+          ${yGridSvg}
+          ${barsSvg}
+        </svg>
+      </div>
+    </div>
+  `;
+
+  // Full 7x12 Bhinnashtakavarga Matrix + Heat-Mapped Sarvashtakavarga Total Row
+  const rashiHeaders = RASHIS.map(
+    (r, idx) => `
+      <th title="${escapeHtml(r.sa)} (${escapeHtml(r.en)})">
+        <div class="bav-glyph">${ZODIAC_GLYPHS[idx]}</div>
+        <div class="bav-rashi">${escapeHtml(rShort(r))}</div>
+      </th>
+    `
+  ).join('');
+
+  const bavRows = ['Sun', 'Moon', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn']
+    .map((id) => {
+      const scores = av.bav[id];
+      const total = scores.reduce((s, n) => s + n, 0);
+      const cells = scores
+        .map((n) => {
+          const cls = n >= 6 ? 'bav-cell--high' : n <= 2 ? 'bav-cell--low' : '';
+          return `<td class="mono ${cls}">${n}</td>`;
+        })
+        .join('');
+      return `
+        <tr>
+          <td class="bav-planet-col">
+            <span class="graha-cell">
+              <span class="graha-dot" style="background:${GRAHAS[id].color}"></span>
+              <span>${escapeHtml(gName(id))}</span>
+            </span>
+          </td>
+          ${cells}
+          <td class="mono bav-row-total">${total}</td>
+        </tr>
+      `;
+    })
+    .join('');
+
+  const savHeatCells = av.savByRashi
+    .map((bindus, idx) => {
+      let heatCls = 'sav-heat--mid';
+      if (bindus >= 33) heatCls = 'sav-heat--peak';
+      else if (bindus >= 30) heatCls = 'sav-heat--strong';
+      else if (bindus >= 26) heatCls = 'sav-heat--mid';
+      else if (bindus >= 23) heatCls = 'sav-heat--warm';
+      else heatCls = 'sav-heat--low';
+
+      return `<td class="mono sav-heat-cell ${heatCls}" title="${escapeHtml(RASHIS[idx].sa)}: ${bindus} Bindus">${bindus}</td>`;
+    })
+    .join('');
+
+  const strongestHouse = [...av.savByHouse].sort((x, y) => y.bindus - x.bindus)[0];
+
+  // 6-Fold Shadbala Breakdown Table
+  const shadbalaRows = sb.planets
+    .map(
+      (r) => `
+      <tr>
+        <td>
+          <span class="graha-cell">
+            <span class="graha-dot" style="background:${r.planet.color}"></span>
+            <span>${escapeHtml(gName(r.id))}</span>
+          </span>
+        </td>
+        <td class="mono">${r.sthana}</td>
+        <td class="mono">${r.dig}</td>
+        <td class="mono">${r.kala}</td>
+        <td class="mono">${r.cheshta}</td>
+        <td class="mono">${r.naisargika}</td>
+        <td class="mono">${r.drik >= 0 ? `+${r.drik}` : r.drik}</td>
+        <td class="mono"><strong>${r.totalVirupas}</strong></td>
+        <td class="mono"><strong>${r.totalRupas}</strong> / ${r.requiredRupas}</td>
+        <td>
+          <span class="status-pill status--${r.meetsRequirement ? 'auspicious' : 'present'}">
+            #${r.rank} · ${r.pctOfRequired}%
+          </span>
+        </td>
+      </tr>
+    `
+    )
+    .join('');
+
+  els.strengthContainer.innerHTML = `
+    <div class="karaka-strip">
+      <div class="karaka-box">
+        <div class="karaka-label">Strongest Graha (Rank #1)</div>
+        <div class="karaka-val">${escapeHtml(gName(sb.strongest.id))} (${sb.strongest.totalRupas} R)</div>
+        <div class="karaka-sub">${sb.strongest.pctOfRequired}% of BPHS minimum (${sb.strongest.totalVirupas} Virupas)</div>
+      </div>
+      <div class="karaka-box">
+        <div class="karaka-label">Most Sensitive Graha (#7)</div>
+        <div class="karaka-val">${escapeHtml(gName(sb.weakest.id))} (${sb.weakest.totalRupas} R)</div>
+        <div class="karaka-sub">${sb.weakest.pctOfRequired}% of BPHS minimum</div>
+      </div>
+      <div class="karaka-box">
+        <div class="karaka-label">Powerhouse Sign (SAV)</div>
+        <div class="karaka-val">${escapeHtml(strongestHouse.rashi.sa)} (H${strongestHouse.house})</div>
+        <div class="karaka-sub">${strongestHouse.bindus} Bindus · ${escapeHtml(HOUSE_INFO[strongestHouse.house - 1].title)}</div>
+      </div>
+      <div class="karaka-box">
+        <div class="karaka-label">Sarvashtakavarga Total</div>
+        <div class="karaka-val">${av.totalBindus} Bindus</div>
+        <div class="karaka-sub">Exact Brihat Jataka Ch. 9 matrix</div>
+      </div>
+    </div>
+
+    ${barChartHtml}
+
+    <h3 class="sub-heading">
+      <span>Bhinnashtakavarga Matrix &amp; Sarvashtakavarga Heat-Map</span>
+      <span class="source-tag">Brihat Jataka Ch. 9 · 7 Grahas × 12 Rashis = ${av.totalBindus} Bindus</span>
+    </h3>
+    <div class="table-wrap">
+      <table class="jyotish-table bav-matrix-table">
+        <thead>
+          <tr>
+            <th>Graha</th>
+            ${rashiHeaders}
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${bavRows}
+        </tbody>
+        <tfoot>
+          <tr class="sav-heatmap-row">
+            <td class="sav-heatmap-label">Overall SAV</td>
+            ${savHeatCells}
+            <td class="mono sav-heat-total">${av.totalBindus}</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <h3 class="sub-heading">
+      <span>Six-Fold Shadbala Components (Virupas &amp; Rupas)</span>
+      <span class="source-tag">BPHS Ch. 27 · 60 Virupas = 1 Rupa</span>
+    </h3>
+    <div class="table-wrap">
+      <table class="jyotish-table">
+        <thead>
+          <tr>
+            <th>Graha</th>
+            <th>Sthana</th>
+            <th>Dig</th>
+            <th>Kala</th>
+            <th>Cheshta</th>
+            <th>Naisargika</th>
+            <th>Drik</th>
+            <th>Virupas</th>
+            <th>Rupas / Req</th>
+            <th>Rank</th>
+          </tr>
+        </thead>
+        <tbody>${shadbalaRows}</tbody>
+      </table>
+    </div>
+  `;
+}
+
 function renderAll() {
   renderSummaryRibbon();
   updateSubpageContext();
   renderCharts();
   renderAnalysisTab();
+  renderStrengthPage();
   renderPredictionsTab();
   renderPlanetsTable();
   renderDashaTab();

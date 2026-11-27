@@ -22,7 +22,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="./css/styles.css?v=4" />
+  <link rel="stylesheet" href="./css/styles.css?v=5" />
 </head>
 <body>
   <!-- Masthead -->
@@ -399,6 +399,19 @@
                 </span>
               </span>
             </button>
+
+            <button type="button" class="report-nav-btn report-nav-btn--gold report-nav-btn--wide" data-nav="strength">
+              <span class="report-nav-top">
+                <span class="report-nav-title">Planetary Strength (Shadbala &amp; Ashtakavarga)</span>
+                <span class="report-nav-arrow" aria-hidden="true">→</span>
+              </span>
+              <span class="report-nav-desc">Visual 6-fold Shadbala bar chart &amp; complete 7×12 Bhinnashtakavarga heat-map matrix.</span>
+              <span class="report-nav-reveal">
+                <span class="report-nav-reveal-inner">
+                  <strong>Clicking reveals:</strong> Interactive Shadbala Rupa bar chart vs BPHS minimums, Sthana/Dig/Kala/Cheshta/Naisargika/Drik breakdown, and color-coded 337-Bindu Ashtakavarga grid across all 12 signs.
+                </span>
+              </span>
+            </button>
           </div>
         </section>
       </div>
@@ -429,6 +442,7 @@
           </div>
           <div class="subpage-pills" role="navigation" aria-label="Switch report page">
             <button type="button" class="subpage-pill" data-nav="analysis" data-reveal="5 life pillars, Chara Karakas, Avasthas &amp; 337-Bindu SAV">Birth Chart Analysis</button>
+            <button type="button" class="subpage-pill" data-nav="strength" data-reveal="Visual Shadbala bar chart &amp; 7×12 Bhinnashtakavarga heat-map">Shadbala &amp; Ashtakavarga</button>
             <button type="button" class="subpage-pill" data-nav="predictions" data-reveal="Active Dasha phase, live Gochara transits &amp; 5-year forecast">Future Predictions</button>
             <button type="button" class="subpage-pill" data-nav="planets" data-reveal="Exact degrees, Nakshatras, Navamsha D-9 &amp; dignities">Graha Sthiti</button>
             <button type="button" class="subpage-pill" data-nav="dasha" data-reveal="120-year Mahadasha &amp; nested Antardasha dates">Vimshottari Dasha</button>
@@ -436,6 +450,15 @@
             <button type="button" class="subpage-pill" data-nav="yogas" data-reveal="Raja &amp; Dhana Yogas, Mangal Dosha, Kaal Sarp &amp; Sade Sati">Yogas &amp; Doshas</button>
           </div>
         </nav>
+
+        <!-- Sub-page: Planetary Strength (Shadbala & Ashtakavarga) -->
+        <section id="view-strength" class="panel subpage-content page-view" data-view="strength" aria-label="Planetary Strength Shadbala and Ashtakavarga">
+          <div class="subpage-title-row">
+            <h2>Planetary Strength (Shadbala &amp; Ashtakavarga)</h2>
+            <span class="source-tag">BPHS Ch. 27 &amp; Brihat Jataka Ch. 9</span>
+          </div>
+          <div id="strength-container"></div>
+        </section>
 
         <!-- Sub-page: Birth Chart Analysis -->
         <section id="view-analysis" class="panel subpage-content page-view" data-view="analysis" aria-label="Birth Chart Analysis">

@@ -24,16 +24,16 @@ export const RASHIS = [
 ];
 
 export const GRAHAS = {
-  Ascendant: { id: 'Ascendant', en: 'Ascendant', sa: 'Lagna', hi: 'लग्न', kn: 'ಲಗ್ನ', abbrEn: 'Asc', abbrHi: 'लग्न', abbrKn: 'ಲಗ್ನ', color: '#D9431F' },
-  Sun: { id: 'Sun', en: 'Sun', sa: 'Surya', hi: 'सूर्य', kn: 'ಸೂರ್ಯ', abbrEn: 'Su', abbrHi: 'सू', abbrKn: 'ಸೂ', color: '#D95414' },
-  Moon: { id: 'Moon', en: 'Moon', sa: 'Chandra', hi: 'चंद्र', kn: 'ಚಂದ್ರ', abbrEn: 'Mo', abbrHi: 'चं', abbrKn: 'ಚಂ', color: '#1B5E8A' },
-  Mars: { id: 'Mars', en: 'Mars', sa: 'Mangal', hi: 'मंगल', kn: 'ಕುಜ', abbrEn: 'Ma', abbrHi: 'मं', abbrKn: 'ಕು', color: '#C22A2A' },
-  Mercury: { id: 'Mercury', en: 'Mercury', sa: 'Budha', hi: 'बुध', kn: 'ಬುಧ', abbrEn: 'Me', abbrHi: 'बु', abbrKn: 'ಬು', color: '#157A54' },
-  Jupiter: { id: 'Jupiter', en: 'Jupiter', sa: 'Guru', hi: 'गुरु', kn: 'ಗುರು', abbrEn: 'Ju', abbrHi: 'गु', abbrKn: 'ಗು', color: '#B87200' },
-  Venus: { id: 'Venus', en: 'Venus', sa: 'Shukra', hi: 'शुक्र', kn: 'ಶುಕ್ರ', abbrEn: 'Ve', abbrHi: 'शु', abbrKn: 'ಶು', color: '#9E2E6E' },
-  Saturn: { id: 'Saturn', en: 'Saturn', sa: 'Shani', hi: 'शनि', kn: 'ಶನಿ', abbrEn: 'Sa', abbrHi: 'श', abbrKn: 'ಶ', color: '#213B6B' },
-  Rahu: { id: 'Rahu', en: 'Rahu', sa: 'Rahu', hi: 'राहु', kn: 'ರಾಹು', abbrEn: 'Ra', abbrHi: 'रा', abbrKn: 'ರಾ', color: '#2B5E6B' },
-  Ketu: { id: 'Ketu', en: 'Ketu', sa: 'Ketu', hi: 'केतु', kn: 'ಕೇತು', abbrEn: 'Ke', abbrHi: 'के', abbrKn: 'ಕೇ', color: '#7D4D2B' },
+  Ascendant: { id: 'Ascendant', en: 'Ascendant', sa: 'Lagna', hi: 'लग्न', kn: 'ಲಗ್ನ', abbrEn: 'Asc', abbrHi: 'लग्न', abbrKn: 'ಲಗ್ನ', color: '#F5B041' },
+  Sun: { id: 'Sun', en: 'Sun', sa: 'Surya', hi: 'सूर्य', kn: 'ಸೂರ್ಯ', abbrEn: 'Su', abbrHi: 'सू', abbrKn: 'ಸೂ', color: '#FF8C42' },
+  Moon: { id: 'Moon', en: 'Moon', sa: 'Chandra', hi: 'चंद्र', kn: 'ಚಂದ್ರ', abbrEn: 'Mo', abbrHi: 'चं', abbrKn: 'ಚಂ', color: '#7CC6FE' },
+  Mars: { id: 'Mars', en: 'Mars', sa: 'Mangal', hi: 'मंगल', kn: 'ಕುಜ', abbrEn: 'Ma', abbrHi: 'मं', abbrKn: 'ಕು', color: '#FF6B6B' },
+  Mercury: { id: 'Mercury', en: 'Mercury', sa: 'Budha', hi: 'बुध', kn: 'ಬುಧ', abbrEn: 'Me', abbrHi: 'बु', abbrKn: 'ಬು', color: '#52E5A8' },
+  Jupiter: { id: 'Jupiter', en: 'Jupiter', sa: 'Guru', hi: 'गुरु', kn: 'ಗುರು', abbrEn: 'Ju', abbrHi: 'गु', abbrKn: 'ಗು', color: '#FFD166' },
+  Venus: { id: 'Venus', en: 'Venus', sa: 'Shukra', hi: 'शुक्र', kn: 'ಶುಕ್ರ', abbrEn: 'Ve', abbrHi: 'शु', abbrKn: 'ಶು', color: '#F48FB1' },
+  Saturn: { id: 'Saturn', en: 'Saturn', sa: 'Shani', hi: 'शनि', kn: 'ಶನಿ', abbrEn: 'Sa', abbrHi: 'श', abbrKn: 'ಶ', color: '#9BB8FF' },
+  Rahu: { id: 'Rahu', en: 'Rahu', sa: 'Rahu', hi: 'राहु', kn: 'ರಾಹು', abbrEn: 'Ra', abbrHi: 'रा', abbrKn: 'ರಾ', color: '#5ED3E0' },
+  Ketu: { id: 'Ketu', en: 'Ketu', sa: 'Ketu', hi: 'केतु', kn: 'ಕೇತು', abbrEn: 'Ke', abbrHi: 'के', abbrKn: 'ಕೇ', color: '#DDA978' },
 };
 
 export const HOUSE_INFO = [

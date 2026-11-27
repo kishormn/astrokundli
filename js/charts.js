@@ -9,20 +9,20 @@ import { RASHIS, HOUSE_INFO } from './jyotish.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
-// Palette embedded into SVG so standalone exported SVG & PNG match the Royal Observatory UI
+// Palette embedded into SVG matching the Nebula Slate & Champagne Gold Observatory UI
 const THEME = {
-  bg: '#FFFDF8',
-  bgLagna: '#FFF3D9',
-  bgHover: '#FDE8BF',
-  bgActive: '#FAD99C',
-  borderOuter: '#1C3B5A',
-  borderInner: '#5E7A94',
-  borderSubtle: '#D6C7B2',
-  inkPrimary: '#16283B',
-  inkMuted: '#5C6B7A',
-  accent: '#D9431F',
-  gold: '#D48A15',
-  rashiNum: '#1C6475',
+  bg: '#121C30',
+  bgLagna: '#28231A',
+  bgHover: '#1D2C47',
+  bgActive: '#2D271C',
+  borderOuter: '#DFBA69',
+  borderInner: '#566A8B',
+  borderSubtle: '#2C3D5A',
+  inkPrimary: '#F5EFE2',
+  inkMuted: '#9FB0CA',
+  accent: '#F59E0B',
+  gold: '#E6C36E',
+  rashiNum: '#67C9D6',
 };
 
 /**
