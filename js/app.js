@@ -1371,6 +1371,7 @@ function init() {
     if (brandTaglineEl) {
       brandTaglineEl.textContent = BRAND_TAGLINES[safeLang];
     }
+    document.title = `AstroKundli — ${BRAND_TAGLINES[safeLang]}`;
     try {
       localStorage.setItem(LANG_KEY, safeLang);
     } catch {
