@@ -795,8 +795,14 @@ button, input, select {
 }
 
 .charts-grid.mode-single {
-  grid-template-columns: minmax(0, 500px) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 540px);
+  justify-content: center;
   align-items: start;
+}
+
+.charts-grid.mode-single .chart-header,
+.charts-grid.mode-single .chart-svg-frame {
+  max-width: 520px;
 }
 
 .chart-column {
