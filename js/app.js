@@ -154,6 +154,9 @@ const els = {
   printModalCancel: document.getElementById('print-modal-cancel'),
   btnPrintChart: document.getElementById('btn-print-chart'),
   btnPrintFull: document.getElementById('btn-print-full'),
+  printActiveBadge: document.getElementById('print-active-badge'),
+  printActiveTitle: document.getElementById('print-active-title'),
+  printActiveDesc: document.getElementById('print-active-desc'),
 };
 
 function escapeHtml(str) {
@@ -1976,9 +1979,38 @@ function init() {
     computeAndRender(false);
   });
 
-  // Print / PDF Choice Modal (Only Chart vs Entire Analysis Report)
+  // Print / PDF Choice Modal (Only Active Chart/View vs Entire Analysis Report)
+  const VIEW_TITLES = {
+    analysis: 'Birth Chart Analysis',
+    strength: 'Planetary Strength (Shadbala & Ashtakavarga)',
+    predictions: 'Future Predictions',
+    planets: 'Graha Sthiti (Planetary Positions)',
+    dasha: 'Vimshottari Mahadasha & Antardasha',
+    panchang: 'Panchang & Avakahada Chakra',
+    yogas: 'Yogas & Doshas',
+  };
+
+  const getActiveChartInfo = () => {
+    const k = state.kundli;
+    const chart = k ? k.charts[state.varga] || k.charts.d1 : null;
+    const chartTitle = chart
+      ? state.lang === 'hi'
+        ? chart.titleHi
+        : state.lang === 'kn'
+        ? chart.titleKn
+        : chart.titleEn
+      : 'Janam Kundli';
+    const styleLabel =
+      state.chartStyle === 'north'
+        ? 'North Indian'
+        : state.chartStyle === 'south'
+        ? 'South Indian'
+        : 'North & South Indian';
+    return { chart, chartTitle, styleLabel };
+  };
+
   const cleanupPrintMode = () => {
-    document.body.classList.remove('print-mode-chart', 'print-mode-full');
+    document.body.classList.remove('print-mode-chart', 'print-mode-active-subpage', 'print-mode-full');
   };
 
   const openPrintModal = () => {
@@ -1991,6 +2023,23 @@ function init() {
       const moon = k.planets.find((p) => p.id === 'Moon');
       els.printModalContext.textContent = `${k.meta.name} · ${k.ascendant.rashi.sa} Lagna · ${moon.rashi.sa} Rashi`;
     }
+
+    if (state.currentView === 'home') {
+      const { chartTitle, styleLabel } = getActiveChartInfo();
+      if (els.printActiveBadge) els.printActiveBadge.textContent = `Active · ${styleLabel}`;
+      if (els.printActiveTitle) els.printActiveTitle.textContent = `Only ${chartTitle}`;
+      if (els.printActiveDesc) {
+        els.printActiveDesc.textContent = `Prints only your currently active ${chartTitle} (${styleLabel}) with the birth details banner and summary ribbon.`;
+      }
+    } else {
+      const viewTitle = VIEW_TITLES[state.currentView] || 'Current Report';
+      if (els.printActiveBadge) els.printActiveBadge.textContent = 'Active Page';
+      if (els.printActiveTitle) els.printActiveTitle.textContent = `Only ${viewTitle}`;
+      if (els.printActiveDesc) {
+        els.printActiveDesc.textContent = `Prints only the currently open ${viewTitle} section with the formal birth details header.`;
+      }
+    }
+
     els.printModal.hidden = false;
     setTimeout(() => els.btnPrintFull?.focus(), 40);
   };
@@ -2003,21 +2052,36 @@ function init() {
     closePrintModal();
     cleanupPrintMode();
     const isFull = mode === 'full';
-    document.body.classList.add(isFull ? 'print-mode-full' : 'print-mode-chart');
+    const isHome = state.currentView === 'home';
 
     if (isFull) {
+      document.body.classList.add('print-mode-full');
       renderPrintCover();
       renderPrintVargas();
+    } else if (isHome) {
+      renderCharts();
+      document.body.classList.add('print-mode-chart');
+    } else {
+      document.body.classList.add('print-mode-active-subpage');
     }
 
     const k = state.kundli;
     if (k && els.printBanner) {
-      const eyebrow = isFull
-        ? `<div class="print-section-eyebrow">Section I · Divisional Horoscope Charts</div>`
-        : '';
-      const heading = isFull
-        ? `Lagna (D-1) &amp; Navamsha (D-9) Charts — ${escapeHtml(k.meta.name)}`
-        : `Janam Kundli Chart Sheet — ${escapeHtml(k.meta.name)}`;
+      let eyebrow = '';
+      let heading = `Janam Kundli — ${escapeHtml(k.meta.name)}`;
+
+      if (isFull) {
+        eyebrow = `<div class="print-section-eyebrow">Section I · Divisional Horoscope Charts</div>`;
+        heading = `Lagna (D-1) &amp; Navamsha (D-9) Charts — ${escapeHtml(k.meta.name)}`;
+      } else if (isHome) {
+        const { chartTitle, styleLabel } = getActiveChartInfo();
+        eyebrow = `<div class="print-section-eyebrow">${escapeHtml(styleLabel)} Chart</div>`;
+        heading = `${escapeHtml(chartTitle)} — ${escapeHtml(k.meta.name)}`;
+      } else {
+        const viewTitle = VIEW_TITLES[state.currentView] || 'Horoscope Report';
+        heading = `${escapeHtml(viewTitle)} — ${escapeHtml(k.meta.name)}`;
+      }
+
       els.printBanner.innerHTML = `
         ${eyebrow}
         <h1 style="font-size:1.52rem;margin-bottom:4px;">${heading}</h1>

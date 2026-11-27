@@ -3121,13 +3121,17 @@ button, input, select {
     max-width: 100% !important;
     padding: 0 !important;
   }
-  .charts-grid {
+  .charts-grid:not(.mode-single) {
     display: grid !important;
     grid-template-columns: repeat(2, 1fr) !important;
     gap: 18px !important;
   }
-  .chart-column.is-hidden {
+  .charts-grid.mode-single {
     display: flex !important;
+    justify-content: center !important;
+  }
+  .chart-column.is-hidden {
+    display: none !important;
   }
   .print-banner {
     display: block !important;
@@ -3150,7 +3154,7 @@ button, input, select {
     content: attr(data-print-section);
   }
 
-  /* Mode 1: Print Charts Only (no cover pages; prints the currently selected divisional chart) */
+  /* Mode 1A: Print Only Active Chart (respects active D-1/D-9/Chandra/D-10 & North/South/Both) */
   body.print-mode-chart .print-cover,
   body.print-mode-chart .print-vargas {
     display: none !important;
@@ -3161,6 +3165,23 @@ button, input, select {
   body.print-mode-chart #subpage-shell,
   body.print-mode-chart .subpage-shell {
     display: none !important;
+  }
+
+  /* Mode 1B: Print Only Active Subpage (when triggered from a report tab like Shadbala, Dasha, etc.) */
+  body.print-mode-active-subpage .print-cover,
+  body.print-mode-active-subpage .print-vargas,
+  body.print-mode-active-subpage #view-home {
+    display: none !important;
+  }
+  body.print-mode-active-subpage #subpage-shell,
+  body.print-mode-active-subpage .subpage-shell {
+    display: block !important;
+  }
+  body.print-mode-active-subpage #subpage-shell .page-view {
+    display: none !important;
+  }
+  body.print-mode-active-subpage #subpage-shell .page-view.is-active {
+    display: block !important;
   }
 
   /* Mode 2: Print Entire Analysis Report (2 Cover Pages + All 4 Divisional Charts + All 7 Sections) */

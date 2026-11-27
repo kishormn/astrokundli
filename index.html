@@ -22,7 +22,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="./css/styles.css?v=8" />
+  <link rel="stylesheet" href="./css/styles.css?v=9" />
 </head>
 <body>
   <!-- Masthead -->
@@ -625,17 +625,17 @@
       </div>
 
       <div class="print-modal-body">
-        <p class="print-modal-prompt">Would you like to print only the Kundli charts or the entire Vedic analysis report?</p>
+        <p class="print-modal-prompt">Print only your currently active view/chart, or generate the entire Vedic analysis dossier?</p>
 
         <div class="print-modal-options">
           <button type="button" id="btn-print-chart" class="print-option-card print-option-card--chart">
             <span class="print-option-top">
-              <span class="print-option-badge">1-Page Sheet</span>
+              <span id="print-active-badge" class="print-option-badge">Active Chart</span>
               <span class="print-option-arrow" aria-hidden="true">→</span>
             </span>
-            <span class="print-option-title">Only Chart</span>
-            <span class="print-option-desc">
-              Birth details banner, Summary Ribbon (Lagna, Rashi, Nakshatra, Dasha), and both North &amp; South Indian Kundli charts.
+            <span id="print-active-title" class="print-option-title">Only Active Chart</span>
+            <span id="print-active-desc" class="print-option-desc">
+              Prints only the currently selected chart &amp; style with the birth details banner and summary ribbon.
             </span>
           </button>
 
