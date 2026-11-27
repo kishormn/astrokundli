@@ -37,8 +37,8 @@
   --ochre-bg: hsl(38, 62%, 93%);
 
   /* Typography */
-  --font-serif: 'Cormorant Garamond', 'Noto Serif Devanagari', Georgia, serif;
-  --font-sans: 'Plus Jakarta Sans', 'Noto Serif Devanagari', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Cormorant Garamond', 'Noto Serif Devanagari', 'Noto Serif Kannada', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', 'Noto Serif Devanagari', 'Noto Serif Kannada', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
   /* Spacing & Radius */

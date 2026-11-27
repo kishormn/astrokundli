@@ -111,7 +111,7 @@ test('India Independence Chart (15 Aug 1947, 00:00 IST, New Delhi) benchmark', (
   assert.equal(kundli.charts.chandra.lagnaRashiNum, 4);
 });
 
-test('North Indian & South Indian SVG renderers produce valid 12-region charts in EN & HI', () => {
+test('North Indian & South Indian SVG renderers produce valid 12-region charts in EN, HI & KN', () => {
   const kundli = generateJanamKundli({
     name: 'India Independence',
     place: 'New Delhi, India',
@@ -127,12 +127,17 @@ test('North Indian & South Indian SVG renderers produce valid 12-region charts i
   });
 
   for (const varga of ['d1', 'd9', 'chandra', 'd10']) {
-    for (const lang of ['en', 'hi']) {
+    for (const lang of ['en', 'hi', 'kn']) {
       const north = renderNorthIndianSVG(kundli, varga, { lang, showDegrees: true });
       const south = renderSouthIndianSVG(kundli, varga, { lang, showDegrees: true });
 
       assert.ok(north.startsWith('<svg') && north.endsWith('</svg>'));
       assert.ok(south.startsWith('<svg') && south.endsWith('</svg>'));
+
+      if (lang === 'kn') {
+        assert.ok(south.includes('ಲಗ್ನ'), `South ${varga} KN should include Kannada Lagna label`);
+        assert.ok(north.includes('ಸೂ') || north.includes('ಚಂ'), `North ${varga} KN should include Kannada planet abbreviations`);
+      }
 
       // Exactly 12 clickable house polygons in North Indian & 12 Rashi cells in South Indian
       const northRegions = north.match(/class="chart-region"/g) || [];

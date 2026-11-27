@@ -9,76 +9,76 @@
 import { computeSiderealChart, norm360, formatDMS, formatSignDM } from './ephemeris.js';
 
 export const RASHIS = [
-  { num: 1, en: 'Aries', sa: 'Mesha', hi: 'मेष', shortEn: 'Ar', shortSa: 'Mesh', lord: 'Mars', element: 'Fire', tatva: 'Agni', modality: 'Movable', varna: 'Kshatriya', vashya: 'Chatushpada' },
-  { num: 2, en: 'Taurus', sa: 'Vrishabha', hi: 'वृषभ', shortEn: 'Ta', shortSa: 'Vrish', lord: 'Venus', element: 'Earth', tatva: 'Prithvi', modality: 'Fixed', varna: 'Vaishya', vashya: 'Chatushpada' },
-  { num: 3, en: 'Gemini', sa: 'Mithuna', hi: 'मिथुन', shortEn: 'Ge', shortSa: 'Mith', lord: 'Mercury', element: 'Air', tatva: 'Vayu', modality: 'Dual', varna: 'Shudra', vashya: 'Manav' },
-  { num: 4, en: 'Cancer', sa: 'Karka', hi: 'कर्क', shortEn: 'Cn', shortSa: 'Kark', lord: 'Moon', element: 'Water', tatva: 'Jala', modality: 'Movable', varna: 'Brahmin', vashya: 'Jalachara' },
-  { num: 5, en: 'Leo', sa: 'Simha', hi: 'सिंह', shortEn: 'Le', shortSa: 'Simh', lord: 'Sun', element: 'Fire', tatva: 'Agni', modality: 'Fixed', varna: 'Kshatriya', vashya: 'Vanachara' },
-  { num: 6, en: 'Virgo', sa: 'Kanya', hi: 'कन्या', shortEn: 'Vi', shortSa: 'Kany', lord: 'Mercury', element: 'Earth', tatva: 'Prithvi', modality: 'Dual', varna: 'Vaishya', vashya: 'Manav' },
-  { num: 7, en: 'Libra', sa: 'Tula', hi: 'तुला', shortEn: 'Li', shortSa: 'Tula', lord: 'Venus', element: 'Air', tatva: 'Vayu', modality: 'Movable', varna: 'Shudra', vashya: 'Manav' },
-  { num: 8, en: 'Scorpio', sa: 'Vrishchika', hi: 'वृश्चिक', shortEn: 'Sc', shortSa: 'Vris', lord: 'Mars', element: 'Water', tatva: 'Jala', modality: 'Fixed', varna: 'Brahmin', vashya: 'Keeta' },
-  { num: 9, en: 'Sagittarius', sa: 'Dhanu', hi: 'धनु', shortEn: 'Sg', shortSa: 'Dhan', lord: 'Jupiter', element: 'Fire', tatva: 'Agni', modality: 'Dual', varna: 'Kshatriya', vashya: 'Manav / Chatushpada' },
-  { num: 10, en: 'Capricorn', sa: 'Makara', hi: 'मकर', shortEn: 'Cp', shortSa: 'Maka', lord: 'Saturn', element: 'Earth', tatva: 'Prithvi', modality: 'Movable', varna: 'Vaishya', vashya: 'Chatushpada / Jalachara' },
-  { num: 11, en: 'Aquarius', sa: 'Kumbha', hi: 'कुम्भ', shortEn: 'Aq', shortSa: 'Kumb', lord: 'Saturn', element: 'Air', tatva: 'Vayu', modality: 'Fixed', varna: 'Shudra', vashya: 'Manav' },
-  { num: 12, en: 'Pisces', sa: 'Meena', hi: 'मीन', shortEn: 'Pi', shortSa: 'Meen', lord: 'Jupiter', element: 'Water', tatva: 'Jala', modality: 'Dual', varna: 'Brahmin', vashya: 'Jalachara' },
+  { num: 1, en: 'Aries', sa: 'Mesha', hi: 'मेष', kn: 'ಮೇಷ', shortEn: 'Ar', shortSa: 'Mesh', lord: 'Mars', element: 'Fire', tatva: 'Agni', modality: 'Movable', varna: 'Kshatriya', vashya: 'Chatushpada' },
+  { num: 2, en: 'Taurus', sa: 'Vrishabha', hi: 'वृषभ', kn: 'ವೃಷಭ', shortEn: 'Ta', shortSa: 'Vrish', lord: 'Venus', element: 'Earth', tatva: 'Prithvi', modality: 'Fixed', varna: 'Vaishya', vashya: 'Chatushpada' },
+  { num: 3, en: 'Gemini', sa: 'Mithuna', hi: 'मिथुन', kn: 'ಮಿಥುನ', shortEn: 'Ge', shortSa: 'Mith', lord: 'Mercury', element: 'Air', tatva: 'Vayu', modality: 'Dual', varna: 'Shudra', vashya: 'Manav' },
+  { num: 4, en: 'Cancer', sa: 'Karka', hi: 'कर्क', kn: 'ಕರ್ಕಾಟಕ', shortEn: 'Cn', shortSa: 'Kark', lord: 'Moon', element: 'Water', tatva: 'Jala', modality: 'Movable', varna: 'Brahmin', vashya: 'Jalachara' },
+  { num: 5, en: 'Leo', sa: 'Simha', hi: 'सिंह', kn: 'ಸಿಂಹ', shortEn: 'Le', shortSa: 'Simh', lord: 'Sun', element: 'Fire', tatva: 'Agni', modality: 'Fixed', varna: 'Kshatriya', vashya: 'Vanachara' },
+  { num: 6, en: 'Virgo', sa: 'Kanya', hi: 'कन्या', kn: 'ಕನ್ಯಾ', shortEn: 'Vi', shortSa: 'Kany', lord: 'Mercury', element: 'Earth', tatva: 'Prithvi', modality: 'Dual', varna: 'Vaishya', vashya: 'Manav' },
+  { num: 7, en: 'Libra', sa: 'Tula', hi: 'तुला', kn: 'ತುಲಾ', shortEn: 'Li', shortSa: 'Tula', lord: 'Venus', element: 'Air', tatva: 'Vayu', modality: 'Movable', varna: 'Shudra', vashya: 'Manav' },
+  { num: 8, en: 'Scorpio', sa: 'Vrishchika', hi: 'वृश्चिक', kn: 'ವೃಶ್ಚಿಕ', shortEn: 'Sc', shortSa: 'Vris', lord: 'Mars', element: 'Water', tatva: 'Jala', modality: 'Fixed', varna: 'Brahmin', vashya: 'Keeta' },
+  { num: 9, en: 'Sagittarius', sa: 'Dhanu', hi: 'धनु', kn: 'ಧನು', shortEn: 'Sg', shortSa: 'Dhan', lord: 'Jupiter', element: 'Fire', tatva: 'Agni', modality: 'Dual', varna: 'Kshatriya', vashya: 'Manav / Chatushpada' },
+  { num: 10, en: 'Capricorn', sa: 'Makara', hi: 'मकर', kn: 'ಮಕರ', shortEn: 'Cp', shortSa: 'Maka', lord: 'Saturn', element: 'Earth', tatva: 'Prithvi', modality: 'Movable', varna: 'Vaishya', vashya: 'Chatushpada / Jalachara' },
+  { num: 11, en: 'Aquarius', sa: 'Kumbha', hi: 'कुम्भ', kn: 'ಕುಂಭ', shortEn: 'Aq', shortSa: 'Kumb', lord: 'Saturn', element: 'Air', tatva: 'Vayu', modality: 'Fixed', varna: 'Shudra', vashya: 'Manav' },
+  { num: 12, en: 'Pisces', sa: 'Meena', hi: 'मीन', kn: 'ಮೀನ', shortEn: 'Pi', shortSa: 'Meen', lord: 'Jupiter', element: 'Water', tatva: 'Jala', modality: 'Dual', varna: 'Brahmin', vashya: 'Jalachara' },
 ];
 
 export const GRAHAS = {
-  Ascendant: { id: 'Ascendant', en: 'Ascendant', sa: 'Lagna', hi: 'लग्न', abbrEn: 'Asc', abbrHi: 'लग्न', color: '#C64325' },
-  Sun: { id: 'Sun', en: 'Sun', sa: 'Surya', hi: 'सूर्य', abbrEn: 'Su', abbrHi: 'सू', color: '#C45A1C' },
-  Moon: { id: 'Moon', en: 'Moon', sa: 'Chandra', hi: 'चंद्र', abbrEn: 'Mo', abbrHi: 'चं', color: '#3B5C85' },
-  Mars: { id: 'Mars', en: 'Mars', sa: 'Mangal', hi: 'मंगल', abbrEn: 'Ma', abbrHi: 'मं', color: '#B4382A' },
-  Mercury: { id: 'Mercury', en: 'Mercury', sa: 'Budha', hi: 'बुध', abbrEn: 'Me', abbrHi: 'बु', color: '#2F6F4E' },
-  Jupiter: { id: 'Jupiter', en: 'Jupiter', sa: 'Guru', hi: 'गुरु', abbrEn: 'Ju', abbrHi: 'गु', color: '#A67519' },
-  Venus: { id: 'Venus', en: 'Venus', sa: 'Shukra', hi: 'शुक्र', abbrEn: 'Ve', abbrHi: 'शु', color: '#8A4A6B' },
-  Saturn: { id: 'Saturn', en: 'Saturn', sa: 'Shani', hi: 'शनि', abbrEn: 'Sa', abbrHi: 'श', color: '#394359' },
-  Rahu: { id: 'Rahu', en: 'Rahu', sa: 'Rahu', hi: 'राहु', abbrEn: 'Ra', abbrHi: 'रा', color: '#5E5348' },
-  Ketu: { id: 'Ketu', en: 'Ketu', sa: 'Ketu', hi: 'केतु', abbrEn: 'Ke', abbrHi: 'के', color: '#785B46' },
+  Ascendant: { id: 'Ascendant', en: 'Ascendant', sa: 'Lagna', hi: 'लग्न', kn: 'ಲಗ್ನ', abbrEn: 'Asc', abbrHi: 'लग्न', abbrKn: 'ಲಗ್ನ', color: '#C64325' },
+  Sun: { id: 'Sun', en: 'Sun', sa: 'Surya', hi: 'सूर्य', kn: 'ಸೂರ್ಯ', abbrEn: 'Su', abbrHi: 'सू', abbrKn: 'ಸೂ', color: '#C45A1C' },
+  Moon: { id: 'Moon', en: 'Moon', sa: 'Chandra', hi: 'चंद्र', kn: 'ಚಂದ್ರ', abbrEn: 'Mo', abbrHi: 'चं', abbrKn: 'ಚಂ', color: '#3B5C85' },
+  Mars: { id: 'Mars', en: 'Mars', sa: 'Mangal', hi: 'मंगल', kn: 'ಕುಜ', abbrEn: 'Ma', abbrHi: 'मं', abbrKn: 'ಕು', color: '#B4382A' },
+  Mercury: { id: 'Mercury', en: 'Mercury', sa: 'Budha', hi: 'बुध', kn: 'ಬುಧ', abbrEn: 'Me', abbrHi: 'बु', abbrKn: 'ಬು', color: '#2F6F4E' },
+  Jupiter: { id: 'Jupiter', en: 'Jupiter', sa: 'Guru', hi: 'गुरु', kn: 'ಗುರು', abbrEn: 'Ju', abbrHi: 'गु', abbrKn: 'ಗು', color: '#A67519' },
+  Venus: { id: 'Venus', en: 'Venus', sa: 'Shukra', hi: 'शुक्र', kn: 'ಶುಕ್ರ', abbrEn: 'Ve', abbrHi: 'शु', abbrKn: 'ಶು', color: '#8A4A6B' },
+  Saturn: { id: 'Saturn', en: 'Saturn', sa: 'Shani', hi: 'शनि', kn: 'ಶನಿ', abbrEn: 'Sa', abbrHi: 'श', abbrKn: 'ಶ', color: '#394359' },
+  Rahu: { id: 'Rahu', en: 'Rahu', sa: 'Rahu', hi: 'राहु', kn: 'ರಾಹು', abbrEn: 'Ra', abbrHi: 'रा', abbrKn: 'ರಾ', color: '#5E5348' },
+  Ketu: { id: 'Ketu', en: 'Ketu', sa: 'Ketu', hi: 'केतु', kn: 'ಕೇತು', abbrEn: 'Ke', abbrHi: 'के', abbrKn: 'ಕೇ', color: '#785B46' },
 };
 
 export const HOUSE_INFO = [
-  { num: 1, sa: 'Tanu Bhava', hi: 'तनु भाव', title: 'Self & Vitality', themes: 'Body, temperament, appearance, vitality, beginning of life, overall destiny.' },
-  { num: 2, sa: 'Dhana Bhava', hi: 'धन भाव', title: 'Wealth & Family', themes: 'Accumulated wealth, speech, early family, food, values, right eye.' },
-  { num: 3, sa: 'Sahaja Bhava', hi: 'सहज भाव', title: 'Courage & Siblings', themes: 'Valor, younger siblings, communication, writing, short journeys, skills.' },
-  { num: 4, sa: 'Sukha Bhava', hi: 'सुख भाव', title: 'Home & Mother', themes: 'Mother, domestic happiness, property, vehicles, foundational education, heart.' },
-  { num: 5, sa: 'Putra Bhava', hi: 'पुत्र भाव', title: 'Intellect & Progeny', themes: 'Creativity, children, mantra, poorva punya (past merit), speculation, romance.' },
-  { num: 6, sa: 'Ari Bhava', hi: 'अरि भाव', title: 'Service & Health', themes: 'Daily service, competition, enemies, health challenges, debts, maternal uncle.' },
-  { num: 7, sa: 'Yuvati Bhava', hi: 'युवति भाव', title: 'Partnership & Marriage', themes: 'Spouse, marriage, business partnerships, contracts, public dealings, travel.' },
-  { num: 8, sa: 'Randhra Bhava', hi: 'रन्ध्र भाव', title: 'Longevity & Transformation', themes: 'Longevity, hidden knowledge, occult, inheritance, sudden change, research.' },
-  { num: 9, sa: 'Dharma Bhava', hi: 'धर्म भाव', title: 'Fortune & Dharma', themes: 'Father, guru, righteousness, higher learning, long pilgrimages, grace & luck.' },
-  { num: 10, sa: 'Karma Bhava', hi: 'कर्म भाव', title: 'Career & Eminence', themes: 'Profession, reputation, authority, public action, status, life work.' },
-  { num: 11, sa: 'Labha Bhava', hi: 'लाभ भाव', title: 'Gains & Aspirations', themes: 'Income, fulfillment of desires, elder siblings, networks, awards, friendships.' },
-  { num: 12, sa: 'Vyaya Bhava', hi: 'व्यय भाव', title: 'Liberation & Foreign', themes: 'Expenses, moksha (spiritual liberation), sleep, foreign lands, charity, solitude.' },
+  { num: 1, sa: 'Tanu Bhava', hi: 'तनु भाव', kn: 'ತನು ಭಾವ', title: 'Self & Vitality', themes: 'Body, temperament, appearance, vitality, beginning of life, overall destiny.' },
+  { num: 2, sa: 'Dhana Bhava', hi: 'धन भाव', kn: 'ಧನ ಭಾವ', title: 'Wealth & Family', themes: 'Accumulated wealth, speech, early family, food, values, right eye.' },
+  { num: 3, sa: 'Sahaja Bhava', hi: 'सहज भाव', kn: 'ಸಹಜ ಭಾವ', title: 'Courage & Siblings', themes: 'Valor, younger siblings, communication, writing, short journeys, skills.' },
+  { num: 4, sa: 'Sukha Bhava', hi: 'सुख भाव', kn: 'ಸುಖ ಭಾವ', title: 'Home & Mother', themes: 'Mother, domestic happiness, property, vehicles, foundational education, heart.' },
+  { num: 5, sa: 'Putra Bhava', hi: 'पुत्र भाव', kn: 'ಪುತ್ರ ಭಾವ', title: 'Intellect & Progeny', themes: 'Creativity, children, mantra, poorva punya (past merit), speculation, romance.' },
+  { num: 6, sa: 'Ari Bhava', hi: 'अरि भाव', kn: 'ಶತ್ರು ಭಾವ', title: 'Service & Health', themes: 'Daily service, competition, enemies, health challenges, debts, maternal uncle.' },
+  { num: 7, sa: 'Yuvati Bhava', hi: 'युवति भाव', kn: 'ಕಳತ್ರ ಭಾವ', title: 'Partnership & Marriage', themes: 'Spouse, marriage, business partnerships, contracts, public dealings, travel.' },
+  { num: 8, sa: 'Randhra Bhava', hi: 'रन्ध्र भाव', kn: 'ಆಯುಷ್ಯ ಭಾವ', title: 'Longevity & Transformation', themes: 'Longevity, hidden knowledge, occult, inheritance, sudden change, research.' },
+  { num: 9, sa: 'Dharma Bhava', hi: 'धर्म भाव', kn: 'ಭಾಗ್ಯ ಭಾವ', title: 'Fortune & Dharma', themes: 'Father, guru, righteousness, higher learning, long pilgrimages, grace & luck.' },
+  { num: 10, sa: 'Karma Bhava', hi: 'कर्म भाव', kn: 'ಕರ್ಮ ಭಾವ', title: 'Career & Eminence', themes: 'Profession, reputation, authority, public action, status, life work.' },
+  { num: 11, sa: 'Labha Bhava', hi: 'लाभ भाव', kn: 'ಲಾಭ ಭಾವ', title: 'Gains & Aspirations', themes: 'Income, fulfillment of desires, elder siblings, networks, awards, friendships.' },
+  { num: 12, sa: 'Vyaya Bhava', hi: 'व्यय भाव', kn: 'ವ್ಯಯ ಭಾವ', title: 'Liberation & Foreign', themes: 'Expenses, moksha (spiritual liberation), sleep, foreign lands, charity, solitude.' },
 ];
 
 export const NAKSHATRAS = [
-  { num: 1, name: 'Ashwini', hi: 'अश्विनी', lord: 'Ketu', yoni: 'Horse', gana: 'Deva', nadi: 'Adi', padas: ['Chu', 'Che', 'Cho', 'La'] },
-  { num: 2, name: 'Bharani', hi: 'भरणी', lord: 'Venus', yoni: 'Elephant', gana: 'Manushya', nadi: 'Madhya', padas: ['Li', 'Lu', 'Le', 'Lo'] },
-  { num: 3, name: 'Krittika', hi: 'कृत्तिका', lord: 'Sun', yoni: 'Sheep', gana: 'Rakshasa', nadi: 'Antya', padas: ['A', 'I', 'U', 'E'] },
-  { num: 4, name: 'Rohini', hi: 'रोहिणी', lord: 'Moon', yoni: 'Serpent', gana: 'Manushya', nadi: 'Antya', padas: ['O', 'Va', 'Vi', 'Vu'] },
-  { num: 5, name: 'Mrigashira', hi: 'मृगशिरा', lord: 'Mars', yoni: 'Serpent', gana: 'Deva', nadi: 'Madhya', padas: ['Ve', 'Vo', 'Ka', 'Ki'] },
-  { num: 6, name: 'Ardra', hi: 'आर्द्रा', lord: 'Rahu', yoni: 'Dog', gana: 'Manushya', nadi: 'Adi', padas: ['Ku', 'Gha', 'Ng', 'Chha'] },
-  { num: 7, name: 'Punarvasu', hi: 'पुनर्वसु', lord: 'Jupiter', yoni: 'Cat', gana: 'Deva', nadi: 'Adi', padas: ['Ke', 'Ko', 'Ha', 'Hi'] },
-  { num: 8, name: 'Pushya', hi: 'पुष्य', lord: 'Saturn', yoni: 'Sheep', gana: 'Deva', nadi: 'Madhya', padas: ['Hu', 'He', 'Ho', 'Da'] },
-  { num: 9, name: 'Ashlesha', hi: 'आश्लेषा', lord: 'Mercury', yoni: 'Cat', gana: 'Rakshasa', nadi: 'Antya', padas: ['Di', 'Du', 'De', 'Do'] },
-  { num: 10, name: 'Magha', hi: 'मघा', lord: 'Ketu', yoni: 'Rat', gana: 'Rakshasa', nadi: 'Antya', padas: ['Ma', 'Mi', 'Mu', 'Me'] },
-  { num: 11, name: 'Purva Phalguni', hi: 'पूर्व फाल्गुनी', lord: 'Venus', yoni: 'Rat', gana: 'Manushya', nadi: 'Madhya', padas: ['Mo', 'Ta', 'Ti', 'Tu'] },
-  { num: 12, name: 'Uttara Phalguni', hi: 'उत्तर फाल्गुनी', lord: 'Sun', yoni: 'Cow', gana: 'Manushya', nadi: 'Adi', padas: ['Te', 'To', 'Pa', 'Pi'] },
-  { num: 13, name: 'Hasta', hi: 'हस्त', lord: 'Moon', yoni: 'Buffalo', gana: 'Deva', nadi: 'Adi', padas: ['Pu', 'Sha', 'Na', 'Tha'] },
-  { num: 14, name: 'Chitra', hi: 'चित्रा', lord: 'Mars', yoni: 'Tiger', gana: 'Rakshasa', nadi: 'Madhya', padas: ['Pe', 'Po', 'Ra', 'Ri'] },
-  { num: 15, name: 'Swati', hi: 'स्वाती', lord: 'Rahu', yoni: 'Buffalo', gana: 'Deva', nadi: 'Antya', padas: ['Ru', 'Re', 'Ro', 'Ta'] },
-  { num: 16, name: 'Vishakha', hi: 'विशाखा', lord: 'Jupiter', yoni: 'Tiger', gana: 'Rakshasa', nadi: 'Antya', padas: ['Ti', 'Tu', 'Te', 'To'] },
-  { num: 17, name: 'Anuradha', hi: 'अनुराधा', lord: 'Saturn', yoni: 'Deer', gana: 'Deva', nadi: 'Madhya', padas: ['Na', 'Ni', 'Nu', 'Ne'] },
-  { num: 18, name: 'Jyeshtha', hi: 'ज्येष्ठा', lord: 'Mercury', yoni: 'Deer', gana: 'Rakshasa', nadi: 'Adi', padas: ['No', 'Ya', 'Yi', 'Yu'] },
-  { num: 19, name: 'Mula', hi: 'मूल', lord: 'Ketu', yoni: 'Dog', gana: 'Rakshasa', nadi: 'Adi', padas: ['Ye', 'Yo', 'Bha', 'Bhi'] },
-  { num: 20, name: 'Purva Ashadha', hi: 'पूर्वाषाढ़ा', lord: 'Venus', yoni: 'Monkey', gana: 'Manushya', nadi: 'Madhya', padas: ['Bhu', 'Dha', 'Pha', 'Dha'] },
-  { num: 21, name: 'Uttara Ashadha', hi: 'उत्तराषाढ़ा', lord: 'Sun', yoni: 'Mongoose', gana: 'Manushya', nadi: 'Antya', padas: ['Bhe', 'Bho', 'Ja', 'Ji'] },
-  { num: 22, name: 'Shravana', hi: 'श्रवण', lord: 'Moon', yoni: 'Monkey', gana: 'Deva', nadi: 'Antya', padas: ['Ju', 'Je', 'Jo', 'Gha'] },
-  { num: 23, name: 'Dhanishta', hi: 'धनिष्ठा', lord: 'Mars', yoni: 'Lion', gana: 'Rakshasa', nadi: 'Madhya', padas: ['Ga', 'Gi', 'Gu', 'Ge'] },
-  { num: 24, name: 'Shatabhisha', hi: 'शतभिषा', lord: 'Rahu', yoni: 'Horse', gana: 'Rakshasa', nadi: 'Adi', padas: ['Go', 'Sa', 'Si', 'Su'] },
-  { num: 25, name: 'Purva Bhadrapada', hi: 'पूर्व भाद्रपद', lord: 'Jupiter', yoni: 'Lion', gana: 'Manushya', nadi: 'Adi', padas: ['Se', 'So', 'Da', 'Di'] },
-  { num: 26, name: 'Uttara Bhadrapada', hi: 'उत्तर भाद्रपद', lord: 'Saturn', yoni: 'Cow', gana: 'Manushya', nadi: 'Madhya', padas: ['Du', 'Tha', 'Jha', 'Da'] },
-  { num: 27, name: 'Revati', hi: 'रेवती', lord: 'Mercury', yoni: 'Elephant', gana: 'Deva', nadi: 'Antya', padas: ['De', 'Do', 'Cha', 'Chi'] },
+  { num: 1, name: 'Ashwini', hi: 'अश्विनी', kn: 'ಅಶ್ವಿನಿ', lord: 'Ketu', yoni: 'Horse', gana: 'Deva', nadi: 'Adi', padas: ['Chu', 'Che', 'Cho', 'La'] },
+  { num: 2, name: 'Bharani', hi: 'भरणी', kn: 'ಭರಣಿ', lord: 'Venus', yoni: 'Elephant', gana: 'Manushya', nadi: 'Madhya', padas: ['Li', 'Lu', 'Le', 'Lo'] },
+  { num: 3, name: 'Krittika', hi: 'कृत्तिका', kn: 'ಕೃತ್ತಿಕಾ', lord: 'Sun', yoni: 'Sheep', gana: 'Rakshasa', nadi: 'Antya', padas: ['A', 'I', 'U', 'E'] },
+  { num: 4, name: 'Rohini', hi: 'रोहिणी', kn: 'ರೋಹಿಣಿ', lord: 'Moon', yoni: 'Serpent', gana: 'Manushya', nadi: 'Antya', padas: ['O', 'Va', 'Vi', 'Vu'] },
+  { num: 5, name: 'Mrigashira', hi: 'मृगशिरा', kn: 'ಮೃಗಶಿರ', lord: 'Mars', yoni: 'Serpent', gana: 'Deva', nadi: 'Madhya', padas: ['Ve', 'Vo', 'Ka', 'Ki'] },
+  { num: 6, name: 'Ardra', hi: 'आर्द्रा', kn: 'ಆರ್ದ್ರಾ', lord: 'Rahu', yoni: 'Dog', gana: 'Manushya', nadi: 'Adi', padas: ['Ku', 'Gha', 'Ng', 'Chha'] },
+  { num: 7, name: 'Punarvasu', hi: 'पुनर्वसु', kn: 'ಪುನರ್ವಸು', lord: 'Jupiter', yoni: 'Cat', gana: 'Deva', nadi: 'Adi', padas: ['Ke', 'Ko', 'Ha', 'Hi'] },
+  { num: 8, name: 'Pushya', hi: 'पुष्य', kn: 'ಪುಷ್ಯ', lord: 'Saturn', yoni: 'Sheep', gana: 'Deva', nadi: 'Madhya', padas: ['Hu', 'He', 'Ho', 'Da'] },
+  { num: 9, name: 'Ashlesha', hi: 'आश्लेषा', kn: 'ಆಶ್ಲೇಷ', lord: 'Mercury', yoni: 'Cat', gana: 'Rakshasa', nadi: 'Antya', padas: ['Di', 'Du', 'De', 'Do'] },
+  { num: 10, name: 'Magha', hi: 'मघा', kn: 'ಮಘ', lord: 'Ketu', yoni: 'Rat', gana: 'Rakshasa', nadi: 'Antya', padas: ['Ma', 'Mi', 'Mu', 'Me'] },
+  { num: 11, name: 'Purva Phalguni', hi: 'पूर्व फाल्गुनी', kn: 'ಪೂರ್ವ ಫಲ್ಗುಣಿ', lord: 'Venus', yoni: 'Rat', gana: 'Manushya', nadi: 'Madhya', padas: ['Mo', 'Ta', 'Ti', 'Tu'] },
+  { num: 12, name: 'Uttara Phalguni', hi: 'उत्तर फाल्गुनी', kn: 'ಉತ್ತರ ಫಲ್ಗುಣಿ', lord: 'Sun', yoni: 'Cow', gana: 'Manushya', nadi: 'Adi', padas: ['Te', 'To', 'Pa', 'Pi'] },
+  { num: 13, name: 'Hasta', hi: 'हस्त', kn: 'ಹಸ್ತ', lord: 'Moon', yoni: 'Buffalo', gana: 'Deva', nadi: 'Adi', padas: ['Pu', 'Sha', 'Na', 'Tha'] },
+  { num: 14, name: 'Chitra', hi: 'चित्रा', kn: 'ಚಿತ್ತಾ', lord: 'Mars', yoni: 'Tiger', gana: 'Rakshasa', nadi: 'Madhya', padas: ['Pe', 'Po', 'Ra', 'Ri'] },
+  { num: 15, name: 'Swati', hi: 'स्वाती', kn: 'ಸ್ವಾತಿ', lord: 'Rahu', yoni: 'Buffalo', gana: 'Deva', nadi: 'Antya', padas: ['Ru', 'Re', 'Ro', 'Ta'] },
+  { num: 16, name: 'Vishakha', hi: 'विशाखा', kn: 'ವಿಶಾಖ', lord: 'Jupiter', yoni: 'Tiger', gana: 'Rakshasa', nadi: 'Antya', padas: ['Ti', 'Tu', 'Te', 'To'] },
+  { num: 17, name: 'Anuradha', hi: 'अनुराधा', kn: 'ಅನುರಾಧ', lord: 'Saturn', yoni: 'Deer', gana: 'Deva', nadi: 'Madhya', padas: ['Na', 'Ni', 'Nu', 'Ne'] },
+  { num: 18, name: 'Jyeshtha', hi: 'ज्येष्ठा', kn: 'ಜ್ಯೇಷ್ಠ', lord: 'Mercury', yoni: 'Deer', gana: 'Rakshasa', nadi: 'Adi', padas: ['No', 'Ya', 'Yi', 'Yu'] },
+  { num: 19, name: 'Mula', hi: 'मूल', kn: 'ಮೂಲ', lord: 'Ketu', yoni: 'Dog', gana: 'Rakshasa', nadi: 'Adi', padas: ['Ye', 'Yo', 'Bha', 'Bhi'] },
+  { num: 20, name: 'Purva Ashadha', hi: 'पूर्वाषाढ़ा', kn: 'ಪೂರ್ವಾಷಾಢ', lord: 'Venus', yoni: 'Monkey', gana: 'Manushya', nadi: 'Madhya', padas: ['Bhu', 'Dha', 'Pha', 'Dha'] },
+  { num: 21, name: 'Uttara Ashadha', hi: 'उत्तराषाढ़ा', kn: 'ಉತ್ತರಾಷಾಢ', lord: 'Sun', yoni: 'Mongoose', gana: 'Manushya', nadi: 'Antya', padas: ['Bhe', 'Bho', 'Ja', 'Ji'] },
+  { num: 22, name: 'Shravana', hi: 'श्रवण', kn: 'ಶ್ರವಣ', lord: 'Moon', yoni: 'Monkey', gana: 'Deva', nadi: 'Antya', padas: ['Ju', 'Je', 'Jo', 'Gha'] },
+  { num: 23, name: 'Dhanishta', hi: 'धनिष्ठा', kn: 'ಧನಿಷ್ಠ', lord: 'Mars', yoni: 'Lion', gana: 'Rakshasa', nadi: 'Madhya', padas: ['Ga', 'Gi', 'Gu', 'Ge'] },
+  { num: 24, name: 'Shatabhisha', hi: 'शतभिषा', kn: 'ಶತಭಿಷ', lord: 'Rahu', yoni: 'Horse', gana: 'Rakshasa', nadi: 'Adi', padas: ['Go', 'Sa', 'Si', 'Su'] },
+  { num: 25, name: 'Purva Bhadrapada', hi: 'पूर्व भाद्रपद', kn: 'ಪೂರ್ವ ಭಾದ್ರಪದ', lord: 'Jupiter', yoni: 'Lion', gana: 'Manushya', nadi: 'Adi', padas: ['Se', 'So', 'Da', 'Di'] },
+  { num: 26, name: 'Uttara Bhadrapada', hi: 'उत्तर भाद्रपद', kn: 'ಉತ್ತರ ಭಾದ್ರಪದ', lord: 'Saturn', yoni: 'Cow', gana: 'Manushya', nadi: 'Madhya', padas: ['Du', 'Tha', 'Jha', 'Da'] },
+  { num: 27, name: 'Revati', hi: 'रेवती', kn: 'ರೇವತಿ', lord: 'Mercury', yoni: 'Elephant', gana: 'Deva', nadi: 'Antya', padas: ['De', 'Do', 'Cha', 'Chi'] },
 ];
 
 // Vimshottari Dasha sequence and duration in years (total = 120 years)
@@ -135,13 +135,13 @@ const YOGA_NAMES = [
 ];
 
 const VARA_INFO = [
-  { en: 'Sunday', sa: 'Ravivara', hi: 'रविवार', lord: 'Sun' },
-  { en: 'Monday', sa: 'Somavara', hi: 'सोमवार', lord: 'Moon' },
-  { en: 'Tuesday', sa: 'Mangalavara', hi: 'मंगलवार', lord: 'Mars' },
-  { en: 'Wednesday', sa: 'Budhavara', hi: 'बुधवार', lord: 'Mercury' },
-  { en: 'Thursday', sa: 'Guruvara', hi: 'गुरुवार', lord: 'Jupiter' },
-  { en: 'Friday', sa: 'Shukravara', hi: 'शुक्रवार', lord: 'Venus' },
-  { en: 'Saturday', sa: 'Shanivara', hi: 'शनिवार', lord: 'Saturn' },
+  { en: 'Sunday', sa: 'Ravivara', hi: 'रविवार', kn: 'ಭಾನುವಾರ', lord: 'Sun' },
+  { en: 'Monday', sa: 'Somavara', hi: 'सोमवार', kn: 'ಸೋಮವಾರ', lord: 'Moon' },
+  { en: 'Tuesday', sa: 'Mangalavara', hi: 'मंगलवार', kn: 'ಮಂಗಳವಾರ', lord: 'Mars' },
+  { en: 'Wednesday', sa: 'Budhavara', hi: 'बुधवार', kn: 'ಬುಧವಾರ', lord: 'Mercury' },
+  { en: 'Thursday', sa: 'Guruvara', hi: 'गुरुवार', kn: 'ಗುರುವಾರ', lord: 'Jupiter' },
+  { en: 'Friday', sa: 'Shukravara', hi: 'शुक्रवार', kn: 'ಶುಕ್ರವಾರ', lord: 'Venus' },
+  { en: 'Saturday', sa: 'Shanivara', hi: 'शनिवार', kn: 'ಶನಿವಾರ', lord: 'Saturn' },
 ];
 
 /**
@@ -704,7 +704,7 @@ export function generateJanamKundli(birthInput, referenceDate = new Date()) {
   const yogas = evaluateYogasAndDoshas(planets, lagnaRashiNum, transitSaturnRashi);
 
   // Build standardized chart objects for D-1 (Lagna), D-9 (Navamsha), Chandra (Moon), and D-10 (Dasamsha)
-  const buildVargaChart = (id, titleEn, titleHi, lagnaNum, getRashiNum) => {
+  const buildVargaChart = (id, titleEn, titleHi, titleKn, lagnaNum, getRashiNum) => {
     const placements = planets.map((p) => {
       const rNum = getRashiNum(p);
       return {
@@ -717,6 +717,7 @@ export function generateJanamKundli(birthInput, referenceDate = new Date()) {
       id,
       titleEn,
       titleHi,
+      titleKn,
       lagnaRashiNum: lagnaNum,
       lagnaRashi: RASHIS[lagnaNum - 1],
       placements,
@@ -724,10 +725,10 @@ export function generateJanamKundli(birthInput, referenceDate = new Date()) {
   };
 
   const charts = {
-    d1: buildVargaChart('d1', 'Lagna / Rashi (D-1)', 'लग्न कुण्डली (D-1)', lagnaRashiNum, (p) => p.rashiNum),
-    d9: buildVargaChart('d9', 'Navamsha (D-9)', 'नवांश कुण्डली (D-9)', ascendant.navamshaNum, (p) => p.navamshaNum),
-    chandra: buildVargaChart('chandra', 'Chandra Kundli (Moon)', 'चंद्र कुण्डली', moon.rashiNum, (p) => p.rashiNum),
-    d10: buildVargaChart('d10', 'Dasamsha (D-10)', 'दशांश कुण्डली (D-10)', ascendant.dasamshaNum, (p) => p.dasamshaNum),
+    d1: buildVargaChart('d1', 'Lagna / Rashi (D-1)', 'लग्न कुण्डली (D-1)', 'ಲಗ್ನ ಕುಂಡಲಿ (D-1)', lagnaRashiNum, (p) => p.rashiNum),
+    d9: buildVargaChart('d9', 'Navamsha (D-9)', 'नवांश कुण्डली (D-9)', 'ನವಾಂಶ ಕುಂಡಲಿ (D-9)', ascendant.navamshaNum, (p) => p.navamshaNum),
+    chandra: buildVargaChart('chandra', 'Chandra Kundli (Moon)', 'चंद्र कुण्डली', 'ಚಂದ್ರ ಕುಂಡಲಿ', moon.rashiNum, (p) => p.rashiNum),
+    d10: buildVargaChart('d10', 'Dasamsha (D-10)', 'दशांश कुण्डली (D-10)', 'ದಶಾಂಶ ಕುಂಡಲಿ (D-10)', ascendant.dasamshaNum, (p) => p.dasamshaNum),
   };
 
   return {

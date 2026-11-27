@@ -92,6 +92,7 @@ const els = {
   btnPrint: document.getElementById('btn-print'),
   langEn: document.getElementById('lang-en'),
   langHi: document.getElementById('lang-hi'),
+  langKn: document.getElementById('lang-kn'),
   toggleDegrees: document.getElementById('toggle-degrees'),
 
   sumLagna: document.getElementById('sum-lagna'),
@@ -241,30 +242,46 @@ function renderSummaryRibbon() {
   const moon = k.planets.find((p) => p.id === 'Moon');
   const asc = k.ascendant;
   const lang = state.lang;
+  const rashiLabel = (r) =>
+    lang === 'hi'
+      ? `${r.hi} (${r.sa})`
+      : lang === 'kn'
+      ? `${r.kn} (${r.sa})`
+      : `${r.sa} (${r.en})`;
+  const grahaLabel = (p) =>
+    lang === 'hi'
+      ? `${p.hi} (${p.en})`
+      : lang === 'kn'
+      ? `${p.kn} (${p.en})`
+      : `${p.en} (${p.sa})`;
+  const nakLabel = (n) => (lang === 'hi' ? n.hi : lang === 'kn' ? n.kn : n.name);
 
-  els.sumLagna.textContent =
-    lang === 'hi' ? `${asc.rashi.hi} (${asc.rashi.sa})` : `${asc.rashi.sa} (${asc.rashi.en})`;
+  els.sumLagna.textContent = rashiLabel(asc.rashi);
   els.sumLagnaMeta.textContent = `${asc.degFormatted} · Lord: ${asc.rashi.lord}`;
 
-  els.sumRashi.textContent =
-    lang === 'hi' ? `${moon.rashi.hi} (${moon.rashi.sa})` : `${moon.rashi.sa} (${moon.rashi.en})`;
+  els.sumRashi.textContent = rashiLabel(moon.rashi);
   els.sumRashiMeta.textContent = `${moon.degFormatted} · Lord: ${moon.rashi.lord}`;
 
   els.sumNakshatra.textContent =
     lang === 'hi'
       ? `${moon.nakshatra.hi} (पाद ${moon.pada})`
+      : lang === 'kn'
+      ? `${moon.nakshatra.kn} (ಪಾದ ${moon.pada})`
       : `${moon.nakshatra.name} · Pada ${moon.pada}`;
   els.sumNakshatraMeta.textContent = `Lord: ${moon.nakshatra.lord} · Syllable: ${moon.nakshatra.padas[moon.pada - 1]}`;
 
   if (k.dasha.currentMaha) {
     const m = k.dasha.currentMaha;
     const a = k.dasha.currentAntar;
-    els.sumDasha.textContent = a ? `${m.lord} / ${a.lord}` : `${m.lord} Mahadasha`;
+    const mName = lang === 'hi' ? GRAHAS[m.lord].hi : lang === 'kn' ? GRAHAS[m.lord].kn : m.lord;
+    const aName = a ? (lang === 'hi' ? GRAHAS[a.lord].hi : lang === 'kn' ? GRAHAS[a.lord].kn : a.lord) : '';
+    els.sumDasha.textContent = a ? `${mName} / ${aName}` : `${mName} Mahadasha`;
     els.sumDashaMeta.textContent = a
       ? `Antardasha until ${a.endLabel}`
       : `Until ${m.endLabel}`;
   } else {
-    els.sumDasha.textContent = `${k.dasha.birthLord} Dasha`;
+    const bName = lang === 'hi' ? GRAHAS[k.dasha.birthLord].hi : lang === 'kn' ? GRAHAS[k.dasha.birthLord].kn : k.dasha.birthLord;
+    els.sumDasha.textContent = `${bName} Dasha`;
     els.sumDashaMeta.textContent = `Birth balance: ${k.dasha.balanceFormatted}`;
   }
 
@@ -285,12 +302,25 @@ function renderCharts() {
   if (!k) return;
 
   const chart = k.charts[state.varga] || k.charts.d1;
-  const chartTitle = state.lang === 'hi' ? chart.titleHi : chart.titleEn;
+  const chartTitle =
+    state.lang === 'hi'
+      ? chart.titleHi
+      : state.lang === 'kn'
+      ? chart.titleKn
+      : chart.titleEn;
 
   els.northTitle.textContent =
-    state.lang === 'hi' ? `उत्तर भारतीय · ${chartTitle}` : `North Indian · ${chartTitle}`;
+    state.lang === 'hi'
+      ? `उत्तर भारतीय · ${chartTitle}`
+      : state.lang === 'kn'
+      ? `ಉತ್ತರ ಭಾರತೀಯ · ${chartTitle}`
+      : `North Indian · ${chartTitle}`;
   els.southTitle.textContent =
-    state.lang === 'hi' ? `दक्षिण भारतीय · ${chartTitle}` : `South Indian · ${chartTitle}`;
+    state.lang === 'hi'
+      ? `दक्षिण भारतीय · ${chartTitle}`
+      : state.lang === 'kn'
+      ? `ದಕ್ಷಿಣ ಭಾರತೀಯ · ${chartTitle}`
+      : `South Indian · ${chartTitle}`;
 
   // Layout mode classes
   const isSingle = state.chartStyle !== 'both';
@@ -387,6 +417,15 @@ function renderHouseInspector() {
   const rashi = RASHIS[rashiNum - 1];
   const planetsHere = chart.placements.filter((p) => p.chartHouse === houseNum);
 
+  const bhavaName =
+    state.lang === 'hi' ? houseMeta.hi : state.lang === 'kn' ? houseMeta.kn : houseMeta.sa;
+  const signDisplay =
+    state.lang === 'hi'
+      ? `${rashi.hi} (${rashi.sa}, #${rashi.num})`
+      : state.lang === 'kn'
+      ? `${rashi.kn} (${rashi.sa}, #${rashi.num})`
+      : `${rashi.sa} (${rashi.en}, #${rashi.num})`;
+
   const planetCards =
     planetsHere.length > 0
       ? planetsHere
@@ -397,7 +436,14 @@ function renderHouseInspector() {
             if (p.dignity && ['exalted', 'moolatrikona', 'own', 'debilitated'].includes(p.dignity.code)) {
               flags.push(p.dignity.short);
             }
-            const nameLabel = state.lang === 'hi' ? `${p.hi} (${p.en})` : `${p.en} (${p.sa})`;
+            const nameLabel =
+              state.lang === 'hi'
+                ? `${p.hi} (${p.en})`
+                : state.lang === 'kn'
+                ? `${p.kn} (${p.en})`
+                : `${p.en} (${p.sa})`;
+            const nakDisplay =
+              state.lang === 'hi' ? p.nakshatra.hi : state.lang === 'kn' ? p.nakshatra.kn : p.nakshatra.name;
             return `
               <div class="inspector-planet-pill">
                 <div class="inspector-planet-top">
@@ -405,7 +451,7 @@ function renderHouseInspector() {
                   <span class="inspector-planet-deg">${escapeHtml(p.degShort)}</span>
                 </div>
                 <div class="inspector-planet-sub">
-                  ${escapeHtml(p.nakshatra.name)} P${p.pada}${flags.length ? ` · ${escapeHtml(flags.join(', '))}` : ''}
+                  ${escapeHtml(nakDisplay)} P${p.pada}${flags.length ? ` · ${escapeHtml(flags.join(', '))}` : ''}
                 </div>
               </div>
             `;
@@ -417,10 +463,10 @@ function renderHouseInspector() {
     <div>
       <div class="inspector-head">
         <span class="inspector-house-badge">House ${houseNum}</span>
-        <span class="inspector-title">${escapeHtml(houseMeta.sa)} — ${escapeHtml(houseMeta.title)}</span>
+        <span class="inspector-title">${escapeHtml(bhavaName)} — ${escapeHtml(houseMeta.title)}</span>
       </div>
       <div class="inspector-sign">
-        Sign: <strong>${escapeHtml(rashi.sa)} (${escapeHtml(rashi.en)}, #${rashi.num})</strong> · Lord: <strong>${escapeHtml(rashi.lord)}</strong> · Element: ${escapeHtml(rashi.element)}
+        Sign: <strong>${escapeHtml(signDisplay)}</strong> · Lord: <strong>${escapeHtml(rashi.lord)}</strong> · Element: ${escapeHtml(rashi.element)}
       </div>
       <p class="inspector-themes">${escapeHtml(houseMeta.themes)}</p>
     </div>
@@ -447,14 +493,32 @@ function renderPlanetsTable() {
       }
 
       const nameText =
-        state.lang === 'hi' ? `${p.hi} (${p.en})` : `${p.en} (${p.sa})`;
+        state.lang === 'hi'
+          ? `${p.hi} (${p.en})`
+          : state.lang === 'kn'
+          ? `${p.kn} (${p.en})`
+          : `${p.en} (${p.sa})`;
       const rashiText =
-        state.lang === 'hi' ? `${p.rashi.hi} (${p.rashi.sa})` : `${p.rashi.sa} (${p.rashi.en})`;
+        state.lang === 'hi'
+          ? `${p.rashi.hi} (${p.rashi.sa})`
+          : state.lang === 'kn'
+          ? `${p.rashi.kn} (${p.rashi.sa})`
+          : `${p.rashi.sa} (${p.rashi.en})`;
       const navText =
-        state.lang === 'hi' ? p.navamshaRashi.hi : `${p.navamshaRashi.sa} (${p.navamshaRashi.en})`;
+        state.lang === 'hi'
+          ? p.navamshaRashi.hi
+          : state.lang === 'kn'
+          ? p.navamshaRashi.kn
+          : `${p.navamshaRashi.sa} (${p.navamshaRashi.en})`;
+      const nakText =
+        state.lang === 'hi'
+          ? p.nakshatra.hi
+          : state.lang === 'kn'
+          ? p.nakshatra.kn
+          : p.nakshatra.name;
 
       const dignityHtml = isAsc
-        ? `<span class="dignity-badge dignity--neutral">Lagna</span>`
+        ? `<span class="dignity-badge dignity--neutral">${state.lang === 'kn' ? 'ಲಗ್ನ' : state.lang === 'hi' ? 'लग्न' : 'Lagna'}</span>`
         : `<span class="dignity-badge dignity--${p.dignity.code}">${escapeHtml(p.dignity.short)}</span>`;
 
       return `
@@ -468,7 +532,7 @@ function renderPlanetsTable() {
           </td>
           <td>${escapeHtml(rashiText)}</td>
           <td class="mono">${escapeHtml(p.degFormatted)}</td>
-          <td>${escapeHtml(p.nakshatra.name)} <span class="mono" style="color:var(--ink-muted)">P${p.pada}</span></td>
+          <td>${escapeHtml(nakText)} <span class="mono" style="color:var(--ink-muted)">P${p.pada}</span></td>
           <td>${escapeHtml(p.nakshatra.lord)}</td>
           <td class="mono">H${p.house}</td>
           <td>${escapeHtml(navText)}</td>
@@ -548,6 +612,29 @@ function renderPanchangTab() {
   if (!k) return;
   const p = k.panchang;
   const a = k.avakahada;
+  const moon = k.planets.find((pl) => pl.id === 'Moon');
+  const lang = state.lang;
+
+  const varaStr =
+    lang === 'hi'
+      ? `${p.vara.hi} (${p.vara.en}) · Lord: ${p.vara.lord}`
+      : lang === 'kn'
+      ? `${p.vara.kn} (${p.vara.en}) · Lord: ${p.vara.lord}`
+      : `${p.vara.sa} (${p.vara.en}) · Lord: ${p.vara.lord}`;
+
+  const nakStr =
+    lang === 'hi'
+      ? `${moon.nakshatra.hi} (पाद ${moon.pada}) · Lord: ${p.nakshatraLord}`
+      : lang === 'kn'
+      ? `${moon.nakshatra.kn} (ಪಾದ ${moon.pada}) · Lord: ${p.nakshatraLord}`
+      : `${p.nakshatra} · Lord: ${p.nakshatraLord}`;
+
+  const rashiStr =
+    lang === 'hi'
+      ? `${moon.rashi.hi} (${moon.rashi.sa}) · ${a.rashiLord}`
+      : lang === 'kn'
+      ? `${moon.rashi.kn} (${moon.rashi.sa}) · ${a.rashiLord}`
+      : `${a.rashi} · ${a.rashiLord}`;
 
   const row = (label, value) => `
     <div class="kv-row">
@@ -560,9 +647,9 @@ function renderPanchangTab() {
     <div class="kv-section">
       <h3>Janma Panchang (Birth Almanac)</h3>
       <dl class="kv-list">
-        ${row('Vara (Weekday)', `${p.vara.sa} (${p.vara.en}) · Lord: ${p.vara.lord}`)}
+        ${row('Vara (Weekday)', varaStr)}
         ${row('Tithi', `${p.tithi} (${p.tithiProgress}% elapsed)`)}
-        ${row('Nakshatra', `${p.nakshatra} · Lord: ${p.nakshatraLord}`)}
+        ${row('Nakshatra', nakStr)}
         ${row('Nitya Yoga', p.yoga)}
         ${row('Karana', p.karana)}
         ${row('Ayanamsha', `${k.meta.ayanamshaSystem.toUpperCase()} — ${k.meta.ayanamshaFormatted}`)}
@@ -572,8 +659,8 @@ function renderPanchangTab() {
     <div class="kv-section">
       <h3>Avakahada Chakra (Natal Attributes)</h3>
       <dl class="kv-list">
-        ${row('Janma Rashi & Lord', `${a.rashi} · ${a.rashiLord}`)}
-        ${row('Nakshatra & Pada', a.nakshatra)}
+        ${row('Janma Rashi & Lord', rashiStr)}
+        ${row('Nakshatra & Pada', lang === 'kn' ? `${moon.nakshatra.kn} — ಪಾದ ${moon.pada}` : lang === 'hi' ? `${moon.nakshatra.hi} — पाद ${moon.pada}` : a.nakshatra)}
         ${row('Namakshar (Vedic Syllable)', a.namakshar)}
         ${row('Varna', a.varna)}
         ${row('Vashya', a.vashya)}
@@ -1205,17 +1292,27 @@ function init() {
   // Print / PDF
   els.btnPrint.addEventListener('click', () => window.print());
 
-  // Script language switch (English / Hindi)
-  const setLang = (lang) => {
-    state.lang = lang;
-    els.langEn.classList.toggle('is-active', lang === 'en');
-    els.langHi.classList.toggle('is-active', lang === 'hi');
-    els.langEn.setAttribute('aria-pressed', String(lang === 'en'));
-    els.langHi.setAttribute('aria-pressed', String(lang === 'hi'));
-    renderAll();
+  // Script language switch (English / Hindi / Kannada)
+  const LANG_KEY = 'astrokundli:lang:v1';
+  const setLang = (lang, skipRender = false) => {
+    const safeLang = ['en', 'hi', 'kn'].includes(lang) ? lang : 'en';
+    state.lang = safeLang;
+    els.langEn.classList.toggle('is-active', safeLang === 'en');
+    els.langHi.classList.toggle('is-active', safeLang === 'hi');
+    els.langKn.classList.toggle('is-active', safeLang === 'kn');
+    els.langEn.setAttribute('aria-pressed', String(safeLang === 'en'));
+    els.langHi.setAttribute('aria-pressed', String(safeLang === 'hi'));
+    els.langKn.setAttribute('aria-pressed', String(safeLang === 'kn'));
+    try {
+      localStorage.setItem(LANG_KEY, safeLang);
+    } catch {
+      // ignore storage errors
+    }
+    if (!skipRender) renderAll();
   };
   els.langEn.addEventListener('click', () => setLang('en'));
   els.langHi.addEventListener('click', () => setLang('hi'));
+  els.langKn.addEventListener('click', () => setLang('kn'));
 
   // Chart style switcher (Both / North Indian / South Indian)
   document.querySelectorAll('[data-style]').forEach((btn) => {
@@ -1287,6 +1384,14 @@ function init() {
       });
     });
   });
+
+  // Restore saved script language
+  try {
+    const savedLang = localStorage.getItem(LANG_KEY);
+    if (savedLang) setLang(savedLang, true);
+  } catch {
+    // ignore
+  }
 
   // Restore last saved birth input or load default sample
   let initialData = PRESETS['sample-delhi'];

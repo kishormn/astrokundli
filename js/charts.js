@@ -125,7 +125,7 @@ const SOUTH_CELLS = [
 
 function formatPlanetToken(p, options) {
   const { lang = 'en', showDegrees = true } = options;
-  const abbr = lang === 'hi' ? p.abbrHi : p.abbrEn;
+  const abbr = lang === 'hi' ? p.abbrHi : lang === 'kn' ? p.abbrKn : p.abbrEn;
   const retroMark = p.isRetrograde && p.id !== 'Rahu' && p.id !== 'Ketu' ? '(R)' : '';
   const combustMark = p.isCombust ? '^' : '';
   const deg = showDegrees && p.degInSign != null ? ` ${String(Math.floor(p.degInSign)).padStart(2, '0')}°` : '';
@@ -162,11 +162,11 @@ function layoutPlanetsInBox(items, box, options) {
 
   const rows = Math.ceil(n / cols);
   let fontSize = showDegrees ? 11.5 : 13;
-  if (lang === 'hi') fontSize = showDegrees ? 11 : 12.5;
-  if (box.orient === 'tall' && cols === 2) fontSize = showDegrees ? 9.2 : 10.5;
-  if (box.orient === 'wide' && n >= 4) fontSize = showDegrees ? 9.6 : 10.8;
-  if (box.orient === 'cell' && n >= 5) fontSize = showDegrees ? 9.8 : 11;
-  if (n >= 6) fontSize = Math.min(fontSize, 9.4);
+  if (lang === 'hi' || lang === 'kn') fontSize = showDegrees ? 10.6 : 12;
+  if (box.orient === 'tall' && cols === 2) fontSize = showDegrees ? 9.0 : 10.2;
+  if (box.orient === 'wide' && n >= 4) fontSize = showDegrees ? 9.4 : 10.6;
+  if (box.orient === 'cell' && n >= 5) fontSize = showDegrees ? 9.6 : 10.8;
+  if (n >= 6) fontSize = Math.min(fontSize, 9.2);
 
   const colSpacing =
     cols === 1
@@ -205,11 +205,12 @@ export function renderNorthIndianSVG(kundli, chartKey = 'd1', options = {}) {
   const byHouse = new Map();
   for (let h = 1; h <= 12; h++) byHouse.set(h, []);
 
-  // Add Ascendant/Lagna marker subtly in House 1 if degrees shown or D-1
+  // Add Ascendant/Lagna marker subtly in House 1
   const ascLabel = {
     id: 'Ascendant',
     abbrEn: 'Asc',
     abbrHi: 'लग्न',
+    abbrKn: 'ಲಗ್ನ',
     color: THEME.accent,
     degInSign: chartKey === 'd1' ? kundli.ascendant.degInSign : null,
     isRetrograde: false,
@@ -218,6 +219,7 @@ export function renderNorthIndianSVG(kundli, chartKey = 'd1', options = {}) {
   if (chartKey === 'chandra') {
     ascLabel.abbrEn = 'Ch';
     ascLabel.abbrHi = 'चं';
+    ascLabel.abbrKn = 'ಚಂ';
   }
   byHouse.get(1).push(ascLabel);
 
@@ -278,13 +280,13 @@ export function renderNorthIndianSVG(kundli, chartKey = 'd1', options = {}) {
     houseTexts += `<g pointer-events="none">${layoutPlanetsInBox(planetsInHouse, hDef.planetBox, { lang, showDegrees })}</g>`;
   }
 
-  const title = lang === 'hi' ? chart.titleHi : chart.titleEn;
+  const title = lang === 'hi' ? chart.titleHi : lang === 'kn' ? chart.titleKn : chart.titleEn;
 
   return `
     <svg xmlns="${SVG_NS}" viewBox="0 0 420 420" class="kundli-svg kundli-svg--north" role="img" aria-label="North Indian ${escapeXml(title)}">
       <defs>
         <style>
-          .kundli-svg text { font-family: 'Plus Jakarta Sans', 'Noto Serif Devanagari', system-ui, sans-serif; }
+          .kundli-svg text { font-family: 'Plus Jakarta Sans', 'Noto Serif Devanagari', 'Noto Serif Kannada', system-ui, sans-serif; }
           .kundli-svg .chart-rashi-num { font-family: 'JetBrains Mono', monospace; }
           .kundli-svg .chart-region { cursor: pointer; transition: fill 150ms ease; }
           .kundli-svg .chart-region:focus { outline: none; }
@@ -373,17 +375,27 @@ export function renderSouthIndianSVG(kundli, chartKey = 'd1', options = {}) {
 
     // Traditional South Indian double diagonal line in top-left corner of Lagna cell
     if (isLagna) {
+      const lagnaTag =
+        lang === 'hi'
+          ? 'लग्न'
+          : lang === 'kn'
+          ? chartKey === 'chandra'
+            ? 'ಚಂ'
+            : 'ಲಗ್ನ'
+          : chartKey === 'chandra'
+          ? 'Ch'
+          : 'Asc';
       labelsSvg += `
         <g pointer-events="none">
           <line x1="${x}" y1="${y + 24}" x2="${x + 24}" y2="${y}" stroke="${THEME.accent}" stroke-width="1.5"/>
           <line x1="${x}" y1="${y + 30}" x2="${x + 30}" y2="${y}" stroke="${THEME.accent}" stroke-width="1.2"/>
-          <text x="${x + 24}" y="${y + 15}" font-size="9.5" font-weight="700" fill="${THEME.accent}">${lang === 'hi' ? 'लग्न' : chartKey === 'chandra' ? 'Ch' : 'Asc'}</text>
+          <text x="${x + 24}" y="${y + 15}" font-size="9.2" font-weight="700" fill="${THEME.accent}">${escapeXml(lagnaTag)}</text>
         </g>
       `;
     } else {
-      const signShort = lang === 'hi' ? rashi.hi : rashi.shortSa;
+      const signShort = lang === 'hi' ? rashi.hi : lang === 'kn' ? rashi.kn : rashi.shortSa;
       labelsSvg += `
-        <text x="${x + 6}" y="${y + 14}" font-size="8.8" font-weight="500" fill="${THEME.inkMuted}" pointer-events="none">${escapeXml(signShort)}</text>
+        <text x="${x + 6}" y="${y + 14}" font-size="8.4" font-weight="500" fill="${THEME.inkMuted}" pointer-events="none">${escapeXml(signShort)}</text>
       `;
     }
 
@@ -399,21 +411,24 @@ export function renderSouthIndianSVG(kundli, chartKey = 'd1', options = {}) {
   }
 
   // Center 2x2 info box metadata
-  const title = lang === 'hi' ? chart.titleHi : chart.titleEn;
+  const title = lang === 'hi' ? chart.titleHi : lang === 'kn' ? chart.titleKn : chart.titleEn;
   const nativeName = (kundli.meta.name || 'Native').slice(0, 22);
   const dateStr = `${String(kundli.meta.day).padStart(2, '0')}/${String(kundli.meta.month).padStart(2, '0')}/${kundli.meta.year}`;
   const timeStr = `${String(kundli.meta.hour).padStart(2, '0')}:${String(kundli.meta.minute).padStart(2, '0')}`;
   const placeShort = (kundli.meta.place || '').split(',')[0].slice(0, 22);
-  const lagnaName = lang === 'hi' ? chart.lagnaRashi.hi : chart.lagnaRashi.sa;
+  const lagnaName = lang === 'hi' ? chart.lagnaRashi.hi : lang === 'kn' ? chart.lagnaRashi.kn : chart.lagnaRashi.sa;
   const moonObj = kundli.planets.find((p) => p.id === 'Moon');
-  const moonName = lang === 'hi' ? moonObj.rashi.hi : moonObj.rashi.sa;
+  const moonName = lang === 'hi' ? moonObj.rashi.hi : lang === 'kn' ? moonObj.rashi.kn : moonObj.rashi.sa;
+  const nakName = lang === 'hi' ? moonObj.nakshatra.hi : lang === 'kn' ? moonObj.nakshatra.kn : moonObj.nakshatra.name;
+  const lagnaLbl = lang === 'hi' ? 'लग्न: ' : lang === 'kn' ? 'ಲಗ್ನ: ' : 'Lagna: ';
+  const rashiLbl = lang === 'hi' ? 'राशि: ' : lang === 'kn' ? 'ರಾಶಿ: ' : 'Rashi: ';
 
   return `
     <svg xmlns="${SVG_NS}" viewBox="0 0 420 420" class="kundli-svg kundli-svg--south" role="img" aria-label="South Indian ${escapeXml(title)}">
       <defs>
         <style>
-          .kundli-svg text { font-family: 'Plus Jakarta Sans', 'Noto Serif Devanagari', system-ui, sans-serif; }
-          .kundli-svg .chart-serif { font-family: 'Cormorant Garamond', 'Noto Serif Devanagari', Georgia, serif; }
+          .kundli-svg text { font-family: 'Plus Jakarta Sans', 'Noto Serif Devanagari', 'Noto Serif Kannada', system-ui, sans-serif; }
+          .kundli-svg .chart-serif { font-family: 'Cormorant Garamond', 'Noto Serif Devanagari', 'Noto Serif Kannada', Georgia, serif; }
           .kundli-svg .chart-rashi-num { font-family: 'JetBrains Mono', monospace; }
           .kundli-svg .chart-region { cursor: pointer; transition: fill 150ms ease; }
           .kundli-svg .chart-region:focus { outline: none; }
@@ -433,7 +448,7 @@ export function renderSouthIndianSVG(kundli, chartKey = 'd1', options = {}) {
         <rect x="110" y="110" width="200" height="200" fill="${THEME.bg}" stroke="${THEME.borderOuter}" stroke-width="1.5"/>
         <rect x="116" y="116" width="188" height="188" fill="none" stroke="${THEME.borderSubtle}" stroke-width="0.9"/>
 
-        <text x="210" y="144" text-anchor="middle" font-size="14.5" font-weight="700" fill="${THEME.accent}" class="chart-serif">${escapeXml(title)}</text>
+        <text x="210" y="144" text-anchor="middle" font-size="13.5" font-weight="700" fill="${THEME.accent}" class="chart-serif">${escapeXml(title)}</text>
         <line x1="158" y1="154" x2="262" y2="154" stroke="${THEME.borderSubtle}" stroke-width="0.9"/>
 
         <text x="210" y="176" text-anchor="middle" font-size="12.5" font-weight="600" fill="${THEME.inkPrimary}">${escapeXml(nativeName)}</text>
@@ -443,14 +458,14 @@ export function renderSouthIndianSVG(kundli, chartKey = 'd1', options = {}) {
         <line x1="170" y1="228" x2="250" y2="228" stroke="${THEME.borderSubtle}" stroke-width="0.8"/>
 
         <text x="210" y="248" text-anchor="middle" font-size="10.5" fill="${THEME.inkPrimary}">
-          <tspan fill="${THEME.inkMuted}">${lang === 'hi' ? 'लग्न: ' : 'Lagna: '}</tspan>
+          <tspan fill="${THEME.inkMuted}">${escapeXml(lagnaLbl)}</tspan>
           <tspan font-weight="600">${escapeXml(lagnaName)}</tspan>
         </text>
         <text x="210" y="266" text-anchor="middle" font-size="10.5" fill="${THEME.inkPrimary}">
-          <tspan fill="${THEME.inkMuted}">${lang === 'hi' ? 'राशि: ' : 'Rashi: '}</tspan>
+          <tspan fill="${THEME.inkMuted}">${escapeXml(rashiLbl)}</tspan>
           <tspan font-weight="600">${escapeXml(moonName)}</tspan>
         </text>
-        <text x="210" y="284" text-anchor="middle" font-size="9.8" fill="${THEME.gold}">${escapeXml(moonObj.nakshatra.name)} (P${moonObj.pada})</text>
+        <text x="210" y="284" text-anchor="middle" font-size="9.6" fill="${THEME.gold}">${escapeXml(nakName)} (P${moonObj.pada})</text>
       </g>
 
       <!-- Outer crisp border -->
