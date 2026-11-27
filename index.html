@@ -6,7 +6,7 @@
   <title>AstroKundli — Vedic Janam Kundli Generator (North &amp; South Indian Charts)</title>
   <meta
     name="description"
-    content="Generate accurate Vedic Janam Kundli birth charts in both North Indian (Diamond) and South Indian (Square) styles with Lahiri Ayanamsha, Navamsha D-9, Vimshottari Dasha, Panchang, and Yoga analysis."
+    content="Generate accurate Vedic Janam Kundli birth charts in both North Indian (Diamond) and South Indian (Square) styles with Lahiri Ayanamsha, Navamsha D-9, Vimshottari Dasha, Panchang, BPHS &amp; Brihat Jataka analysis, and interactive Prashna chat predictions."
   />
 
   <!-- Fonts -->
@@ -23,7 +23,7 @@
   <!-- Masthead -->
   <header class="site-header">
     <div class="container header-inner">
-      <a href="#top" class="brand" aria-label="AstroKundli Home">
+      <a href="#home" class="brand" id="brand-home-link" aria-label="AstroKundli Home">
         <svg class="brand-emblem" viewBox="0 0 40 40" fill="none" aria-hidden="true">
           <rect x="2" y="2" width="36" height="36" rx="3" stroke="#8B5A3C" stroke-width="1.5" fill="#FCFBF7" />
           <polygon points="20,4 36,20 20,36 4,20" stroke="#C64325" stroke-width="1.4" fill="#FAF0E6" />
@@ -43,6 +43,9 @@
           <button type="button" id="lang-hi" aria-pressed="false">हिन्दी</button>
           <button type="button" id="lang-kn" aria-pressed="false">ಕನ್ನಡ</button>
         </div>
+        <button type="button" id="btn-open-chat-header" class="btn btn-primary" title="Open interactive Jyotishi Q&A chat">
+          Ask Jyotishi
+        </button>
         <button type="button" id="btn-now" class="btn" title="Cast Prashna chart for current moment">
           Current Muhurat
         </button>
@@ -58,254 +61,337 @@
       <!-- Print-only formal header -->
       <section class="print-banner" id="print-banner" aria-hidden="true"></section>
 
-      <!-- Birth Details Form -->
-      <section class="panel birth-panel" aria-labelledby="birth-form-heading">
-        <div class="birth-panel-head">
-          <h2 id="birth-form-heading">Birth Details (Janma Vivarana)</h2>
-          <div class="preset-row">
-            <span class="preset-label">Quick presets:</span>
-            <button type="button" class="preset-btn" data-preset="sample-delhi">Sample · New Delhi</button>
-            <button type="button" class="preset-btn" data-preset="sample-chennai">Sample · Chennai</button>
-            <button type="button" class="preset-btn" data-preset="india-1947">India 1947 Benchmark</button>
+      <!-- ================================================================
+           VIEW 1: HOME (Birth Form + Summary + North/South Charts + Report Navigation)
+           ================================================================ -->
+      <div id="view-home" class="page-view is-active" data-view="home">
+        <!-- Birth Details Form -->
+        <section class="panel birth-panel" aria-labelledby="birth-form-heading">
+          <div class="birth-panel-head">
+            <h2 id="birth-form-heading">Birth Details (Janma Vivarana)</h2>
+            <div class="preset-row">
+              <span class="preset-label">Quick presets:</span>
+              <button type="button" class="preset-btn" data-preset="sample-delhi">Sample · New Delhi</button>
+              <button type="button" class="preset-btn" data-preset="sample-chennai">Sample · Chennai</button>
+              <button type="button" class="preset-btn" data-preset="india-1947">India 1947 Benchmark</button>
+            </div>
           </div>
-        </div>
 
-        <form id="kundli-form" novalidate>
-          <div class="birth-form-grid">
-            <div class="field">
-              <label for="input-name">Full Name</label>
-              <input
-                type="text"
-                id="input-name"
-                name="name"
-                placeholder="e.g. Aarav Sharma"
-                autocomplete="name"
-              />
+          <form id="kundli-form" novalidate>
+            <div class="birth-form-grid">
+              <div class="field">
+                <label for="input-name">Full Name</label>
+                <input
+                  type="text"
+                  id="input-name"
+                  name="name"
+                  placeholder="e.g. Aarav Sharma"
+                  autocomplete="name"
+                />
+              </div>
+
+              <div class="field">
+                <label for="input-date">Date of Birth</label>
+                <input type="date" id="input-date" name="date" required />
+              </div>
+
+              <div class="field">
+                <label for="input-time">Time of Birth</label>
+                <input type="time" id="input-time" name="time" step="1" required />
+              </div>
+
+              <div class="field">
+                <label for="input-place">Birth City / Place</label>
+                <input
+                  type="text"
+                  id="input-place"
+                  name="place"
+                  placeholder="Search Indian or world city…"
+                  autocomplete="off"
+                  aria-autocomplete="list"
+                  aria-controls="city-suggestions"
+                  aria-expanded="false"
+                />
+                <ul id="city-suggestions" class="city-suggestions" role="listbox"></ul>
+              </div>
+
+              <div class="field field-submit">
+                <button type="submit" id="btn-generate" class="btn btn-primary">
+                  Generate Kundli
+                </button>
+              </div>
             </div>
 
-            <div class="field">
-              <label for="input-date">Date of Birth</label>
-              <input type="date" id="input-date" name="date" required />
-            </div>
-
-            <div class="field">
-              <label for="input-time">Time of Birth</label>
-              <input type="time" id="input-time" name="time" step="1" required />
-            </div>
-
-            <div class="field">
-              <label for="input-place">Birth City / Place</label>
-              <input
-                type="text"
-                id="input-place"
-                name="place"
-                placeholder="Search Indian or world city…"
-                autocomplete="off"
-                aria-autocomplete="list"
-                aria-controls="city-suggestions"
+            <div class="advanced-bar">
+              <span id="coord-readout" class="coord-readout">
+                28.6139° N, 77.2090° E · UTC+05:30 · Lahiri Ayanamsha
+              </span>
+              <button
+                type="button"
+                id="btn-toggle-advanced"
+                class="advanced-toggle"
                 aria-expanded="false"
-              />
-              <ul id="city-suggestions" class="city-suggestions" role="listbox"></ul>
-            </div>
-
-            <div class="field field-submit">
-              <button type="submit" id="btn-generate" class="btn btn-primary">
-                Generate Kundli
+                aria-controls="advanced-settings"
+              >
+                Precision Settings (Coordinates, Timezone &amp; Ayanamsha) ▾
               </button>
             </div>
+
+            <div id="advanced-settings" class="advanced-grid">
+              <div class="field">
+                <label for="input-lat">Latitude (°N/+)</label>
+                <input type="number" id="input-lat" step="0.0001" min="-66" max="66" />
+              </div>
+
+              <div class="field">
+                <label for="input-lon">Longitude (°E/+)</label>
+                <input type="number" id="input-lon" step="0.0001" min="-180" max="180" />
+              </div>
+
+              <div class="field">
+                <label for="input-tz">UTC Offset (hrs)</label>
+                <input type="number" id="input-tz" step="0.25" min="-12" max="14" />
+              </div>
+
+              <div class="field">
+                <label for="input-ayanamsha">Ayanamsha</label>
+                <select id="input-ayanamsha">
+                  <option value="lahiri">Lahiri (Chitrapaksha)</option>
+                  <option value="raman">B.V. Raman</option>
+                  <option value="kp">KP (Krishnamurti)</option>
+                  <option value="true_citra">True Citra (Spica)</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="input-nodes">Lunar Nodes (Rahu/Ketu)</label>
+                <select id="input-nodes">
+                  <option value="mean">Mean Node (Traditional)</option>
+                  <option value="true">True Node (Oscillating)</option>
+                </select>
+              </div>
+            </div>
+
+            <p id="form-error" class="form-error" role="alert"></p>
+          </form>
+        </section>
+
+        <!-- Core Essence Summary Ribbon -->
+        <section class="panel summary-ribbon" id="summary-ribbon" aria-label="Core Horoscope Summary">
+          <div class="summary-cell">
+            <div class="summary-label">Lagna (Ascendant)</div>
+            <div class="summary-value" id="sum-lagna">—</div>
+            <div class="summary-meta" id="sum-lagna-meta">—</div>
+          </div>
+          <div class="summary-cell">
+            <div class="summary-label">Janma Rashi (Moon Sign)</div>
+            <div class="summary-value" id="sum-rashi">—</div>
+            <div class="summary-meta" id="sum-rashi-meta">—</div>
+          </div>
+          <div class="summary-cell">
+            <div class="summary-label">Janma Nakshatra</div>
+            <div class="summary-value" id="sum-nakshatra">—</div>
+            <div class="summary-meta" id="sum-nakshatra-meta">—</div>
+          </div>
+          <div class="summary-cell">
+            <div class="summary-label">Active Vimshottari Dasha</div>
+            <div class="summary-value" id="sum-dasha">—</div>
+            <div class="summary-meta" id="sum-dasha-meta">—</div>
+          </div>
+        </section>
+
+        <!-- Primary Charts Stage: North Indian & South Indian -->
+        <section class="panel charts-stage" aria-label="Janam Kundli Charts">
+          <div class="charts-toolbar">
+            <div class="toolbar-group">
+              <div class="segmented" role="group" aria-label="Chart layout style">
+                <button type="button" id="style-both" class="is-active" data-style="both" aria-pressed="true">
+                  Both Styles
+                </button>
+                <button type="button" id="style-north" data-style="north" aria-pressed="false">
+                  North Indian
+                </button>
+                <button type="button" id="style-south" data-style="south" aria-pressed="false">
+                  South Indian
+                </button>
+              </div>
+
+              <div class="segmented" role="group" aria-label="Divisional chart selection">
+                <button type="button" class="is-active" data-varga="d1" aria-pressed="true">Lagna (D-1)</button>
+                <button type="button" data-varga="d9" aria-pressed="false">Navamsha (D-9)</button>
+                <button type="button" data-varga="chandra" aria-pressed="false">Chandra</button>
+                <button type="button" data-varga="d10" aria-pressed="false">Dasamsha (D-10)</button>
+              </div>
+            </div>
+
+            <div class="toolbar-group">
+              <label class="toggle-chip" for="toggle-degrees">
+                <input type="checkbox" id="toggle-degrees" checked />
+                <span>Show Degrees</span>
+              </label>
+            </div>
           </div>
 
-          <div class="advanced-bar">
-            <span id="coord-readout" class="coord-readout">
-              28.6139° N, 77.2090° E · UTC+05:30 · Lahiri Ayanamsha
-            </span>
-            <button
-              type="button"
-              id="btn-toggle-advanced"
-              class="advanced-toggle"
-              aria-expanded="false"
-              aria-controls="advanced-settings"
-            >
-              Precision Settings (Coordinates, Timezone &amp; Ayanamsha) ▾
+          <div id="charts-grid" class="charts-grid">
+            <!-- North Indian Chart Column -->
+            <div id="col-north" class="chart-column">
+              <div class="chart-header">
+                <div class="chart-title-wrap">
+                  <h3 id="north-chart-title">North Indian · Lagna (D-1)</h3>
+                  <div class="chart-subtitle">Fixed Houses (Bhavas) · Counter-clockwise from top diamond</div>
+                </div>
+                <div class="chart-export-actions">
+                  <button type="button" class="btn btn-xs" id="export-north-svg" title="Download North Indian SVG">SVG</button>
+                  <button type="button" class="btn btn-xs" id="export-north-png" title="Download North Indian PNG">PNG</button>
+                </div>
+              </div>
+              <div id="north-chart-container" class="chart-svg-frame"></div>
+            </div>
+
+            <!-- South Indian Chart Column -->
+            <div id="col-south" class="chart-column">
+              <div class="chart-header">
+                <div class="chart-title-wrap">
+                  <h3 id="south-chart-title">South Indian · Lagna (D-1)</h3>
+                  <div class="chart-subtitle">Fixed Signs (Rashis) · Clockwise from Mesha (top-second)</div>
+                </div>
+                <div class="chart-export-actions">
+                  <button type="button" class="btn btn-xs" id="export-south-svg" title="Download South Indian SVG">SVG</button>
+                  <button type="button" class="btn btn-xs" id="export-south-png" title="Download South Indian PNG">PNG</button>
+                </div>
+              </div>
+              <div id="south-chart-container" class="chart-svg-frame"></div>
+            </div>
+          </div>
+
+          <!-- Synchronized House & Rashi Inspector -->
+          <div id="house-inspector" class="house-inspector" aria-live="polite"></div>
+
+          <div class="chart-legend">
+            <div class="legend-items">
+              <span><code>(R)</code> Retrograde (Vakri)</span>
+              <span><code>^</code> Combust (Asta)</span>
+              <span><code>Asc</code> Lagna / Ascendant</span>
+              <span><code>1–12</code> Rashi numbers (North) / <code>H1–H12</code> Houses (South)</span>
+            </div>
+            <span id="ayanamsha-footnote" class="mono">Lahiri Ayanamsha: —</span>
+          </div>
+        </section>
+
+        <!-- Detailed Reports Navigation Buttons (Navigate to Dedicated Page on Click) -->
+        <section class="panel report-nav-section" aria-labelledby="reports-nav-heading">
+          <div class="report-nav-head">
+            <div>
+              <h2 id="reports-nav-heading">Detailed Horoscope Reports &amp; Consultation</h2>
+              <p class="report-nav-sub">Select a section to open its dedicated report page, or launch the Jyotishi chat window to ask a specific question.</p>
+            </div>
+            <button type="button" class="btn btn-primary" id="btn-open-chat-home">
+              Ask Jyotishi (Chat)
             </button>
           </div>
 
-          <div id="advanced-settings" class="advanced-grid">
-            <div class="field">
-              <label for="input-lat">Latitude (°N/+)</label>
-              <input type="number" id="input-lat" step="0.0001" min="-66" max="66" />
-            </div>
+          <div class="report-nav-grid" role="navigation" aria-label="Detailed Kundli report pages">
+            <button type="button" class="report-nav-btn" data-nav="analysis">
+              <span class="report-nav-top">
+                <span class="report-nav-title">Birth Chart Analysis</span>
+                <span class="report-nav-arrow" aria-hidden="true">→</span>
+              </span>
+              <span class="report-nav-desc">BPHS &amp; Brihat Jataka life pillars, Chara Karakas, Avasthas &amp; 337-Bindu Ashtakavarga</span>
+            </button>
 
-            <div class="field">
-              <label for="input-lon">Longitude (°E/+)</label>
-              <input type="number" id="input-lon" step="0.0001" min="-180" max="180" />
-            </div>
+            <button type="button" class="report-nav-btn" data-nav="predictions">
+              <span class="report-nav-top">
+                <span class="report-nav-title">Future Predictions</span>
+                <span class="report-nav-arrow" aria-hidden="true">→</span>
+              </span>
+              <span class="report-nav-desc">Active Dasha phase, live Jupiter &amp; Saturn Gochara transits, and 5-year roadmap</span>
+            </button>
 
-            <div class="field">
-              <label for="input-tz">UTC Offset (hrs)</label>
-              <input type="number" id="input-tz" step="0.25" min="-12" max="14" />
-            </div>
+            <button type="button" class="report-nav-btn" data-nav="planets">
+              <span class="report-nav-top">
+                <span class="report-nav-title">Graha Sthiti (Planets)</span>
+                <span class="report-nav-arrow" aria-hidden="true">→</span>
+              </span>
+              <span class="report-nav-desc">Exact degrees, Rashi, Nakshatra &amp; Pada, House, Navamsha D-9 &amp; planetary dignities</span>
+            </button>
 
-            <div class="field">
-              <label for="input-ayanamsha">Ayanamsha</label>
-              <select id="input-ayanamsha">
-                <option value="lahiri">Lahiri (Chitrapaksha)</option>
-                <option value="raman">B.V. Raman</option>
-                <option value="kp">KP (Krishnamurti)</option>
-                <option value="true_citra">True Citra (Spica)</option>
-              </select>
-            </div>
+            <button type="button" class="report-nav-btn" data-nav="dasha">
+              <span class="report-nav-top">
+                <span class="report-nav-title">Vimshottari Dasha</span>
+                <span class="report-nav-arrow" aria-hidden="true">→</span>
+              </span>
+              <span class="report-nav-desc">Complete 120-year Mahadasha &amp; expandable Antardasha (Bhukti) timeline</span>
+            </button>
 
-            <div class="field">
-              <label for="input-nodes">Lunar Nodes (Rahu/Ketu)</label>
-              <select id="input-nodes">
-                <option value="mean">Mean Node (Traditional)</option>
-                <option value="true">True Node (Oscillating)</option>
-              </select>
-            </div>
+            <button type="button" class="report-nav-btn" data-nav="panchang">
+              <span class="report-nav-top">
+                <span class="report-nav-title">Panchang &amp; Avakahada</span>
+                <span class="report-nav-arrow" aria-hidden="true">→</span>
+              </span>
+              <span class="report-nav-desc">Birth Tithi, Vara, Yoga, Karana, Varna, Vashya, Yoni, Gana, Nadi &amp; Namakshar</span>
+            </button>
+
+            <button type="button" class="report-nav-btn" data-nav="yogas">
+              <span class="report-nav-top">
+                <span class="report-nav-title">Yogas &amp; Doshas</span>
+                <span class="report-nav-arrow" aria-hidden="true">→</span>
+              </span>
+              <span class="report-nav-desc">Parashari Raja &amp; Dhana Yogas, Mangal Dosha, Kaal Sarp &amp; Shani Sade Sati</span>
+            </button>
           </div>
+        </section>
+      </div>
 
-          <p id="form-error" class="form-error" role="alert"></p>
-        </form>
-      </section>
-
-      <!-- Core Essence Summary Ribbon -->
-      <section class="panel summary-ribbon" id="summary-ribbon" aria-label="Core Horoscope Summary">
-        <div class="summary-cell">
-          <div class="summary-label">Lagna (Ascendant)</div>
-          <div class="summary-value" id="sum-lagna">—</div>
-          <div class="summary-meta" id="sum-lagna-meta">—</div>
-        </div>
-        <div class="summary-cell">
-          <div class="summary-label">Janma Rashi (Moon Sign)</div>
-          <div class="summary-value" id="sum-rashi">—</div>
-          <div class="summary-meta" id="sum-rashi-meta">—</div>
-        </div>
-        <div class="summary-cell">
-          <div class="summary-label">Janma Nakshatra</div>
-          <div class="summary-value" id="sum-nakshatra">—</div>
-          <div class="summary-meta" id="sum-nakshatra-meta">—</div>
-        </div>
-        <div class="summary-cell">
-          <div class="summary-label">Active Vimshottari Dasha</div>
-          <div class="summary-value" id="sum-dasha">—</div>
-          <div class="summary-meta" id="sum-dasha-meta">—</div>
-        </div>
-      </section>
-
-      <!-- Primary Charts Stage: North Indian & South Indian -->
-      <section class="panel charts-stage" aria-label="Janam Kundli Charts">
-        <div class="charts-toolbar">
-          <div class="toolbar-group">
-            <div class="segmented" role="group" aria-label="Chart layout style">
-              <button type="button" id="style-both" class="is-active" data-style="both" aria-pressed="true">
-                Both Styles
-              </button>
-              <button type="button" id="style-north" data-style="north" aria-pressed="false">
-                North Indian
-              </button>
-              <button type="button" id="style-south" data-style="south" aria-pressed="false">
-                South Indian
-              </button>
-            </div>
-
-            <div class="segmented" role="group" aria-label="Divisional chart selection">
-              <button type="button" class="is-active" data-varga="d1" aria-pressed="true">Lagna (D-1)</button>
-              <button type="button" data-varga="d9" aria-pressed="false">Navamsha (D-9)</button>
-              <button type="button" data-varga="chandra" aria-pressed="false">Chandra</button>
-              <button type="button" data-varga="d10" aria-pressed="false">Dasamsha (D-10)</button>
-            </div>
+      <!-- ================================================================
+           DEDICATED SUB-PAGE WRAPPER (Shown only when a report page is open)
+           ================================================================ -->
+      <div id="subpage-shell" class="subpage-shell" hidden>
+        <nav class="panel subpage-bar" aria-label="Report navigation">
+          <div class="subpage-bar-top">
+            <button type="button" class="btn" id="btn-back-home">
+              ← Back to Kundli Charts
+            </button>
+            <div class="subpage-context" id="subpage-context">—</div>
+            <button type="button" class="btn btn-primary btn-xs" id="btn-open-chat-subpage">
+              Ask Jyotishi
+            </button>
           </div>
-
-          <div class="toolbar-group">
-            <label class="toggle-chip" for="toggle-degrees">
-              <input type="checkbox" id="toggle-degrees" checked />
-              <span>Show Degrees</span>
-            </label>
+          <div class="subpage-pills" role="navigation" aria-label="Switch report page">
+            <button type="button" class="subpage-pill" data-nav="analysis">Birth Chart Analysis</button>
+            <button type="button" class="subpage-pill" data-nav="predictions">Future Predictions</button>
+            <button type="button" class="subpage-pill" data-nav="planets">Graha Sthiti</button>
+            <button type="button" class="subpage-pill" data-nav="dasha">Vimshottari Dasha</button>
+            <button type="button" class="subpage-pill" data-nav="panchang">Panchang &amp; Avakahada</button>
+            <button type="button" class="subpage-pill" data-nav="yogas">Yogas &amp; Doshas</button>
           </div>
-        </div>
+        </nav>
 
-        <div id="charts-grid" class="charts-grid">
-          <!-- North Indian Chart Column -->
-          <div id="col-north" class="chart-column">
-            <div class="chart-header">
-              <div class="chart-title-wrap">
-                <h3 id="north-chart-title">North Indian · Lagna (D-1)</h3>
-                <div class="chart-subtitle">Fixed Houses (Bhavas) · Counter-clockwise from top diamond</div>
-              </div>
-              <div class="chart-export-actions">
-                <button type="button" class="btn btn-xs" id="export-north-svg" title="Download North Indian SVG">SVG</button>
-                <button type="button" class="btn btn-xs" id="export-north-png" title="Download North Indian PNG">PNG</button>
-              </div>
-            </div>
-            <div id="north-chart-container" class="chart-svg-frame"></div>
+        <!-- Sub-page: Birth Chart Analysis -->
+        <section id="view-analysis" class="panel subpage-content page-view" data-view="analysis" aria-label="Birth Chart Analysis">
+          <div class="subpage-title-row">
+            <h2>Birth Chart Analysis</h2>
+            <span class="source-tag">Brihat Parashara Hora Shastra &amp; Brihat Jataka</span>
           </div>
-
-          <!-- South Indian Chart Column -->
-          <div id="col-south" class="chart-column">
-            <div class="chart-header">
-              <div class="chart-title-wrap">
-                <h3 id="south-chart-title">South Indian · Lagna (D-1)</h3>
-                <div class="chart-subtitle">Fixed Signs (Rashis) · Clockwise from Mesha (top-second)</div>
-              </div>
-              <div class="chart-export-actions">
-                <button type="button" class="btn btn-xs" id="export-south-svg" title="Download South Indian SVG">SVG</button>
-                <button type="button" class="btn btn-xs" id="export-south-png" title="Download South Indian PNG">PNG</button>
-              </div>
-            </div>
-            <div id="south-chart-container" class="chart-svg-frame"></div>
-          </div>
-        </div>
-
-        <!-- Synchronized House & Rashi Inspector -->
-        <div id="house-inspector" class="house-inspector" aria-live="polite"></div>
-
-        <div class="chart-legend">
-          <div class="legend-items">
-            <span><code>(R)</code> Retrograde (Vakri)</span>
-            <span><code>^</code> Combust (Asta)</span>
-            <span><code>Asc</code> Lagna / Ascendant</span>
-            <span><code>1–12</code> Rashi numbers (North) / <code>H1–H12</code> Houses (South)</span>
-          </div>
-          <span id="ayanamsha-footnote" class="mono">Lahiri Ayanamsha: —</span>
-        </div>
-      </section>
-
-      <!-- Detailed Jyotish Analysis Tabs -->
-      <section class="panel analysis-panel" aria-label="Detailed Jyotish Calculations">
-        <div class="tabs-nav" role="tablist">
-          <button type="button" class="tab-btn is-active" role="tab" id="tab-btn-analysis" aria-selected="true" aria-controls="pane-analysis" data-tab="analysis">
-            Birth Chart Analysis
-          </button>
-          <button type="button" class="tab-btn" role="tab" id="tab-btn-predictions" aria-selected="false" aria-controls="pane-predictions" data-tab="predictions">
-            Future Predictions &amp; Ask
-          </button>
-          <button type="button" class="tab-btn" role="tab" id="tab-btn-planets" aria-selected="false" aria-controls="pane-planets" data-tab="planets">
-            Graha Sthiti (Planets)
-          </button>
-          <button type="button" class="tab-btn" role="tab" id="tab-btn-dasha" aria-selected="false" aria-controls="pane-dasha" data-tab="dasha">
-            Vimshottari Dasha
-          </button>
-          <button type="button" class="tab-btn" role="tab" id="tab-btn-panchang" aria-selected="false" aria-controls="pane-panchang" data-tab="panchang">
-            Panchang &amp; Avakahada
-          </button>
-          <button type="button" class="tab-btn" role="tab" id="tab-btn-yogas" aria-selected="false" aria-controls="pane-yogas" data-tab="yogas">
-            Yogas &amp; Doshas
-          </button>
-        </div>
-
-        <!-- Tab 1: Classical Birth Chart Analysis (BPHS + Brihat Jataka) -->
-        <div id="pane-analysis" class="tab-pane is-active" role="tabpanel" aria-labelledby="tab-btn-analysis">
           <div id="analysis-container"></div>
-        </div>
+        </section>
 
-        <!-- Tab 2: Future Predictions (Dasha x Gochara x Ashtakavarga) -->
-        <div id="pane-predictions" class="tab-pane" role="tabpanel" aria-labelledby="tab-btn-predictions">
+        <!-- Sub-page: Future Predictions -->
+        <section id="view-predictions" class="panel subpage-content page-view" data-view="predictions" aria-label="Future Predictions">
+          <div class="subpage-title-row">
+            <h2>Future Predictions</h2>
+            <button type="button" class="btn btn-primary btn-xs" id="btn-open-chat-predictions">
+              Ask a Question in Chat
+            </button>
+          </div>
           <div id="predictions-container"></div>
-        </div>
+        </section>
 
-        <!-- Tab 3: Planetary Positions -->
-        <div id="pane-planets" class="tab-pane" role="tabpanel" aria-labelledby="tab-btn-planets">
+        <!-- Sub-page: Graha Sthiti (Planets) -->
+        <section id="view-planets" class="panel subpage-content page-view" data-view="planets" aria-label="Graha Sthiti Planetary Positions">
+          <div class="subpage-title-row">
+            <h2>Graha Sthiti (Planetary Positions)</h2>
+            <span class="source-tag">Sidereal Nirayana Coordinates</span>
+          </div>
           <div class="table-wrap">
             <table class="jyotish-table">
               <thead>
@@ -323,23 +409,35 @@
               <tbody id="planets-tbody"></tbody>
             </table>
           </div>
-        </div>
+        </section>
 
-        <!-- Tab 4: Vimshottari Dasha -->
-        <div id="pane-dasha" class="tab-pane" role="tabpanel" aria-labelledby="tab-btn-dasha">
+        <!-- Sub-page: Vimshottari Dasha -->
+        <section id="view-dasha" class="panel subpage-content page-view" data-view="dasha" aria-label="Vimshottari Dasha Timeline">
+          <div class="subpage-title-row">
+            <h2>Vimshottari Mahadasha &amp; Antardasha</h2>
+            <span class="source-tag">120-Year Parashari Cycle</span>
+          </div>
           <div id="dasha-container"></div>
-        </div>
+        </section>
 
-        <!-- Tab 5: Panchang & Avakahada -->
-        <div id="pane-panchang" class="tab-pane" role="tabpanel" aria-labelledby="tab-btn-panchang">
+        <!-- Sub-page: Panchang & Avakahada -->
+        <section id="view-panchang" class="panel subpage-content page-view" data-view="panchang" aria-label="Panchang and Avakahada Chakra">
+          <div class="subpage-title-row">
+            <h2>Panchang &amp; Avakahada Chakra</h2>
+            <span class="source-tag">Birth Almanac &amp; Natal Attributes</span>
+          </div>
           <div id="panchang-container" class="kv-split"></div>
-        </div>
+        </section>
 
-        <!-- Tab 6: Yogas & Doshas -->
-        <div id="pane-yogas" class="tab-pane" role="tabpanel" aria-labelledby="tab-btn-yogas">
+        <!-- Sub-page: Yogas & Doshas -->
+        <section id="view-yogas" class="panel subpage-content page-view" data-view="yogas" aria-label="Yogas and Doshas">
+          <div class="subpage-title-row">
+            <h2>Yogas &amp; Doshas</h2>
+            <span class="source-tag">Classical Combinations &amp; Transits</span>
+          </div>
           <div id="yogas-container" class="yogas-grid"></div>
-        </div>
-      </section>
+        </section>
+      </div>
     </div>
   </main>
 
@@ -349,6 +447,45 @@
       <span>Calculations run 100% locally in your browser — no personal birth data is stored on any server.</span>
     </div>
   </footer>
+
+  <!-- ====================================================================
+       FLOATING CHAT LAUNCHER & POP-UP INTERACTIVE JYOTISHI CHAT WINDOW
+       ==================================================================== -->
+  <button type="button" id="chat-fab" class="chat-fab" aria-label="Ask Jyotishi Chat" aria-expanded="false" aria-controls="chat-window">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+    </svg>
+    <span>Ask Jyotishi</span>
+  </button>
+
+  <aside id="chat-window" class="chat-window" role="dialog" aria-modal="false" aria-labelledby="chat-window-title" hidden>
+    <div class="chat-header">
+      <div>
+        <h3 id="chat-window-title">Ask the Jyotishi</h3>
+        <div id="chat-subtitle" class="chat-subtitle">Natal BPHS · Brihat Jataka · Live Prashna</div>
+      </div>
+      <div class="chat-header-actions">
+        <button type="button" id="chat-clear-btn" class="chat-icon-btn" title="Clear conversation">Clear</button>
+        <button type="button" id="chat-close-btn" class="chat-icon-btn" aria-label="Close chat window" title="Close (Esc)">✕</button>
+      </div>
+    </div>
+
+    <div id="chat-messages" class="chat-messages" aria-live="polite"></div>
+
+    <div id="chat-quick-bar" class="chat-quick-bar" aria-label="Suggested questions"></div>
+
+    <form id="chat-form" class="chat-composer">
+      <input
+        type="text"
+        id="chat-input"
+        class="chat-input"
+        placeholder="Ask about career, marriage, 2027, wealth, travel…"
+        autocomplete="off"
+        required
+      />
+      <button type="submit" id="chat-send-btn" class="btn btn-primary chat-send-btn">Send</button>
+    </form>
+  </aside>
 
   <script type="module" src="./js/app.js"></script>
 </body>

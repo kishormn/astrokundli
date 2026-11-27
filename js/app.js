@@ -60,9 +60,11 @@ const state = {
   kundli: null,
   analysis: null,
   qaHistory: [],
+  currentView: 'home', // 'home' | 'analysis' | 'predictions' | 'planets' | 'dasha' | 'panchang' | 'yogas'
+  chatOpen: false,
   chartStyle: 'both', // 'both' | 'north' | 'south'
   varga: 'd1',        // 'd1' | 'd9' | 'chandra' | 'd10'
-  lang: 'en',         // 'en' | 'hi'
+  lang: 'en',         // 'en' | 'hi' | 'kn'
   showDegrees: true,
   selectedHouse: 1,
   hoveredHouse: null,
@@ -72,6 +74,12 @@ const state = {
 
 // DOM References
 const els = {
+  brandHomeLink: document.getElementById('brand-home-link'),
+  viewHome: document.getElementById('view-home'),
+  subpageShell: document.getElementById('subpage-shell'),
+  subpageContext: document.getElementById('subpage-context'),
+  btnBackHome: document.getElementById('btn-back-home'),
+
   form: document.getElementById('kundli-form'),
   inputName: document.getElementById('input-name'),
   inputDate: document.getElementById('input-date'),
@@ -126,6 +134,16 @@ const els = {
   panchangContainer: document.getElementById('panchang-container'),
   yogasContainer: document.getElementById('yogas-container'),
   printBanner: document.getElementById('print-banner'),
+
+  chatFab: document.getElementById('chat-fab'),
+  chatWindow: document.getElementById('chat-window'),
+  chatSubtitle: document.getElementById('chat-subtitle'),
+  chatMessages: document.getElementById('chat-messages'),
+  chatQuickBar: document.getElementById('chat-quick-bar'),
+  chatForm: document.getElementById('chat-form'),
+  chatInput: document.getElementById('chat-input'),
+  chatCloseBtn: document.getElementById('chat-close-btn'),
+  chatClearBtn: document.getElementById('chat-clear-btn'),
 };
 
 function escapeHtml(str) {
@@ -826,27 +844,70 @@ function renderAnalysisTab() {
 }
 
 const QUICK_QUESTIONS = [
-  'When will I see a major career breakthrough or promotion?',
-  'What does my chart say about marriage & relationship timing?',
-  'How will my finances & investments perform in 2027?',
-  'Are there strong chances of foreign travel or relocation?',
-  'Is buying a home or property favored for me soon?',
-  'How is my health and peace of mind right now?',
+  'Career breakthrough or promotion?',
+  'Marriage & relationship timing?',
+  'Finances & investments in 2027?',
+  'Foreign travel or relocation?',
+  'Buying a home or property soon?',
+  'Health and peace of mind right now?',
 ];
 
-function renderOracleAnswerCard(item) {
+const VALID_VIEWS = ['home', 'analysis', 'predictions', 'planets', 'dasha', 'panchang', 'yogas'];
+
+function updateSubpageContext() {
+  const k = state.kundli;
+  if (!k || !els.subpageContext) return;
+  const moon = k.planets.find((p) => p.id === 'Moon');
+  const lang = state.lang;
+  const lagnaStr = lang === 'hi' ? k.ascendant.rashi.hi : lang === 'kn' ? k.ascendant.rashi.kn : k.ascendant.rashi.sa;
+  const rashiStr = lang === 'hi' ? moon.rashi.hi : lang === 'kn' ? moon.rashi.kn : moon.rashi.sa;
+  const nakStr = lang === 'hi' ? moon.nakshatra.hi : lang === 'kn' ? moon.nakshatra.kn : moon.nakshatra.name;
+  els.subpageContext.textContent = `${k.meta.name} · ${lagnaStr} Lagna · ${rashiStr} Rashi · ${nakStr} P${moon.pada}`;
+  if (els.chatSubtitle) {
+    els.chatSubtitle.textContent = `${k.meta.name} · ${lagnaStr} Lagna · Natal + Live Prashna`;
+  }
+}
+
+function navigateTo(viewId, updateHash = true) {
+  const target = VALID_VIEWS.includes(viewId) ? viewId : 'home';
+  state.currentView = target;
+
+  const isHome = target === 'home';
+  if (els.viewHome) els.viewHome.classList.toggle('is-active', isHome);
+  if (els.subpageShell) els.subpageShell.hidden = isHome;
+
+  document.querySelectorAll('#subpage-shell .page-view').forEach((sec) => {
+    sec.classList.toggle('is-active', sec.dataset.view === target);
+  });
+
+  document.querySelectorAll('.subpage-pill').forEach((pill) => {
+    const active = pill.dataset.nav === target;
+    pill.classList.toggle('is-active', active);
+    pill.setAttribute('aria-current', active ? 'page' : 'false');
+  });
+
+  if (updateHash) {
+    const nextHash = `#${target}`;
+    if (window.location.hash !== nextHash) {
+      history.pushState(null, '', nextHash);
+    }
+  }
+
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+function renderChatMessageBubble(item) {
   const windowsHtml = item.timingWindows.length
     ? `
-      <div class="oracle-windows">
+      <div class="chat-windows-list">
         ${item.timingWindows
+          .slice(0, 2)
           .map(
             (w, idx) => `
-          <div class="oracle-window-card ${idx === 0 ? 'is-top' : ''}">
-            <div class="oracle-window-dasha">
-              ${idx === 0 ? '★ ' : ''}${escapeHtml(w.mahaLord)} – ${escapeHtml(w.antarLord)}
-            </div>
-            <div class="oracle-window-dates">${escapeHtml(w.startLabel)} → ${escapeHtml(w.endLabel)}</div>
-            <div class="oracle-window-note">${escapeHtml(w.transitTag)}</div>
+          <div class="chat-window-pill ${idx === 0 ? 'is-top' : ''}">
+            <strong>${idx === 0 ? '★ ' : ''}${escapeHtml(w.mahaLord)} – ${escapeHtml(w.antarLord)}</strong>
+            <span class="mono" style="margin-left:6px;font-size:0.71rem">${escapeHtml(w.startLabel)} → ${escapeHtml(w.endLabel)}</span>
+            <div style="color:var(--ink-muted);margin-top:2px">${escapeHtml(w.transitTag)}</div>
           </div>
         `
           )
@@ -867,29 +928,93 @@ function renderOracleAnswerCard(item) {
     .join('');
 
   return `
-    <article class="oracle-answer-card">
-      <div class="oracle-q-row">
-        <h4 class="oracle-q-text">“${escapeHtml(item.question)}”</h4>
-        <div class="oracle-badges">
+    <div class="chat-msg chat-msg--user">
+      <div class="chat-bubble">${escapeHtml(item.question)}</div>
+    </div>
+    <div class="chat-msg chat-msg--bot">
+      <div class="chat-bubble">
+        <div class="chat-bubble-meta">
           <span class="source-tag">${escapeHtml(item.domain.label)}</span>
           <span class="status-pill status--${item.verdict.code}">${escapeHtml(item.verdict.label)} · ${item.combinedScore}/100</span>
         </div>
+        <p style="margin:0 0 8px">${escapeHtml(item.answer)}</p>
+        ${windowsHtml}
+        <div class="chat-guidance-box">
+          <strong>Guidance:</strong> ${escapeHtml(item.guidance)}
+        </div>
+        <details class="oracle-evidence-toggle">
+          <summary>Chart &amp; Live Prashna Basis (${escapeHtml(item.askedAtLabel)})</summary>
+          <ul class="oracle-evidence-list">${evidenceHtml}</ul>
+        </details>
       </div>
-
-      <p class="oracle-answer-text">${escapeHtml(item.answer)}</p>
-
-      ${windowsHtml}
-
-      <div class="oracle-guidance">
-        <strong>Jyotish Guidance:</strong> ${escapeHtml(item.guidance)}
-      </div>
-
-      <details class="oracle-evidence-toggle">
-        <summary>Inspect Natal, Ashtakavarga &amp; Live Prashna Basis (${escapeHtml(item.source)} · ${escapeHtml(item.askedAtLabel)})</summary>
-        <ul class="oracle-evidence-list">${evidenceHtml}</ul>
-      </details>
-    </article>
+    </div>
   `;
+}
+
+function renderChatWindow() {
+  const k = state.kundli;
+  if (!k || !els.chatMessages) return;
+
+  const moon = k.planets.find((p) => p.id === 'Moon');
+  const activeDasha = k.dasha.currentMaha
+    ? `${k.dasha.currentMaha.lord}${k.dasha.currentAntar ? `–${k.dasha.currentAntar.lord}` : ''}`
+    : `${k.dasha.birthLord}`;
+
+  const welcomeHtml = `
+    <div class="chat-msg chat-msg--bot">
+      <div class="chat-bubble">
+        <strong>Namaste, ${escapeHtml(k.meta.name)}.</strong><br/>
+        I have your <strong>${escapeHtml(k.ascendant.rashi.sa)} Lagna</strong> &amp; <strong>${escapeHtml(moon.rashi.sa)} Rashi</strong> chart ready (running <strong>${escapeHtml(activeDasha)}</strong> Dasha). Ask any question about career, marriage, wealth, travel, property, health, or a specific year (like 2027) — I will evaluate your natal houses, 337-Bindu Ashtakavarga, upcoming Antardashas, and a live Prashna chart cast at this moment.
+      </div>
+    </div>
+  `;
+
+  const historyHtml = state.qaHistory.map(renderChatMessageBubble).join('');
+  els.chatMessages.innerHTML = welcomeHtml + historyHtml;
+
+  if (els.chatQuickBar) {
+    els.chatQuickBar.innerHTML = QUICK_QUESTIONS.map(
+      (q) => `<button type="button" class="chat-quick-chip" data-chat-q="${escapeHtml(q)}">${escapeHtml(q)}</button>`
+    ).join('');
+    els.chatQuickBar.querySelectorAll('[data-chat-q]').forEach((btn) => {
+      btn.addEventListener('click', () => sendChatMessage(btn.dataset.chatQ));
+    });
+  }
+
+  // Scroll to bottom so latest reply is immediately visible
+  requestAnimationFrame(() => {
+    els.chatMessages.scrollTop = els.chatMessages.scrollHeight;
+  });
+}
+
+function openChat() {
+  state.chatOpen = true;
+  if (els.chatWindow) els.chatWindow.hidden = false;
+  if (els.chatFab) {
+    els.chatFab.classList.add('is-hidden');
+    els.chatFab.setAttribute('aria-expanded', 'true');
+  }
+  renderChatWindow();
+  setTimeout(() => els.chatInput?.focus(), 60);
+}
+
+function closeChat() {
+  state.chatOpen = false;
+  if (els.chatWindow) els.chatWindow.hidden = true;
+  if (els.chatFab) {
+    els.chatFab.classList.remove('is-hidden');
+    els.chatFab.setAttribute('aria-expanded', 'false');
+  }
+}
+
+function sendChatMessage(qText) {
+  const clean = (qText || '').trim();
+  if (!clean || !state.kundli || !state.analysis) return;
+  const result = answerAstroQuestion(clean, state.kundli, state.analysis, new Date());
+  state.qaHistory.push(result);
+  if (state.qaHistory.length > 15) state.qaHistory.shift();
+  if (els.chatInput) els.chatInput.value = '';
+  renderChatWindow();
 }
 
 function renderPredictionsTab() {
@@ -904,39 +1029,6 @@ function renderPredictionsTab() {
       : tone === 'Challenging'
       ? 'present'
       : 'mitigated';
-
-  const chipsHtml = QUICK_QUESTIONS.map(
-    (q) => `<button type="button" class="oracle-chip" data-oracle-q="${escapeHtml(q)}">${escapeHtml(q)}</button>`
-  ).join('');
-
-  const answersHtml = state.qaHistory.length
-    ? `<div class="oracle-answers">${state.qaHistory.map(renderOracleAnswerCard).join('')}</div>`
-    : '';
-
-  const oracleHtml = `
-    <div class="oracle-box">
-      <div class="oracle-head">
-        <h3>Ask a Question About Your Future (Prashna &amp; Natal Oracle)</h3>
-        ${state.qaHistory.length ? '<button type="button" id="btn-clear-oracle" class="btn btn-xs">Clear Answers</button>' : '<span class="source-tag">Natal BPHS + Live Prashna + Double Transit</span>'}
-      </div>
-      <p class="oracle-sub">
-        Ask any question about career, marriage, finances, foreign travel, property, education, health, or a specific year (e.g. 2027). The engine evaluates your natal houses, 337-Bindu Ashtakavarga, upcoming Antardashas, Jupiter–Saturn transits, and a live Horary (Prashna) chart cast at this exact moment.
-      </p>
-      <form id="oracle-form" class="oracle-form">
-        <input
-          type="text"
-          id="oracle-input"
-          class="oracle-input"
-          placeholder="Ask your question — e.g. When will I get promoted? How is 2027 for marriage or wealth?"
-          autocomplete="off"
-          required
-        />
-        <button type="submit" id="btn-oracle-submit" class="btn btn-primary">Predict</button>
-      </form>
-      <div class="oracle-chips" aria-label="Suggested questions">${chipsHtml}</div>
-      ${answersHtml}
-    </div>
-  `;
 
   const currentHero = f.currentPhaseSummary
     ? `
@@ -999,8 +1091,6 @@ function renderPredictionsTab() {
     .join('');
 
   els.predictionsContainer.innerHTML = `
-    ${oracleHtml}
-
     <div class="treatise-banner">
       <span><strong>Timing Engine:</strong> Vimshottari Dasha (BPHS) × Sidereal Gochara Transits × 337-Bindu Ashtakavarga (Brihat Jataka)</span>
       <span class="mono">Computed as of ${escapeHtml(f.asOf)}</span>
@@ -1020,40 +1110,6 @@ function renderPredictionsTab() {
     </h3>
     <div class="timeline-list">${timelineHtml}</div>
   `;
-
-  // Wire up interactive Oracle form & quick-ask chips
-  const oracleForm = document.getElementById('oracle-form');
-  const oracleInput = document.getElementById('oracle-input');
-  const clearBtn = document.getElementById('btn-clear-oracle');
-
-  const askAndRender = (qText) => {
-    const clean = (qText || '').trim();
-    if (!clean) return;
-    const result = answerAstroQuestion(clean, state.kundli, state.analysis, new Date());
-    state.qaHistory.unshift(result);
-    if (state.qaHistory.length > 8) state.qaHistory.pop();
-    renderPredictionsTab();
-  };
-
-  if (oracleForm && oracleInput) {
-    oracleForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      askAndRender(oracleInput.value);
-    });
-  }
-
-  els.predictionsContainer.querySelectorAll('[data-oracle-q]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      askAndRender(btn.dataset.oracleQ);
-    });
-  });
-
-  if (clearBtn) {
-    clearBtn.addEventListener('click', () => {
-      state.qaHistory = [];
-      renderPredictionsTab();
-    });
-  }
 }
 
 function renderYogasTab() {
@@ -1089,6 +1145,7 @@ function renderYogasTab() {
 
 function renderAll() {
   renderSummaryRibbon();
+  updateSubpageContext();
   renderCharts();
   renderAnalysisTab();
   renderPredictionsTab();
@@ -1096,6 +1153,7 @@ function renderAll() {
   renderDashaTab();
   renderPanchangTab();
   renderYogasTab();
+  renderChatWindow();
 }
 
 function computeAndRender(saveToStorage = true) {
@@ -1370,19 +1428,61 @@ function init() {
     downloadPNG(state.lastSouthSvg, `${slugify(state.kundli.meta.name)}-${state.varga}-south-indian.png`);
   });
 
-  // Analysis Tabs
-  document.querySelectorAll('[data-tab]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const tabId = btn.dataset.tab;
-      document.querySelectorAll('[data-tab]').forEach((b) => {
-        const active = b.dataset.tab === tabId;
-        b.classList.toggle('is-active', active);
-        b.setAttribute('aria-selected', String(active));
-      });
-      document.querySelectorAll('.tab-pane').forEach((pane) => {
-        pane.classList.toggle('is-active', pane.id === `pane-${tabId}`);
-      });
+  // Dedicated Report Page Navigation Buttons
+  document.querySelectorAll('[data-nav]').forEach((btn) => {
+    btn.addEventListener('click', () => navigateTo(btn.dataset.nav));
+  });
+
+  if (els.btnBackHome) {
+    els.btnBackHome.addEventListener('click', () => navigateTo('home'));
+  }
+
+  if (els.brandHomeLink) {
+    els.brandHomeLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      navigateTo('home');
     });
+  }
+
+  window.addEventListener('hashchange', () => {
+    const hashView = window.location.hash.replace(/^#/, '');
+    navigateTo(VALID_VIEWS.includes(hashView) ? hashView : 'home', false);
+  });
+
+  // Pop-Up Interactive Jyotishi Chat Window Triggers
+  [
+    document.getElementById('btn-open-chat-header'),
+    document.getElementById('btn-open-chat-home'),
+    document.getElementById('btn-open-chat-subpage'),
+    document.getElementById('btn-open-chat-predictions'),
+    els.chatFab,
+  ].forEach((btn) => {
+    if (btn) btn.addEventListener('click', openChat);
+  });
+
+  if (els.chatCloseBtn) {
+    els.chatCloseBtn.addEventListener('click', closeChat);
+  }
+
+  if (els.chatClearBtn) {
+    els.chatClearBtn.addEventListener('click', () => {
+      state.qaHistory = [];
+      renderChatWindow();
+      els.chatInput?.focus();
+    });
+  }
+
+  if (els.chatForm) {
+    els.chatForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      sendChatMessage(els.chatInput?.value || '');
+    });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && state.chatOpen) {
+      closeChat();
+    }
   });
 
   // Restore saved script language
@@ -1409,6 +1509,10 @@ function init() {
 
   populateForm(initialData);
   computeAndRender(false);
+
+  // Respect direct hash URL on load (e.g. #analysis, #predictions, #dasha)
+  const initialHash = window.location.hash.replace(/^#/, '');
+  navigateTo(VALID_VIEWS.includes(initialHash) ? initialHash : 'home', false);
 }
 
 init();
