@@ -22,7 +22,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="./css/styles.css?v=5" />
+  <link rel="stylesheet" href="./css/styles.css?v=6" />
 </head>
 <body>
   <!-- Masthead -->
@@ -68,7 +68,7 @@
           type="button"
           id="btn-print"
           class="btn btn-header"
-          data-reveal="Opens a clean print-ready layout to print or save as PDF"
+          data-reveal="Choose to print or save PDF for Charts Only or the Entire Analysis Report"
         >
           Print / PDF
         </button>
@@ -594,6 +594,64 @@
       <button type="submit" id="chat-send-btn" class="btn btn-primary chat-send-btn">Send</button>
     </form>
   </aside>
+
+  <!-- ====================================================================
+       PRINT / SAVE AS PDF CHOICE MODAL
+       ==================================================================== -->
+  <div
+    id="print-modal"
+    class="print-modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="print-modal-title"
+    hidden
+  >
+    <div class="print-modal-card">
+      <div class="print-modal-head">
+        <div class="print-modal-brand">
+          <img src="./assets/logo-emblem.png" alt="" width="30" height="30" aria-hidden="true" />
+          <div>
+            <h3 id="print-modal-title">Print / Save as PDF</h3>
+            <div id="print-modal-context" class="print-modal-context">Choose what to include in your PDF or printout</div>
+          </div>
+        </div>
+        <button type="button" id="print-modal-close" class="chat-icon-btn" aria-label="Close print options" title="Close (Esc)">✕</button>
+      </div>
+
+      <div class="print-modal-body">
+        <p class="print-modal-prompt">Would you like to print only the Kundli charts or the entire Vedic analysis report?</p>
+
+        <div class="print-modal-options">
+          <button type="button" id="btn-print-chart" class="print-option-card print-option-card--chart">
+            <span class="print-option-top">
+              <span class="print-option-badge">1-Page Sheet</span>
+              <span class="print-option-arrow" aria-hidden="true">→</span>
+            </span>
+            <span class="print-option-title">Only Chart</span>
+            <span class="print-option-desc">
+              Birth details banner, Summary Ribbon (Lagna, Rashi, Nakshatra, Dasha), and both North &amp; South Indian Kundli charts.
+            </span>
+          </button>
+
+          <button type="button" id="btn-print-full" class="print-option-card print-option-card--full">
+            <span class="print-option-top">
+              <span class="print-option-badge">Complete Dossier</span>
+              <span class="print-option-arrow" aria-hidden="true">→</span>
+            </span>
+            <span class="print-option-title">Entire Analysis Report</span>
+            <span class="print-option-desc">
+              Charts plus Birth Chart Analysis, Shadbala &amp; Ashtakavarga heat-map, Future Predictions, Graha Sthiti, Vimshottari Dasha, Panchang &amp; Yogas.
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <div class="print-modal-foot">
+        <span class="print-modal-tip">Tip: Select <strong>Save as PDF</strong> and enable <strong>Background graphics</strong> for full-color charts &amp; heat-maps.</span>
+        <button type="button" id="print-modal-cancel" class="btn btn-xs">Cancel</button>
+      </div>
+    </div>
+  </div>
 
   <script type="module" src="./js/app.js"></script>
 </body>

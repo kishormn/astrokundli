@@ -145,6 +145,13 @@ const els = {
   chatInput: document.getElementById('chat-input'),
   chatCloseBtn: document.getElementById('chat-close-btn'),
   chatClearBtn: document.getElementById('chat-clear-btn'),
+
+  printModal: document.getElementById('print-modal'),
+  printModalContext: document.getElementById('print-modal-context'),
+  printModalClose: document.getElementById('print-modal-close'),
+  printModalCancel: document.getElementById('print-modal-cancel'),
+  btnPrintChart: document.getElementById('btn-print-chart'),
+  btnPrintFull: document.getElementById('btn-print-full'),
 };
 
 function escapeHtml(str) {
@@ -1598,8 +1605,73 @@ function init() {
     computeAndRender(false);
   });
 
-  // Print / PDF
-  els.btnPrint.addEventListener('click', () => window.print());
+  // Print / PDF Choice Modal (Only Chart vs Entire Analysis Report)
+  const cleanupPrintMode = () => {
+    document.body.classList.remove('print-mode-chart', 'print-mode-full');
+  };
+
+  const openPrintModal = () => {
+    if (!els.printModal) {
+      window.print();
+      return;
+    }
+    const k = state.kundli;
+    if (k && els.printModalContext) {
+      const moon = k.planets.find((p) => p.id === 'Moon');
+      els.printModalContext.textContent = `${k.meta.name} · ${k.ascendant.rashi.sa} Lagna · ${moon.rashi.sa} Rashi`;
+    }
+    els.printModal.hidden = false;
+    setTimeout(() => els.btnPrintFull?.focus(), 40);
+  };
+
+  const closePrintModal = () => {
+    if (els.printModal) els.printModal.hidden = true;
+  };
+
+  const triggerPrint = (mode) => {
+    closePrintModal();
+    cleanupPrintMode();
+    document.body.classList.add(mode === 'full' ? 'print-mode-full' : 'print-mode-chart');
+
+    const k = state.kundli;
+    if (k && els.printBanner) {
+      const scopeLabel = mode === 'full' ? 'Complete Vedic Horoscope & Analysis Report' : 'Janam Kundli Chart Sheet';
+      els.printBanner.innerHTML = `
+        <h1 style="font-size:1.6rem;margin-bottom:4px;">${escapeHtml(scopeLabel)} — ${escapeHtml(k.meta.name)}</h1>
+        <p style="margin:0;font-size:0.88rem;color:#4E4036;">
+          DOB: ${String(k.meta.day).padStart(2, '0')}/${String(k.meta.month).padStart(2, '0')}/${k.meta.year}
+          &nbsp;·&nbsp; TOB: ${String(k.meta.hour).padStart(2, '0')}:${String(k.meta.minute).padStart(2, '0')}:${String(k.meta.second).padStart(2, '0')} (${formatUtcOffset(k.meta.tzOffset)})
+          &nbsp;·&nbsp; Place: ${escapeHtml(k.meta.place)} (${k.meta.lat.toFixed(2)}°, ${k.meta.lon.toFixed(2)}°)
+          &nbsp;·&nbsp; Ayanamsha: ${k.meta.ayanamshaSystem.toUpperCase()} (${k.meta.ayanamshaFormatted})
+        </p>
+      `;
+    }
+
+    // Allow the modal to close cleanly before the browser opens the print dialog
+    requestAnimationFrame(() => {
+      setTimeout(() => {
+        window.print();
+      }, 40);
+    });
+  };
+
+  window.addEventListener('afterprint', cleanupPrintMode);
+  if (window.matchMedia) {
+    const printMql = window.matchMedia('print');
+    const onMqlChange = (e) => {
+      if (!e.matches) cleanupPrintMode();
+    };
+    if (printMql.addEventListener) printMql.addEventListener('change', onMqlChange);
+  }
+
+  els.btnPrint.addEventListener('click', openPrintModal);
+  els.printModalClose?.addEventListener('click', closePrintModal);
+  els.printModalCancel?.addEventListener('click', closePrintModal);
+  els.btnPrintChart?.addEventListener('click', () => triggerPrint('chart'));
+  els.btnPrintFull?.addEventListener('click', () => triggerPrint('full'));
+  els.printModal?.addEventListener('click', (e) => {
+    if (e.target === els.printModal) closePrintModal();
+  });
 
   // Script language switch (English / Hindi / Kannada)
   const LANG_KEY = 'astrokundli:lang:v1';
@@ -1742,8 +1814,12 @@ function init() {
   }
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && state.chatOpen) {
-      closeChat();
+    if (e.key === 'Escape') {
+      if (els.printModal && !els.printModal.hidden) {
+        closePrintModal();
+      } else if (state.chatOpen) {
+        closeChat();
+      }
     }
   });
 

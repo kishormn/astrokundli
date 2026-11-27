@@ -2781,7 +2781,219 @@ button, input, select {
 }
 
 /* ==========================================================================
+   Print / Save as PDF Choice Modal
+   ========================================================================== */
+.print-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(5, 10, 20, 0.76);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: modalFadeIn 180ms ease;
+}
+
+.print-modal-backdrop[hidden] {
+  display: none;
+}
+
+@keyframes modalFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.print-modal-card {
+  width: min(600px, 100%);
+  background: var(--bg-surface-solid);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 28px 68px -12px rgba(2, 6, 16, 0.90), inset 0 1px 0 rgba(230, 195, 110, 0.16);
+  overflow: hidden;
+  animation: chatPopIn 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.print-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  background: linear-gradient(105deg, hsl(216, 54%, 15%) 0%, hsl(196, 54%, 22%) 100%);
+  border-bottom: 1.5px solid hsla(41, 70%, 64%, 0.45);
+}
+
+.print-modal-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.print-modal-brand img {
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.print-modal-head h3 {
+  font-size: 1.32rem;
+  font-weight: 700;
+  color: #FFF9EE;
+  line-height: 1.1;
+}
+
+.print-modal-context {
+  font-size: 0.75rem;
+  color: hsla(41, 78%, 82%, 0.88);
+  margin-top: 2px;
+}
+
+.print-modal-body {
+  padding: 20px 22px 18px;
+}
+
+.print-modal-prompt {
+  margin: 0 0 16px;
+  font-size: 0.9rem;
+  color: var(--ink-secondary);
+}
+
+.print-modal-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.print-option-card {
+  --opt-accent: var(--peacock-teal);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 8px;
+  padding: 18px 18px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-hairline);
+  border-top: 3px solid var(--opt-accent);
+  background: rgba(11, 18, 33, 0.80);
+  cursor: pointer;
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease,
+    background 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.print-option-card--chart {
+  --opt-accent: #45C9D6;
+}
+
+.print-option-card--full {
+  --opt-accent: #E6C36E;
+}
+
+.print-option-card:hover,
+.print-option-card:focus-visible {
+  border-color: var(--opt-accent);
+  background: linear-gradient(180deg, rgba(31, 47, 77, 0.96) 0%, rgba(19, 30, 52, 0.96) 100%);
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px -12px rgba(2, 6, 16, 0.82);
+}
+
+.print-option-card:focus-visible {
+  outline: 2px solid var(--opt-accent);
+  outline-offset: 2px;
+}
+
+.print-option-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.print-option-badge {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 2px 8px;
+  border-radius: 4px;
+  color: var(--opt-accent);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid hsla(41, 44%, 64%, 0.22);
+}
+
+.print-option-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--opt-accent);
+  font-weight: 700;
+  transition: transform 220ms ease, background 220ms ease, color 220ms ease;
+}
+
+.print-option-card:hover .print-option-arrow,
+.print-option-card:focus-visible .print-option-arrow {
+  background: var(--opt-accent);
+  color: #0D1525;
+  transform: translateX(3px);
+}
+
+.print-option-title {
+  font-family: var(--font-serif);
+  font-size: 1.32rem;
+  font-weight: 700;
+  color: #F4DFB0;
+}
+
+.print-option-card:hover .print-option-title {
+  color: var(--opt-accent);
+}
+
+.print-option-desc {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.print-modal-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 20px;
+  background: rgba(10, 17, 32, 0.72);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.print-modal-tip {
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+}
+
+.print-modal-tip strong {
+  color: var(--ink-secondary);
+}
+
+@media (max-width: 600px) {
+  .print-modal-options {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
    Print / Save as PDF Stylesheet — Crisp Paper & Dark Ink
+   Supports both Only Chart (print-mode-chart) and Entire Analysis (print-mode-full)
    ========================================================================== */
 @media print {
   html {
@@ -2798,10 +3010,14 @@ button, input, select {
     --border-hairline: #D4C8B8;
     --border-strong: #A69682;
     --border-subtle: #E6DDD0;
+    --accent: #B8421B;
+    --accent-soft: #FDF1EC;
     --brass: #7B581C;
     --brass-soft: #F7EFE0;
     --sage: #1E6B47;
     --sage-bg: #EAF6EF;
+    --indigo: #1F4E8C;
+    --indigo-bg: #EDF4FC;
     --sienna: #9E3422;
     --sienna-bg: #FBECE9;
     --ochre: #8A5A12;
@@ -2814,7 +3030,8 @@ button, input, select {
   }
   h1, h2, h3, h4,
   .shadbala-chart-head h3,
-  .sav-heatmap-label {
+  .sav-heatmap-label,
+  .subpage-title-row h2 {
     color: #1A1410 !important;
   }
   .site-header,
@@ -2824,8 +3041,10 @@ button, input, select {
   .house-inspector,
   .report-nav-section,
   .subpage-bar,
+  .subpage-title-row button,
   .chat-fab,
   .chat-window,
+  .print-modal-backdrop,
   .site-footer {
     display: none !important;
   }
@@ -2840,7 +3059,53 @@ button, input, select {
   .sav-heatmap-label {
     background: #F6F4EF !important;
   }
+  .table-wrap {
+    overflow: visible !important;
+  }
+  .bav-matrix-table th,
+  .bav-matrix-table td {
+    padding: 5px 4px !important;
+    font-size: 0.74rem !important;
+  }
+  .bav-matrix-table th:first-child,
+  .bav-matrix-table td:first-child {
+    min-width: 82px !important;
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+  }
+  .bav-glyph {
+    color: #7B581C !important;
+  }
+  .bav-cell--high {
+    color: #1E6B47 !important;
+    background: #EAF6EF !important;
+  }
+  .bav-cell--low {
+    color: #9E3422 !important;
+    background: #FBECE9 !important;
+  }
+  .bav-row-total {
+    color: #7B581C !important;
+    background: #F7EFE0 !important;
+  }
+  .shadbala-svg text {
+    fill: #1A1410 !important;
+  }
+  .shadbala-svg line {
+    stroke: rgba(26, 20, 16, 0.32) !important;
+  }
+  .kundli-svg,
+  .shadbala-bar-group rect,
+  .sav-heat-cell,
+  .sav-heat-total,
+  .status-pill,
+  .dignity-badge,
+  .source-tag {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
   .charts-grid {
+    display: grid !important;
     grid-template-columns: repeat(2, 1fr) !important;
     gap: 18px !important;
   }
@@ -2852,6 +3117,43 @@ button, input, select {
     margin-bottom: 16px;
     padding-bottom: 10px;
     border-bottom: 2px solid #8B5A3C;
+  }
+
+  /* Mode 1: Print Charts Only (always shows charts even if triggered from a subpage) */
+  body.print-mode-chart #view-home {
+    display: block !important;
+  }
+  body.print-mode-chart #subpage-shell,
+  body.print-mode-chart .subpage-shell {
+    display: none !important;
+  }
+
+  /* Mode 2: Print Entire Analysis Report (Charts + every single analysis tab) */
+  body.print-mode-full #view-home,
+  body.print-mode-full #subpage-shell,
+  body.print-mode-full .subpage-shell[hidden],
+  body.print-mode-full #subpage-shell .page-view {
+    display: block !important;
+  }
+  body.print-mode-full #subpage-shell .page-view {
+    margin-top: 20px;
+    break-before: page;
+    page-break-before: always;
+  }
+  body.print-mode-full .dasha-item.is-current .antardasha-body {
+    display: block !important;
+  }
+  .summary-ribbon,
+  .karaka-box,
+  .pillar-card,
+  .shadbala-chart-card,
+  .forecast-hero,
+  .transit-card,
+  .timeline-card,
+  .dasha-item,
+  .yoga-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 }
 
