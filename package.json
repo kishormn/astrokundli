@@ -1,0 +1,20 @@
+{
+  "name": "astrokundli",
+  "version": "1.0.0",
+  "description": "Vedic Janam Kundli generator with North Indian & South Indian charts, Vimshottari Dasha, Navamsha, Panchang, and Yoga analysis",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev-server.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "keywords": [
+    "vedic-astrology",
+    "jyotish",
+    "janam-kundli",
+    "north-indian-chart",
+    "south-indian-chart",
+    "vimshottari-dasha",
+    "navamsha"
+  ],
+  "license": "MIT"
+}
