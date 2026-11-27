@@ -3150,8 +3150,9 @@ button, input, select {
     content: attr(data-print-section);
   }
 
-  /* Mode 1: Print Charts Only (no cover pages; always shows charts even if triggered from a subpage) */
-  body.print-mode-chart .print-cover {
+  /* Mode 1: Print Charts Only (no cover pages; prints the currently selected divisional chart) */
+  body.print-mode-chart .print-cover,
+  body.print-mode-chart .print-vargas {
     display: none !important;
   }
   body.print-mode-chart #view-home {
@@ -3162,13 +3163,23 @@ button, input, select {
     display: none !important;
   }
 
-  /* Mode 2: Print Entire Analysis Report (2 Personalized Cover Pages + Charts + All 7 Sections) */
+  /* Mode 2: Print Entire Analysis Report (2 Cover Pages + All 4 Divisional Charts + All 7 Sections) */
+  body.print-mode-full .charts-stage {
+    display: none !important;
+  }
   body.print-mode-full .print-cover,
+  body.print-mode-full .print-vargas,
   body.print-mode-full #view-home,
   body.print-mode-full #subpage-shell,
   body.print-mode-full .subpage-shell[hidden],
   body.print-mode-full #subpage-shell .page-view {
     display: block !important;
+  }
+  body.print-mode-full .summary-ribbon {
+    margin-bottom: 12px !important;
+  }
+  body.print-mode-full .summary-cell {
+    padding: 9px 12px !important;
   }
   body.print-mode-full #subpage-shell .page-view {
     margin-top: 0;
@@ -3597,6 +3608,166 @@ button, input, select {
     color: #463D34;
   }
 
+  /* ========================================================================
+     Section I — All Divisional Charts Folio (D-1, D-9, Chandra & D-10)
+     ======================================================================== */
+  .print-varga-sheet-break {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  .print-varga-sheet-heading {
+    font-family: var(--font-serif);
+    font-size: 1.45rem !important;
+    font-weight: 700;
+    color: #0E172A !important;
+    margin: 0 0 10px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid #B58C3B;
+  }
+
+  .print-varga-block {
+    border: 1px solid #D4C2A0;
+    border-top: 2.5px solid #B58C3B;
+    border-radius: 6px;
+    padding: 9px 13px 10px;
+    margin-bottom: 11px;
+    background: #FFFFFF !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-varga-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid #E8DEC8;
+  }
+
+  .print-varga-badge {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #7B581C;
+    background: #F4E9D2 !important;
+    border: 1px solid #D4BC8B;
+    border-radius: 3px;
+    padding: 1px 6px;
+    margin-right: 6px;
+    vertical-align: middle;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .print-varga-title {
+    display: inline;
+    font-family: var(--font-serif);
+    font-size: 1.12rem !important;
+    font-weight: 700;
+    color: #0E172A !important;
+  }
+
+  .print-varga-focus {
+    display: block;
+    font-size: 0.71rem;
+    color: #5C5145;
+    margin-top: 2px;
+  }
+
+  .print-varga-meta {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: #3A322A;
+  }
+
+  .print-varga-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    align-items: start;
+    justify-items: center;
+  }
+
+  .print-varga-col {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .print-varga-style-label {
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #6B5E50;
+    margin-bottom: 4px;
+  }
+
+  .print-varga-svg {
+    width: 100%;
+    max-width: 232px;
+    aspect-ratio: 1 / 1;
+  }
+
+  .print-varga-sheet-break .print-varga-svg {
+    max-width: 196px;
+  }
+
+  .print-varga-compare-wrap {
+    margin-top: 8px;
+    border: 1px solid #D4C2A0;
+    border-radius: 5px;
+    overflow: hidden;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-varga-compare-title {
+    padding: 5px 12px;
+    background: #F4E9D2 !important;
+    border-bottom: 1.5px solid #C89F48;
+    font-family: var(--font-mono);
+    font-size: 0.67rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #0E172A;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .print-varga-compare-table {
+    font-size: 0.72rem !important;
+  }
+
+  .print-varga-compare-table th,
+  .print-varga-compare-table td {
+    padding: 4px 8px !important;
+  }
+
+  .vargottama-tag {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: #7B581C;
+    background: #F7EFE0 !important;
+    border: 1px solid #D4BC8B;
+    border-radius: 3px;
+    padding: 1px 5px;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
   .summary-ribbon,
   .karaka-box,
   .pillar-card,
@@ -3612,6 +3783,7 @@ button, input, select {
 }
 
 .print-cover,
-.print-banner {
+.print-banner,
+.print-vargas {
   display: none;
 }

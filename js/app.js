@@ -136,6 +136,7 @@ const els = {
   yogasContainer: document.getElementById('yogas-container'),
   printCover: document.getElementById('print-cover'),
   printBanner: document.getElementById('print-banner'),
+  printVargas: document.getElementById('print-vargas'),
 
   chatFab: document.getElementById('chat-fab'),
   chatWindow: document.getElementById('chat-window'),
@@ -1454,7 +1455,7 @@ function renderPrintCover() {
     k.yogas.filter((y) => y.status === 'auspicious').length;
 
   const tocItems = [
-    { num: 'I', title: 'Janam Kundli Charts', desc: 'North Indian Parashari Diamond & South Indian Fixed-Sign Square birth charts with Summary Ribbon' },
+    { num: 'I', title: 'Divisional Horoscope Charts (D-1 · D-9 · Chandra · D-10)', desc: 'North & South Indian Lagna (D-1), Navamsha (D-9), Chandra (Moon) & Dasamsha (D-10) charts with cross-varga planetary alignment & Vargottama table' },
     { num: 'II', title: 'Classical Birth Chart Analysis', desc: '5 Life Pillars (Personality, Karmajiva Career, Wealth, Marriage & Dharma), Chara Karakas, Arudha Lagna & Avasthas' },
     { num: 'III', title: 'Planetary Strength (Shadbala & Ashtakavarga)', desc: '6-fold BPHS Ch. 27 Rupa bar chart, Virupa breakdown & 7×12 Bhinnashtakavarga 337-Bindu heat-map matrix' },
     { num: 'IV', title: 'Future Predictions & 5-Year Roadmap', desc: 'Active Mahadasha–Antardasha synthesis, live sidereal Gochara transits from Moon & scored yearly outlook' },
@@ -1621,6 +1622,151 @@ function renderPrintCover() {
         <strong>Astronomical &amp; Classical Note:</strong> All planetary longitudes are computed via sidereal ELP-2000/82 lunar theory and JPL J2000 planetary elements using ${escapeHtml(k.meta.ayanamshaSystem.toUpperCase())} Ayanamsha (${escapeHtml(k.meta.ayanamshaFormatted)}) and Whole-Sign Parashari Bhavas. Classical interpretations synthesize <em>Brihat Parashara Hora Shastra</em> and <em>Brihat Jataka</em> for reflective and educational guidance.
       </footer>
     </article>
+  `;
+}
+
+function renderPrintVargas() {
+  const k = state.kundli;
+  if (!k || !els.printVargas) return;
+
+  const opts = { lang: state.lang, showDegrees: state.showDegrees };
+  const moon = k.planets.find((p) => p.id === 'Moon');
+  const lagnaLord = k.planets.find((p) => p.id === k.ascendant.rashi.lord);
+  const tenthRashi = RASHIS[(k.ascendant.rashiNum - 1 + 9) % 12];
+  const tenthLordD10 = k.charts.d10.placements.find((p) => p.id === tenthRashi.lord);
+
+  const vargottamaList = [];
+  if (k.ascendant.rashiNum === k.ascendant.navamshaNum) vargottamaList.push('Lagna');
+  for (const p of k.planets) {
+    if (p.rashiNum === p.navamshaNum) vargottamaList.push(p.en);
+  }
+
+  const vargaTitle = (chart) =>
+    state.lang === 'hi' ? chart.titleHi : state.lang === 'kn' ? chart.titleKn : chart.titleEn;
+
+  const renderVargaBlock = (vargaKey, badge, focus, metaText) => {
+    const chart = k.charts[vargaKey];
+    const northSvg = renderNorthIndianSVG(k, vargaKey, opts);
+    const southSvg = renderSouthIndianSVG(k, vargaKey, opts);
+    return `
+      <article class="print-varga-block">
+        <div class="print-varga-head">
+          <div>
+            <span class="print-varga-badge">${escapeHtml(badge)}</span>
+            <h3 class="print-varga-title">${escapeHtml(vargaTitle(chart))}</h3>
+            <span class="print-varga-focus">${escapeHtml(focus)}</span>
+          </div>
+          <div class="print-varga-meta">${escapeHtml(metaText)}</div>
+        </div>
+        <div class="print-varga-pair">
+          <div class="print-varga-col">
+            <div class="print-varga-style-label">North Indian (Diamond)</div>
+            <div class="print-varga-svg">${northSvg}</div>
+          </div>
+          <div class="print-varga-col">
+            <div class="print-varga-style-label">South Indian (Square)</div>
+            <div class="print-varga-svg">${southSvg}</div>
+          </div>
+        </div>
+      </article>
+    `;
+  };
+
+  const d1Block = renderVargaBlock(
+    'd1',
+    'D-1 · Rashi',
+    'Physical body, temperament, life blueprint & overall natal promise',
+    `Lagna: ${k.ascendant.rashi.sa} (${k.ascendant.degShort}) · Lord ${lagnaLord.en} in H${lagnaLord.house} (${lagnaLord.rashi.sa})`
+  );
+
+  const d9Block = renderVargaBlock(
+    'd9',
+    'D-9 · Navamsha',
+    'Dharma, marriage, spouse, inner planetary dignity & second half of life',
+    `D-9 Lagna: ${k.charts.d9.lagnaRashi.sa} (${k.charts.d9.lagnaRashi.en}) · Vargottama: ${vargottamaList.length ? vargottamaList.join(', ') : 'None'}`
+  );
+
+  const chandraBlock = renderVargaBlock(
+    'chandra',
+    'Chandra · Moon',
+    'Emotional mind, mental equanimity & classical Gochara transit reference',
+    `Moon Rashi: ${moon.rashi.sa} (${moon.rashi.en}) · ${moon.nakshatra.name} Pada ${moon.pada}`
+  );
+
+  const d10Block = renderVargaBlock(
+    'd10',
+    'D-10 · Dasamsha',
+    'Career, profession, karmic status, public authority & life work',
+    `D-10 Lagna: ${k.charts.d10.lagnaRashi.sa} (${k.charts.d10.lagnaRashi.en}) · 10th Lord ${tenthRashi.lord} in D-10 H${tenthLordD10.chartHouse} (${RASHIS[tenthLordD10.chartRashiNum - 1].sa})`
+  );
+
+  // Cross-Varga Planetary Alignment Table (D-1 · D-9 · Chandra · D-10)
+  const d9ById = Object.fromEntries(k.charts.d9.placements.map((p) => [p.id, p]));
+  const chById = Object.fromEntries(k.charts.chandra.placements.map((p) => [p.id, p]));
+  const d10ById = Object.fromEntries(k.charts.d10.placements.map((p) => [p.id, p]));
+
+  const formatCell = (rashiNum, houseNum) => `${RASHIS[rashiNum - 1].sa} (H${houseNum})`;
+
+  const compareRows = [
+    {
+      name: 'Ascendant (Lagna)',
+      d1: formatCell(k.ascendant.rashiNum, 1),
+      d9: formatCell(k.ascendant.navamshaNum, 1),
+      ch: formatCell(k.ascendant.rashiNum, ((k.ascendant.rashiNum - moon.rashiNum + 12) % 12) + 1),
+      d10: formatCell(k.ascendant.dasamshaNum, 1),
+      vargottama: k.ascendant.rashiNum === k.ascendant.navamshaNum,
+    },
+    ...k.planets.map((p) => ({
+      name: `${p.en} (${p.sa})`,
+      d1: formatCell(p.rashiNum, p.house),
+      d9: formatCell(d9ById[p.id].chartRashiNum, d9ById[p.id].chartHouse),
+      ch: formatCell(chById[p.id].chartRashiNum, chById[p.id].chartHouse),
+      d10: formatCell(d10ById[p.id].chartRashiNum, d10ById[p.id].chartHouse),
+      vargottama: p.rashiNum === p.navamshaNum,
+    })),
+  ]
+    .map(
+      (row) => `
+      <tr>
+        <td><strong>${escapeHtml(row.name)}</strong></td>
+        <td>${escapeHtml(row.d1)}</td>
+        <td>${escapeHtml(row.d9)}</td>
+        <td>${escapeHtml(row.ch)}</td>
+        <td>${escapeHtml(row.d10)}</td>
+        <td>${row.vargottama ? '<span class="vargottama-tag">★ Vargottama</span>' : '—'}</td>
+      </tr>
+    `
+    )
+    .join('');
+
+  els.printVargas.innerHTML = `
+    <div class="print-varga-sheet">
+      ${d1Block}
+      ${d9Block}
+    </div>
+
+    <div class="print-varga-sheet print-varga-sheet-break">
+      <div class="print-section-eyebrow">Section I (Continued) · Lunar &amp; Career Divisional Charts</div>
+      <h2 class="print-varga-sheet-heading">Chandra Kundli &amp; Dasamsha (D-10) — ${escapeHtml(k.meta.name)}</h2>
+      ${chandraBlock}
+      ${d10Block}
+      <div class="print-varga-compare-wrap">
+        <div class="print-varga-compare-title">Cross-Varga Planetary Alignment (D-1 · D-9 · Chandra · D-10)</div>
+        <table class="jyotish-table print-varga-compare-table">
+          <thead>
+            <tr>
+              <th>Graha</th>
+              <th>D-1 (Lagna)</th>
+              <th>D-9 (Navamsha)</th>
+              <th>Chandra (Moon)</th>
+              <th>D-10 (Dasamsha)</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>${compareRows}</tbody>
+        </table>
+      </div>
+    </div>
   `;
 }
 
@@ -1861,20 +2007,21 @@ function init() {
 
     if (isFull) {
       renderPrintCover();
+      renderPrintVargas();
     }
 
     const k = state.kundli;
     if (k && els.printBanner) {
       const eyebrow = isFull
-        ? `<div class="print-section-eyebrow">Section I · Birth Charts</div>`
+        ? `<div class="print-section-eyebrow">Section I · Divisional Horoscope Charts</div>`
         : '';
       const heading = isFull
-        ? `Janam Kundli Charts — ${escapeHtml(k.meta.name)}`
+        ? `Lagna (D-1) &amp; Navamsha (D-9) Charts — ${escapeHtml(k.meta.name)}`
         : `Janam Kundli Chart Sheet — ${escapeHtml(k.meta.name)}`;
       els.printBanner.innerHTML = `
         ${eyebrow}
-        <h1 style="font-size:1.55rem;margin-bottom:4px;">${heading}</h1>
-        <p style="margin:0;font-size:0.84rem;color:#4E4036;">
+        <h1 style="font-size:1.52rem;margin-bottom:4px;">${heading}</h1>
+        <p style="margin:0;font-size:0.82rem;color:#4E4036;">
           DOB: ${String(k.meta.day).padStart(2, '0')}/${String(k.meta.month).padStart(2, '0')}/${k.meta.year}
           &nbsp;·&nbsp; TOB: ${String(k.meta.hour).padStart(2, '0')}:${String(k.meta.minute).padStart(2, '0')}:${String(k.meta.second).padStart(2, '0')} (${formatUtcOffset(k.meta.tzOffset)})
           &nbsp;·&nbsp; Place: ${escapeHtml(k.meta.place)} (${k.meta.lat.toFixed(2)}°, ${k.meta.lon.toFixed(2)}°)
