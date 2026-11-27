@@ -72,6 +72,7 @@ html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
@@ -89,6 +90,7 @@ body {
   background-attachment: fixed;
   line-height: 1.55;
   min-height: 100vh;
+  overflow-x: clip;
 }
 
 h1, h2, h3, h4 {
@@ -132,7 +134,8 @@ button, input, select {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  flex-wrap: wrap;
+  gap: 12px 16px;
   padding: 11px 0;
 }
 
@@ -282,11 +285,19 @@ button, input, select {
 .segmented {
   display: inline-flex;
   align-items: center;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
   background: rgba(9, 16, 30, 0.68);
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-sm);
   padding: 3px;
   gap: 2px;
+}
+
+.segmented::-webkit-scrollbar {
+  display: none;
 }
 
 .segmented button {
@@ -472,6 +483,8 @@ button, input, select {
 }
 
 .panel {
+  max-width: 100%;
+  min-width: 0;
   background: var(--bg-surface);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -833,6 +846,8 @@ button, input, select {
   display: flex;
   flex-direction: column;
   align-items: center;
+  min-width: 0;
+  width: 100%;
 }
 
 .chart-column.is-hidden {
@@ -845,8 +860,13 @@ button, input, select {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 8px 10px;
   margin-bottom: 10px;
+}
+
+.chart-title-wrap {
+  min-width: 0;
 }
 
 .chart-title-wrap h3 {
@@ -1052,7 +1072,9 @@ button, input, select {
 
 /* Tables */
 .table-wrap {
+  max-width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .jyotish-table {
@@ -2284,12 +2306,14 @@ button, input, select {
 
 .shadbala-svg-wrap {
   width: 100%;
+  max-width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .shadbala-svg {
   width: 100%;
-  min-width: 520px;
+  min-width: 440px;
   max-height: 290px;
   display: block;
 }
@@ -2679,6 +2703,20 @@ button, input, select {
 }
 
 @media (max-width: 860px) {
+  body {
+    background-attachment: scroll;
+  }
+  .header-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 10px 0;
+  }
+  .header-actions {
+    width: 100%;
+    justify-content: flex-start;
+    gap: 8px;
+  }
   .charts-grid,
   .charts-grid.mode-single {
     grid-template-columns: 1fr;
@@ -2706,21 +2744,149 @@ button, input, select {
 
 @media (max-width: 600px) {
   .container {
-    padding: 0 14px;
+    padding: 0 12px;
+  }
+  .main-content {
+    padding: 16px 0 48px;
+  }
+  .brand {
+    gap: 10px;
+  }
+  .brand-emblem {
+    width: 38px;
+    height: 38px;
+  }
+  .brand-text h1 {
+    font-size: 1.24rem;
+    letter-spacing: 0.05em;
+  }
+  .brand-sub {
+    font-size: 0.63rem;
+    letter-spacing: 0.06em;
+  }
+  .header-actions {
+    gap: 6px;
+  }
+  .header-actions .segmented--header {
+    flex: 1 1 100%;
+    justify-content: space-between;
+  }
+  .header-actions .segmented--header button {
+    flex: 1;
+    text-align: center;
+    padding: 6px 8px;
+    font-size: 0.78rem;
+  }
+  .header-actions .btn {
+    flex: 1 1 auto;
+    padding: 8px 10px;
+    font-size: 0.78rem;
   }
   .birth-panel,
   .charts-stage,
   .report-nav-section,
-  .subpage-content {
-    padding: 16px;
+  .subpage-content,
+  .subpage-bar {
+    padding: 14px;
+  }
+  .birth-panel-head h2,
+  .report-nav-head h2 {
+    font-size: 1.22rem;
+  }
+  .subpage-title-row {
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .subpage-title-row h2 {
+    font-size: 1.34rem;
+  }
+  .sub-heading {
+    font-size: 1.12rem;
+  }
+  .source-tag {
+    white-space: normal;
+    max-width: 100%;
+    line-height: 1.35;
+  }
+  /* Prevent iOS Safari auto-zoom on input focus */
+  .field input,
+  .field select,
+  .chat-input,
+  .oracle-input {
+    font-size: 16px;
+  }
+  .charts-toolbar {
+    gap: 8px;
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+  }
+  .toolbar-group {
+    width: 100%;
+    gap: 8px;
+  }
+  .charts-toolbar .segmented {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .charts-toolbar .segmented button {
+    flex: 1 0 auto;
+    padding: 6px 8px;
+    font-size: 0.75rem;
+    text-align: center;
+  }
+  .chart-title-wrap h3 {
+    font-size: 1.08rem;
+  }
+  .chart-svg-frame {
+    max-width: 100%;
+  }
+  .inspector-planet-pill {
+    min-width: 0;
+    flex: 1 1 100%;
+  }
+  .coord-readout,
+  .kv-row dd,
+  .subpage-context {
+    word-break: break-word;
+  }
+  .subpage-bar-top {
+    gap: 8px;
+  }
+  .subpage-pills {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .subpage-pills::-webkit-scrollbar {
+    display: none;
+  }
+  .subpage-pill {
+    flex: 0 0 auto;
+    padding: 6px 11px;
+    font-size: 0.78rem;
+  }
+  .shadbala-chart-card {
+    padding: 14px 12px 12px;
+  }
+  .shadbala-legend {
+    gap: 8px;
+    font-size: 0.7rem;
+  }
+  .jyotish-table th,
+  .jyotish-table td {
+    padding: 8px 8px;
+    font-size: 0.8rem;
   }
   .report-nav-grid {
     grid-template-columns: 1fr;
   }
   .chat-fab {
-    right: 16px;
-    bottom: 16px;
-    padding: 11px 16px;
+    right: 12px;
+    bottom: 14px;
+    padding: 10px 15px;
+    font-size: 0.84rem;
   }
   .chat-window {
     right: 0;
@@ -2778,6 +2944,9 @@ button, input, select {
   .antardasha-grid {
     grid-template-columns: 1fr;
   }
+  .site-footer {
+    padding: 18px 0 80px;
+  }
 }
 
 /* ==========================================================================
@@ -2808,11 +2977,13 @@ button, input, select {
 
 .print-modal-card {
   width: min(600px, 100%);
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   background: var(--bg-surface-solid);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
   box-shadow: 0 28px 68px -12px rgba(2, 6, 16, 0.90), inset 0 1px 0 rgba(230, 195, 110, 0.16);
-  overflow: hidden;
   animation: chatPopIn 200ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -3106,15 +3277,56 @@ button, input, select {
 }
 
 @media (max-width: 600px) {
+  .print-modal-backdrop {
+    padding: 12px;
+  }
+  .print-modal-head {
+    padding: 13px 16px;
+  }
+  .print-modal-head h3 {
+    font-size: 1.18rem;
+  }
+  .print-modal-body,
+  .support-step-body {
+    padding: 16px;
+  }
   .print-modal-options {
     grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .print-option-card {
+    padding: 14px;
+  }
+  .print-modal-foot {
+    padding: 12px 16px;
+  }
+  .support-heading {
+    font-size: 1.32rem;
   }
   .support-qr-img {
-    width: 176px;
-    height: 176px;
+    width: 172px;
+    height: 172px;
+  }
+  .support-step-foot {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .support-action-slot {
+    width: 100%;
+    justify-content: center;
+  }
+  .support-countdown {
+    width: 100%;
+    align-items: center;
   }
   .support-progress-track {
-    width: 150px;
+    width: 100%;
+    max-width: 240px;
+  }
+  .support-skip-btn {
+    width: 100%;
+    justify-content: center;
   }
 }
 
