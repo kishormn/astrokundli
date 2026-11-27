@@ -8,9 +8,11 @@
     name="description"
     content="Generate accurate Vedic Janam Kundli birth charts in both North Indian (Diamond) and South Indian (Square) styles with Lahiri Ayanamsha, Navamsha D-9, Vimshottari Dasha, Panchang, BPHS &amp; Brihat Jataka analysis, and interactive Prashna chat predictions."
   />
-  <meta name="theme-color" content="#142B44" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=1" />
-  <link rel="shortcut icon" type="image/svg+xml" href="./favicon.svg?v=1" />
+  <meta name="theme-color" content="#0F1627" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png?v=2" />
+  <link rel="icon" type="image/png" sizes="64x64" href="./assets/favicon-64.png?v=2" />
+  <link rel="icon" type="image/png" sizes="256x256" href="./assets/favicon.png?v=2" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png?v=2" />
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -20,23 +22,23 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="./css/styles.css?v=3" />
+  <link rel="stylesheet" href="./css/styles.css?v=4" />
 </head>
 <body>
   <!-- Masthead -->
   <header class="site-header">
     <div class="container header-inner">
       <a href="#home" class="brand" id="brand-home-link" aria-label="AstroKundli Home">
-        <svg class="brand-emblem" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-          <rect x="2" y="2" width="36" height="36" rx="4" stroke="#F4A623" stroke-width="1.5" fill="#1A3552" />
-          <polygon points="20,4 36,20 20,36 4,20" stroke="#F4A623" stroke-width="1.4" fill="rgba(244,166,35,0.16)" />
-          <line x1="4" y1="4" x2="36" y2="36" stroke="rgba(255,244,224,0.45)" stroke-width="0.9" />
-          <line x1="36" y1="4" x2="4" y2="36" stroke="rgba(255,244,224,0.45)" stroke-width="0.9" />
-          <circle cx="20" cy="20" r="3.4" fill="#E84B24" stroke="#FFF8EB" stroke-width="1" />
-        </svg>
+        <img
+          src="./assets/logo-emblem.png"
+          alt="AstroKundli Emblem"
+          class="brand-emblem"
+          width="46"
+          height="46"
+        />
         <div class="brand-text">
-          <h1>AstroKundli</h1>
-          <span class="brand-sub">Vedic Jyotish · North &amp; South Indian Horoscope</span>
+          <h1>ASTROKUNDLI</h1>
+          <span class="brand-sub" id="brand-tagline">Clarity Written in the Cosmos</span>
         </div>
       </a>
 
@@ -534,17 +536,18 @@
     aria-controls="chat-window"
     data-reveal="Opens live Jyotishi chat for personalized career, marriage &amp; timing predictions"
   >
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-    </svg>
+    <img src="./assets/logo-emblem.png" alt="" width="24" height="24" style="object-fit:contain;" aria-hidden="true" />
     <span>Ask Jyotishi</span>
   </button>
 
   <aside id="chat-window" class="chat-window" role="dialog" aria-modal="false" aria-labelledby="chat-window-title" hidden>
     <div class="chat-header">
-      <div>
-        <h3 id="chat-window-title">Ask the Jyotishi</h3>
-        <div id="chat-subtitle" class="chat-subtitle">Natal BPHS · Brihat Jataka · Live Prashna</div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <img src="./assets/logo-emblem.png" alt="" width="30" height="30" style="object-fit:contain;flex-shrink:0;" aria-hidden="true" />
+        <div>
+          <h3 id="chat-window-title">Ask the Jyotishi</h3>
+          <div id="chat-subtitle" class="chat-subtitle">Natal BPHS · Brihat Jataka · Live Prashna</div>
+        </div>
       </div>
       <div class="chat-header-actions">
         <button type="button" id="chat-clear-btn" class="chat-icon-btn" title="Clear conversation">Clear</button>

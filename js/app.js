@@ -1352,6 +1352,13 @@ function init() {
 
   // Script language switch (English / Hindi / Kannada)
   const LANG_KEY = 'astrokundli:lang:v1';
+  const BRAND_TAGLINES = {
+    en: 'Clarity Written in the Cosmos',
+    hi: 'ब्रह्मांड में लिखी स्पष्टता',
+    kn: 'ಬ್ರಹ್ಮಾಂಡದಲ್ಲಿ ಬರೆದ ಸ್ಪಷ್ಟತೆ',
+  };
+  const brandTaglineEl = document.getElementById('brand-tagline');
+
   const setLang = (lang, skipRender = false) => {
     const safeLang = ['en', 'hi', 'kn'].includes(lang) ? lang : 'en';
     state.lang = safeLang;
@@ -1361,6 +1368,9 @@ function init() {
     els.langEn.setAttribute('aria-pressed', String(safeLang === 'en'));
     els.langHi.setAttribute('aria-pressed', String(safeLang === 'hi'));
     els.langKn.setAttribute('aria-pressed', String(safeLang === 'kn'));
+    if (brandTaglineEl) {
+      brandTaglineEl.textContent = BRAND_TAGLINES[safeLang];
+    }
     try {
       localStorage.setItem(LANG_KEY, safeLang);
     } catch {
