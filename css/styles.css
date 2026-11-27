@@ -1322,6 +1322,227 @@ button, input, select {
   color: var(--ink-secondary);
 }
 
+/* Interactive Ask the Jyotishi (Prashna & Natal Q&A) */
+.oracle-box {
+  padding: 20px 22px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: linear-gradient(180deg, hsla(40, 48%, 99%, 1) 0%, hsla(38, 36%, 95%, 1) 100%);
+  margin-bottom: 24px;
+}
+
+.oracle-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.oracle-head h3 {
+  font-size: 1.36rem;
+  color: var(--ink-primary);
+}
+
+.oracle-sub {
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+  margin: 0 0 14px;
+}
+
+.oracle-form {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.oracle-input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  font-size: 0.94rem;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.oracle-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px hsla(11, 68%, 46%, 0.12);
+}
+
+.oracle-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.oracle-chip {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 0.77rem;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.oracle-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.oracle-answers {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.oracle-answer-card {
+  padding: 18px 20px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  animation: oracleFadeIn 220ms ease;
+}
+
+@keyframes oracleFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.oracle-q-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.oracle-q-text {
+  font-family: var(--font-serif);
+  font-size: 1.22rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  margin: 0;
+}
+
+.oracle-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.oracle-answer-text {
+  margin: 0 0 14px;
+  font-size: 0.9rem;
+  color: var(--ink-primary);
+  line-height: 1.65;
+}
+
+.oracle-windows {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.oracle-window-card {
+  padding: 10px 12px;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  background: var(--bg-canvas);
+}
+
+.oracle-window-card.is-top {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.oracle-window-dasha {
+  font-weight: 700;
+  font-size: 0.84rem;
+  color: var(--ink-primary);
+}
+
+.oracle-window-dates {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink-secondary);
+  margin: 3px 0;
+}
+
+.oracle-window-note {
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+}
+
+.oracle-guidance {
+  padding: 11px 14px;
+  background: var(--brass-soft);
+  border-radius: var(--radius-sm);
+  font-size: 0.83rem;
+  color: var(--ink-primary);
+  margin-bottom: 12px;
+}
+
+.oracle-evidence-toggle {
+  font-size: 0.8rem;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  user-select: none;
+}
+
+.oracle-evidence-toggle summary {
+  font-weight: 600;
+  padding: 4px 0;
+  color: var(--ink-secondary);
+}
+
+.oracle-evidence-list {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.oracle-evidence-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 0.8rem;
+}
+
+.oracle-evidence-list li:last-child {
+  border-bottom: none;
+}
+
+.oracle-evidence-label {
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+
+.oracle-evidence-val {
+  color: var(--ink-primary);
+  text-align: right;
+  font-weight: 500;
+}
+
 /* Future Predictions — Current Phase & Transits */
 .forecast-hero {
   padding: 18px 20px;
@@ -1514,7 +1735,8 @@ button, input, select {
   .kv-split,
   .yogas-grid,
   .pillars-list,
-  .transit-grid {
+  .transit-grid,
+  .oracle-windows {
     grid-template-columns: 1fr;
   }
   .karaka-strip {
@@ -1536,6 +1758,16 @@ button, input, select {
   .charts-stage,
   .tab-pane {
     padding: 16px;
+  }
+  .oracle-form {
+    flex-direction: column;
+  }
+  .oracle-evidence-list li {
+    flex-direction: column;
+    gap: 2px;
+  }
+  .oracle-evidence-val {
+    text-align: left;
   }
   .birth-form-grid,
   .advanced-grid,

@@ -8,6 +8,7 @@ import {
   computeAvasthas,
   generateClassicalAnalysis,
 } from '../js/predictions.js';
+import { parseQuestion, answerAstroQuestion } from '../js/oracle.js';
 
 test('J2000.0 Julian Day and Lahiri Ayanamsha calibration', () => {
   const jd = dateToJD(2000, 1, 1, 12, 0, 0, 0);
@@ -181,4 +182,41 @@ test('BPHS + Brihat Jataka analysis: exact 337-Bindu Ashtakavarga, Baladi Avasth
   assert.equal(analysis.futureForecast.yearlyTimeline.length, 5);
   assert.equal(analysis.futureForecast.yearlyTimeline[0].year, 2026);
   assert.equal(analysis.futureForecast.yearlyTimeline[4].year, 2030);
+});
+
+test('Interactive Q&A Oracle parses domain + target year and computes Prashna + timing windows', () => {
+  const refDate = new Date('2026-11-27T09:00:00Z');
+  const p1 = parseQuestion('When will I get a career promotion in 2028?', refDate);
+  assert.equal(p1.domain.id, 'career');
+  assert.equal(p1.targetYear, 2028);
+  assert.equal(p1.isTimingQuestion, true);
+
+  const p2 = parseQuestion('What does my chart say about marriage & spouse?', refDate);
+  assert.equal(p2.domain.id, 'marriage');
+
+  const kundli = generateJanamKundli(
+    {
+      name: 'Aarav Sharma',
+      place: 'New Delhi, India',
+      year: 1995,
+      month: 7,
+      day: 18,
+      hour: 9,
+      minute: 42,
+      second: 0,
+      tzOffset: 5.5,
+      lat: 28.6139,
+      lon: 77.209,
+    },
+    refDate
+  );
+  const analysis = generateClassicalAnalysis(kundli, refDate);
+
+  const res = answerAstroQuestion('How will my finances perform in 2027?', kundli, analysis, refDate);
+  assert.equal(res.domain.id, 'wealth');
+  assert.equal(res.targetYear, 2027);
+  assert.ok(res.answer.length > 80);
+  assert.ok(res.timingWindows.length > 0);
+  assert.equal(res.evidence.length, 5);
+  assert.ok(res.combinedScore >= 20 && res.combinedScore <= 98);
 });

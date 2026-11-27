@@ -4,6 +4,7 @@
 
 import { generateJanamKundli, RASHIS, HOUSE_INFO, GRAHAS } from './jyotish.js';
 import { generateClassicalAnalysis } from './predictions.js';
+import { answerAstroQuestion } from './oracle.js';
 import {
   renderNorthIndianSVG,
   renderSouthIndianSVG,
@@ -58,6 +59,7 @@ const PRESETS = {
 const state = {
   kundli: null,
   analysis: null,
+  qaHistory: [],
   chartStyle: 'both', // 'both' | 'north' | 'south'
   varga: 'd1',        // 'd1' | 'd9' | 'chandra' | 'd10'
   lang: 'en',         // 'en' | 'hi'
@@ -736,6 +738,73 @@ function renderAnalysisTab() {
   `;
 }
 
+const QUICK_QUESTIONS = [
+  'When will I see a major career breakthrough or promotion?',
+  'What does my chart say about marriage & relationship timing?',
+  'How will my finances & investments perform in 2027?',
+  'Are there strong chances of foreign travel or relocation?',
+  'Is buying a home or property favored for me soon?',
+  'How is my health and peace of mind right now?',
+];
+
+function renderOracleAnswerCard(item) {
+  const windowsHtml = item.timingWindows.length
+    ? `
+      <div class="oracle-windows">
+        ${item.timingWindows
+          .map(
+            (w, idx) => `
+          <div class="oracle-window-card ${idx === 0 ? 'is-top' : ''}">
+            <div class="oracle-window-dasha">
+              ${idx === 0 ? '★ ' : ''}${escapeHtml(w.mahaLord)} – ${escapeHtml(w.antarLord)}
+            </div>
+            <div class="oracle-window-dates">${escapeHtml(w.startLabel)} → ${escapeHtml(w.endLabel)}</div>
+            <div class="oracle-window-note">${escapeHtml(w.transitTag)}</div>
+          </div>
+        `
+          )
+          .join('')}
+      </div>
+    `
+    : '';
+
+  const evidenceHtml = item.evidence
+    .map(
+      (ev) => `
+      <li>
+        <span class="oracle-evidence-label">${escapeHtml(ev.label)}</span>
+        <span class="oracle-evidence-val">${escapeHtml(ev.value)}</span>
+      </li>
+    `
+    )
+    .join('');
+
+  return `
+    <article class="oracle-answer-card">
+      <div class="oracle-q-row">
+        <h4 class="oracle-q-text">“${escapeHtml(item.question)}”</h4>
+        <div class="oracle-badges">
+          <span class="source-tag">${escapeHtml(item.domain.label)}</span>
+          <span class="status-pill status--${item.verdict.code}">${escapeHtml(item.verdict.label)} · ${item.combinedScore}/100</span>
+        </div>
+      </div>
+
+      <p class="oracle-answer-text">${escapeHtml(item.answer)}</p>
+
+      ${windowsHtml}
+
+      <div class="oracle-guidance">
+        <strong>Jyotish Guidance:</strong> ${escapeHtml(item.guidance)}
+      </div>
+
+      <details class="oracle-evidence-toggle">
+        <summary>Inspect Natal, Ashtakavarga &amp; Live Prashna Basis (${escapeHtml(item.source)} · ${escapeHtml(item.askedAtLabel)})</summary>
+        <ul class="oracle-evidence-list">${evidenceHtml}</ul>
+      </details>
+    </article>
+  `;
+}
+
 function renderPredictionsTab() {
   const k = state.kundli;
   const a = state.analysis;
@@ -748,6 +817,39 @@ function renderPredictionsTab() {
       : tone === 'Challenging'
       ? 'present'
       : 'mitigated';
+
+  const chipsHtml = QUICK_QUESTIONS.map(
+    (q) => `<button type="button" class="oracle-chip" data-oracle-q="${escapeHtml(q)}">${escapeHtml(q)}</button>`
+  ).join('');
+
+  const answersHtml = state.qaHistory.length
+    ? `<div class="oracle-answers">${state.qaHistory.map(renderOracleAnswerCard).join('')}</div>`
+    : '';
+
+  const oracleHtml = `
+    <div class="oracle-box">
+      <div class="oracle-head">
+        <h3>Ask a Question About Your Future (Prashna &amp; Natal Oracle)</h3>
+        ${state.qaHistory.length ? '<button type="button" id="btn-clear-oracle" class="btn btn-xs">Clear Answers</button>' : '<span class="source-tag">Natal BPHS + Live Prashna + Double Transit</span>'}
+      </div>
+      <p class="oracle-sub">
+        Ask any question about career, marriage, finances, foreign travel, property, education, health, or a specific year (e.g. 2027). The engine evaluates your natal houses, 337-Bindu Ashtakavarga, upcoming Antardashas, Jupiter–Saturn transits, and a live Horary (Prashna) chart cast at this exact moment.
+      </p>
+      <form id="oracle-form" class="oracle-form">
+        <input
+          type="text"
+          id="oracle-input"
+          class="oracle-input"
+          placeholder="Ask your question — e.g. When will I get promoted? How is 2027 for marriage or wealth?"
+          autocomplete="off"
+          required
+        />
+        <button type="submit" id="btn-oracle-submit" class="btn btn-primary">Predict</button>
+      </form>
+      <div class="oracle-chips" aria-label="Suggested questions">${chipsHtml}</div>
+      ${answersHtml}
+    </div>
+  `;
 
   const currentHero = f.currentPhaseSummary
     ? `
@@ -810,6 +912,8 @@ function renderPredictionsTab() {
     .join('');
 
   els.predictionsContainer.innerHTML = `
+    ${oracleHtml}
+
     <div class="treatise-banner">
       <span><strong>Timing Engine:</strong> Vimshottari Dasha (BPHS) × Sidereal Gochara Transits × 337-Bindu Ashtakavarga (Brihat Jataka)</span>
       <span class="mono">Computed as of ${escapeHtml(f.asOf)}</span>
@@ -829,6 +933,40 @@ function renderPredictionsTab() {
     </h3>
     <div class="timeline-list">${timelineHtml}</div>
   `;
+
+  // Wire up interactive Oracle form & quick-ask chips
+  const oracleForm = document.getElementById('oracle-form');
+  const oracleInput = document.getElementById('oracle-input');
+  const clearBtn = document.getElementById('btn-clear-oracle');
+
+  const askAndRender = (qText) => {
+    const clean = (qText || '').trim();
+    if (!clean) return;
+    const result = answerAstroQuestion(clean, state.kundli, state.analysis, new Date());
+    state.qaHistory.unshift(result);
+    if (state.qaHistory.length > 8) state.qaHistory.pop();
+    renderPredictionsTab();
+  };
+
+  if (oracleForm && oracleInput) {
+    oracleForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      askAndRender(oracleInput.value);
+    });
+  }
+
+  els.predictionsContainer.querySelectorAll('[data-oracle-q]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      askAndRender(btn.dataset.oracleQ);
+    });
+  });
+
+  if (clearBtn) {
+    clearBtn.addEventListener('click', () => {
+      state.qaHistory = [];
+      renderPredictionsTab();
+    });
+  }
 }
 
 function renderYogasTab() {
@@ -879,6 +1017,7 @@ function computeAndRender(saveToStorage = true) {
     const input = readFormInput();
     state.kundli = generateJanamKundli(input);
     state.analysis = generateClassicalAnalysis(state.kundli);
+    state.qaHistory = [];
     state.selectedHouse = 1;
     state.hoveredHouse = null;
     updateCoordReadout();
