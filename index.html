@@ -22,7 +22,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="./css/styles.css?v=6" />
+  <link rel="stylesheet" href="./css/styles.css?v=7" />
 </head>
 <body>
   <!-- Masthead -->
@@ -78,6 +78,9 @@
 
   <main id="top" class="main-content">
     <div class="container">
+      <!-- Print-only Personalized Cover Pages (Entire Analysis Report mode) -->
+      <section class="print-cover" id="print-cover" aria-hidden="true"></section>
+
       <!-- Print-only formal header -->
       <section class="print-banner" id="print-banner" aria-hidden="true"></section>
 
@@ -451,17 +454,8 @@
           </div>
         </nav>
 
-        <!-- Sub-page: Planetary Strength (Shadbala & Ashtakavarga) -->
-        <section id="view-strength" class="panel subpage-content page-view" data-view="strength" aria-label="Planetary Strength Shadbala and Ashtakavarga">
-          <div class="subpage-title-row">
-            <h2>Planetary Strength (Shadbala &amp; Ashtakavarga)</h2>
-            <span class="source-tag">BPHS Ch. 27 &amp; Brihat Jataka Ch. 9</span>
-          </div>
-          <div id="strength-container"></div>
-        </section>
-
         <!-- Sub-page: Birth Chart Analysis -->
-        <section id="view-analysis" class="panel subpage-content page-view" data-view="analysis" aria-label="Birth Chart Analysis">
+        <section id="view-analysis" class="panel subpage-content page-view" data-view="analysis" data-print-section="Section II" aria-label="Birth Chart Analysis">
           <div class="subpage-title-row">
             <h2>Birth Chart Analysis</h2>
             <span class="source-tag">Brihat Parashara Hora Shastra &amp; Brihat Jataka</span>
@@ -469,8 +463,17 @@
           <div id="analysis-container"></div>
         </section>
 
+        <!-- Sub-page: Planetary Strength (Shadbala & Ashtakavarga) -->
+        <section id="view-strength" class="panel subpage-content page-view" data-view="strength" data-print-section="Section III" aria-label="Planetary Strength Shadbala and Ashtakavarga">
+          <div class="subpage-title-row">
+            <h2>Planetary Strength (Shadbala &amp; Ashtakavarga)</h2>
+            <span class="source-tag">BPHS Ch. 27 &amp; Brihat Jataka Ch. 9</span>
+          </div>
+          <div id="strength-container"></div>
+        </section>
+
         <!-- Sub-page: Future Predictions -->
-        <section id="view-predictions" class="panel subpage-content page-view" data-view="predictions" aria-label="Future Predictions">
+        <section id="view-predictions" class="panel subpage-content page-view" data-view="predictions" data-print-section="Section IV" aria-label="Future Predictions">
           <div class="subpage-title-row">
             <h2>Future Predictions</h2>
             <button
@@ -486,7 +489,7 @@
         </section>
 
         <!-- Sub-page: Graha Sthiti (Planets) -->
-        <section id="view-planets" class="panel subpage-content page-view" data-view="planets" aria-label="Graha Sthiti Planetary Positions">
+        <section id="view-planets" class="panel subpage-content page-view" data-view="planets" data-print-section="Section V" aria-label="Graha Sthiti Planetary Positions">
           <div class="subpage-title-row">
             <h2>Graha Sthiti (Planetary Positions)</h2>
             <span class="source-tag">Sidereal Nirayana Coordinates</span>
@@ -511,7 +514,7 @@
         </section>
 
         <!-- Sub-page: Vimshottari Dasha -->
-        <section id="view-dasha" class="panel subpage-content page-view" data-view="dasha" aria-label="Vimshottari Dasha Timeline">
+        <section id="view-dasha" class="panel subpage-content page-view" data-view="dasha" data-print-section="Section VI" aria-label="Vimshottari Dasha Timeline">
           <div class="subpage-title-row">
             <h2>Vimshottari Mahadasha &amp; Antardasha</h2>
             <span class="source-tag">120-Year Parashari Cycle</span>
@@ -520,7 +523,7 @@
         </section>
 
         <!-- Sub-page: Panchang & Avakahada -->
-        <section id="view-panchang" class="panel subpage-content page-view" data-view="panchang" aria-label="Panchang and Avakahada Chakra">
+        <section id="view-panchang" class="panel subpage-content page-view" data-view="panchang" data-print-section="Section VII" aria-label="Panchang and Avakahada Chakra">
           <div class="subpage-title-row">
             <h2>Panchang &amp; Avakahada Chakra</h2>
             <span class="source-tag">Birth Almanac &amp; Natal Attributes</span>
@@ -529,7 +532,7 @@
         </section>
 
         <!-- Sub-page: Yogas & Doshas -->
-        <section id="view-yogas" class="panel subpage-content page-view" data-view="yogas" aria-label="Yogas and Doshas">
+        <section id="view-yogas" class="panel subpage-content page-view" data-view="yogas" data-print-section="Section VIII" aria-label="Yogas and Doshas">
           <div class="subpage-title-row">
             <h2>Yogas &amp; Doshas</h2>
             <span class="source-tag">Classical Combinations &amp; Transits</span>
@@ -635,12 +638,12 @@
 
           <button type="button" id="btn-print-full" class="print-option-card print-option-card--full">
             <span class="print-option-top">
-              <span class="print-option-badge">Complete Dossier</span>
+              <span class="print-option-badge">Bespoke Dossier</span>
               <span class="print-option-arrow" aria-hidden="true">→</span>
             </span>
             <span class="print-option-title">Entire Analysis Report</span>
             <span class="print-option-desc">
-              Charts plus Birth Chart Analysis, Shadbala &amp; Ashtakavarga heat-map, Future Predictions, Graha Sthiti, Vimshottari Dasha, Panchang &amp; Yogas.
+              Personalized cover pages, Executive Profile &amp; Table of Contents, plus Charts, Birth Analysis, Shadbala &amp; Ashtakavarga, Future Predictions, Graha Sthiti, Dasha, Panchang &amp; Yogas.
             </span>
           </button>
         </div>

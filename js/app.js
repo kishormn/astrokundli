@@ -134,6 +134,7 @@ const els = {
   dashaContainer: document.getElementById('dasha-container'),
   panchangContainer: document.getElementById('panchang-container'),
   yogasContainer: document.getElementById('yogas-container'),
+  printCover: document.getElementById('print-cover'),
   printBanner: document.getElementById('print-banner'),
 
   chatFab: document.getElementById('chat-fab'),
@@ -1400,6 +1401,229 @@ function renderStrengthPage() {
   `;
 }
 
+function renderPrintCover() {
+  const k = state.kundli;
+  const a = state.analysis;
+  if (!k || !a || !els.printCover) return;
+
+  const moon = k.planets.find((p) => p.id === 'Moon');
+  const lagnaLord = k.planets.find((p) => p.id === k.ascendant.rashi.lord);
+  const ak = a.charaKarakas[0];
+  const amk = a.charaKarakas[1];
+  const sbStrong = a.shadbala.strongest;
+  const strongestHouse = [...a.ashtakavarga.savByHouse].sort((x, y) => y.bindus - x.bindus)[0];
+  const bestYear = [...a.futureForecast.yearlyTimeline].sort((x, y) => y.score - x.score)[0];
+
+  const birthDateObj = new Date(Date.UTC(k.meta.year, k.meta.month - 1, k.meta.day));
+  const birthDateLong = new Intl.DateTimeFormat('en-US', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(birthDateObj);
+
+  const preparedDate = new Intl.DateTimeFormat('en-US', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  }).format(new Date());
+
+  const latLabel = `${Math.abs(k.meta.lat).toFixed(4)}° ${k.meta.lat >= 0 ? 'N' : 'S'}`;
+  const lonLabel = `${Math.abs(k.meta.lon).toFixed(4)}° ${k.meta.lon >= 0 ? 'E' : 'W'}`;
+  const timeStr = `${String(k.meta.hour).padStart(2, '0')}:${String(k.meta.minute).padStart(2, '0')}:${String(k.meta.second).padStart(2, '0')} (${formatUtcOffset(k.meta.tzOffset)})`;
+
+  const activeDashaLabel = k.dasha.currentMaha
+    ? k.dasha.currentAntar
+      ? `${k.dasha.currentMaha.lord} / ${k.dasha.currentAntar.lord}`
+      : `${k.dasha.currentMaha.lord} Mahadasha`
+    : `${k.dasha.birthLord} Dasha`;
+  const activeDashaMeta = k.dasha.currentAntar
+    ? `Until ${k.dasha.currentAntar.endLabel}`
+    : k.dasha.currentMaha
+    ? `Until ${k.dasha.currentMaha.endLabel}`
+    : `Birth balance ${k.dasha.balanceFormatted}`;
+
+  const ykLabel = a.lagnaRoles.yogakarakas.length
+    ? a.lagnaRoles.yogakarakas.join(', ')
+    : (a.lagnaRoles.benefics || []).slice(0, 2).join(', ') || k.ascendant.rashi.lord;
+  const ykHeading = a.lagnaRoles.yogakarakas.length ? 'Yogakaraka' : 'Key Benefics';
+
+  const auspiciousYogasCount =
+    (a.specialYogas?.length || 0) +
+    k.yogas.filter((y) => y.status === 'auspicious').length;
+
+  const tocItems = [
+    { num: 'I', title: 'Janam Kundli Charts', desc: 'North Indian Parashari Diamond & South Indian Fixed-Sign Square birth charts with Summary Ribbon' },
+    { num: 'II', title: 'Classical Birth Chart Analysis', desc: '5 Life Pillars (Personality, Karmajiva Career, Wealth, Marriage & Dharma), Chara Karakas, Arudha Lagna & Avasthas' },
+    { num: 'III', title: 'Planetary Strength (Shadbala & Ashtakavarga)', desc: '6-fold BPHS Ch. 27 Rupa bar chart, Virupa breakdown & 7×12 Bhinnashtakavarga 337-Bindu heat-map matrix' },
+    { num: 'IV', title: 'Future Predictions & 5-Year Roadmap', desc: 'Active Mahadasha–Antardasha synthesis, live sidereal Gochara transits from Moon & scored yearly outlook' },
+    { num: 'V', title: 'Graha Sthiti (Planetary Coordinates)', desc: 'Complete astronomical & Nirayana sidereal degrees, Nakshatra Padas, Houses, Navamsha D-9 & dignities' },
+    { num: 'VI', title: 'Vimshottari Mahadasha & Antardasha', desc: '120-year Parashari planetary period schedule calibrated from exact lunar longitude at birth' },
+    { num: 'VII', title: 'Panchang & Avakahada Chakra', desc: 'Birth Tithi, Vara, Nakshatra, Nitya Yoga, Karana, plus Varna, Vashya, Yoni, Gana, Nadi, Tatva & Namakshar' },
+    { num: 'VIII', title: 'Classical Yogas & Doshas', desc: 'Parashari Raja & Dhana Yogas, Panch Mahapurusha, Mangal Dosha evaluation, Kaal Sarp & Sade Sati status' },
+  ];
+
+  els.printCover.innerHTML = `
+    <!-- COVER PAGE 1: PERSONALIZED CEREMONIAL TITLE COVER -->
+    <article class="print-cover-page print-cover-page--title">
+      <div class="print-cover-frame">
+        <!-- Subtle geometric corner ornaments -->
+        <span class="cover-corner cover-corner--tl" aria-hidden="true"></span>
+        <span class="cover-corner cover-corner--tr" aria-hidden="true"></span>
+        <span class="cover-corner cover-corner--bl" aria-hidden="true"></span>
+        <span class="cover-corner cover-corner--br" aria-hidden="true"></span>
+
+        <header class="cover-masthead">
+          <div class="cover-emblem-seal" aria-hidden="true">
+            <svg viewBox="0 0 88 88" class="cover-seal-svg">
+              <circle cx="44" cy="44" r="42" fill="#0F182B" stroke="#C89F48" stroke-width="2" />
+              <circle cx="44" cy="44" r="36" fill="none" stroke="#E6C36E" stroke-width="0.8" stroke-dasharray="3 3" opacity="0.7" />
+            </svg>
+            <img src="./assets/logo-emblem.png" alt="AstroKundli Emblem" class="cover-emblem-img" />
+          </div>
+          <div class="cover-brand-name">ASTROKUNDLI</div>
+          <div class="cover-brand-tagline">Clarity Written in the Cosmos</div>
+        </header>
+
+        <div class="cover-hero">
+          <div class="cover-eyebrow">Personalized Vedic Horoscope &amp; Jyotish Dossier</div>
+          <div class="cover-prepared-for">Prepared Exclusively For</div>
+          <h1 class="cover-native-name">${escapeHtml(k.meta.name)}</h1>
+          <div class="cover-ornament" aria-hidden="true">
+            <span></span><em>✦</em><span></span>
+          </div>
+          <p class="cover-subtitle">
+            Comprehensive Janam Kundli, Six-Fold Parashari Shadbala, 337-Bindu Ashtakavarga &amp; Multi-Year Vimshottari Dasha Forecast
+          </p>
+        </div>
+
+        <div class="cover-pillars-grid">
+          <div class="cover-pillar-box">
+            <div class="cover-pillar-label">Lagna (Ascendant)</div>
+            <div class="cover-pillar-val">${escapeHtml(k.ascendant.rashi.sa)}</div>
+            <div class="cover-pillar-sub">${escapeHtml(k.ascendant.rashi.en)} · ${escapeHtml(k.ascendant.degFormatted)}</div>
+          </div>
+          <div class="cover-pillar-box">
+            <div class="cover-pillar-label">Janma Rashi (Moon)</div>
+            <div class="cover-pillar-val">${escapeHtml(moon.rashi.sa)}</div>
+            <div class="cover-pillar-sub">${escapeHtml(moon.rashi.en)} · Lord ${escapeHtml(moon.rashi.lord)}</div>
+          </div>
+          <div class="cover-pillar-box">
+            <div class="cover-pillar-label">Janma Nakshatra</div>
+            <div class="cover-pillar-val">${escapeHtml(moon.nakshatra.name)}</div>
+            <div class="cover-pillar-sub">Pada ${moon.pada} · Syllable "${escapeHtml(moon.nakshatra.padas[moon.pada - 1])}"</div>
+          </div>
+          <div class="cover-pillar-box">
+            <div class="cover-pillar-label">Active Dasha</div>
+            <div class="cover-pillar-val">${escapeHtml(activeDashaLabel)}</div>
+            <div class="cover-pillar-sub">${escapeHtml(activeDashaMeta)}</div>
+          </div>
+        </div>
+
+        <div class="cover-cert-card">
+          <div class="cover-cert-title">Janma Vivarana · Astronomical Birth Certificate</div>
+          <dl class="cover-cert-grid">
+            <div><dt>Date of Birth</dt><dd>${escapeHtml(birthDateLong)}</dd></div>
+            <div><dt>Time of Birth</dt><dd>${escapeHtml(timeStr)}</dd></div>
+            <div><dt>Place of Birth</dt><dd>${escapeHtml(k.meta.place)}</dd></div>
+            <div><dt>Coordinates</dt><dd class="mono">${escapeHtml(latLabel)}, ${escapeHtml(lonLabel)}</dd></div>
+            <div><dt>Ayanamsha &amp; Nodes</dt><dd>${escapeHtml(k.meta.ayanamshaSystem.toUpperCase())} (${escapeHtml(k.meta.ayanamshaFormatted)}) · ${k.meta.nodeType === 'true' ? 'True' : 'Mean'} Nodes</dd></div>
+            <div><dt>Atmakaraka &amp; ${escapeHtml(ykHeading)}</dt><dd>AK: ${escapeHtml(ak.planet.en)} (${escapeHtml(ak.planet.rashi.sa)}) · ${escapeHtml(ykLabel)}</dd></div>
+          </dl>
+        </div>
+
+        <footer class="cover-colophon">
+          <div class="cover-authority">Grounded in Brihat Parashara Hora Shastra (BPHS) &amp; Brihat Jataka of Varahamihira</div>
+          <div class="cover-date-row">
+            <span>Report Generated: ${escapeHtml(preparedDate)}</span>
+            <span>·</span>
+            <span>AstroKundli · Whole-Sign Sidereal Jyotish</span>
+          </div>
+        </footer>
+      </div>
+    </article>
+
+    <!-- COVER PAGE 2: EXECUTIVE ASTROLOGICAL PROFILE & TABLE OF CONTENTS -->
+    <article class="print-cover-page print-cover-page--toc">
+      <div class="toc-top-bar">
+        <div class="toc-top-brand">
+          <strong>ASTROKUNDLI</strong> · Executive Astrological Dossier
+        </div>
+        <div class="toc-top-native">${escapeHtml(k.meta.name)} · ${escapeHtml(k.ascendant.rashi.sa)} Lagna</div>
+      </div>
+
+      <section class="exec-profile-section">
+        <div class="cover-section-eyebrow">Personalized Executive Snapshot</div>
+        <h2 class="cover-section-title">Key Astrological Signatures for ${escapeHtml(k.meta.name)}</h2>
+
+        <div class="exec-highlights-grid">
+          <div class="exec-card">
+            <div class="exec-card-label">Ascendant &amp; Soul Path (Atmakaraka)</div>
+            <div class="exec-card-headline">${escapeHtml(k.ascendant.rashi.sa)} Lagna · AK ${escapeHtml(ak.planet.en)}</div>
+            <p class="exec-card-body">
+              Lagna Lord <strong>${escapeHtml(k.ascendant.rashi.lord)}</strong> is placed in House ${lagnaLord.house} (${escapeHtml(lagnaLord.rashi.sa)}, ${escapeHtml(lagnaLord.dignity.label)}).
+              Your soul significator <strong>${escapeHtml(ak.planet.en)}</strong> (${escapeHtml(ak.planet.degShort)}) sits in House ${ak.planet.house} (${escapeHtml(ak.planet.rashi.sa)}).
+            </p>
+          </div>
+
+          <div class="exec-card">
+            <div class="exec-card-label">Planetary Powerhouse (Shadbala &amp; SAV)</div>
+            <div class="exec-card-headline">${escapeHtml(sbStrong.id)} (${sbStrong.totalRupas} Rupas · #1)</div>
+            <p class="exec-card-body">
+              <strong>${escapeHtml(sbStrong.id)}</strong> leads your chart at ${sbStrong.pctOfRequired}% of BPHS minimum strength.
+              Your strongest Ashtakavarga house is <strong>House ${strongestHouse.house} (${escapeHtml(strongestHouse.rashi.sa)})</strong> with <strong>${strongestHouse.bindus} Bindus</strong> out of ${a.ashtakavarga.totalBindus}.
+            </p>
+          </div>
+
+          <div class="exec-card">
+            <div class="exec-card-label">Career, Status &amp; Benefic Axis</div>
+            <div class="exec-card-headline">${escapeHtml(ykHeading)}: ${escapeHtml(ykLabel)}</div>
+            <p class="exec-card-body">
+              Amatyakaraka <strong>${escapeHtml(amk.planet.en)}</strong> occupies House ${amk.planet.house} (${escapeHtml(amk.planet.rashi.sa)}),
+              Arudha Lagna falls in <strong>${escapeHtml(a.arudhaLagna.rashi.sa)} (H${a.arudhaLagna.house})</strong>, and <strong>${auspiciousYogasCount} auspicious yogas</strong> are active.
+            </p>
+          </div>
+
+          <div class="exec-card">
+            <div class="exec-card-label">Current Period &amp; 5-Year Peak</div>
+            <div class="exec-card-headline">${escapeHtml(activeDashaLabel)} · Peak ${bestYear.year}</div>
+            <p class="exec-card-body">
+              Running <strong>${escapeHtml(activeDashaLabel)}</strong> (${escapeHtml(activeDashaMeta)}).
+              Across your ${a.futureForecast.yearlyTimeline[0].year}–${a.futureForecast.yearlyTimeline[a.futureForecast.yearlyTimeline.length - 1].year} forecast, <strong>${bestYear.year}</strong> scores highest at <strong>${bestYear.score}/100</strong> (${escapeHtml(bestYear.outlook.label)}).
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="toc-section">
+        <div class="cover-section-eyebrow">Report Directory</div>
+        <h2 class="cover-section-title">Contents of This Horoscope Dossier</h2>
+
+        <ol class="toc-list">
+          ${tocItems
+            .map(
+              (item) => `
+            <li class="toc-item">
+              <span class="toc-roman">${item.num}</span>
+              <div class="toc-text">
+                <div class="toc-item-title">${escapeHtml(item.title)}</div>
+                <div class="toc-item-desc">${escapeHtml(item.desc)}</div>
+              </div>
+            </li>
+          `
+            )
+            .join('')}
+        </ol>
+      </section>
+
+      <footer class="toc-methodology">
+        <strong>Astronomical &amp; Classical Note:</strong> All planetary longitudes are computed via sidereal ELP-2000/82 lunar theory and JPL J2000 planetary elements using ${escapeHtml(k.meta.ayanamshaSystem.toUpperCase())} Ayanamsha (${escapeHtml(k.meta.ayanamshaFormatted)}) and Whole-Sign Parashari Bhavas. Classical interpretations synthesize <em>Brihat Parashara Hora Shastra</em> and <em>Brihat Jataka</em> for reflective and educational guidance.
+      </footer>
+    </article>
+  `;
+}
+
 function renderAll() {
   renderSummaryRibbon();
   updateSubpageContext();
@@ -1411,6 +1635,7 @@ function renderAll() {
   renderDashaTab();
   renderPanchangTab();
   renderYogasTab();
+  renderPrintCover();
   renderChatWindow();
 }
 
@@ -1631,14 +1856,25 @@ function init() {
   const triggerPrint = (mode) => {
     closePrintModal();
     cleanupPrintMode();
-    document.body.classList.add(mode === 'full' ? 'print-mode-full' : 'print-mode-chart');
+    const isFull = mode === 'full';
+    document.body.classList.add(isFull ? 'print-mode-full' : 'print-mode-chart');
+
+    if (isFull) {
+      renderPrintCover();
+    }
 
     const k = state.kundli;
     if (k && els.printBanner) {
-      const scopeLabel = mode === 'full' ? 'Complete Vedic Horoscope & Analysis Report' : 'Janam Kundli Chart Sheet';
+      const eyebrow = isFull
+        ? `<div class="print-section-eyebrow">Section I · Birth Charts</div>`
+        : '';
+      const heading = isFull
+        ? `Janam Kundli Charts — ${escapeHtml(k.meta.name)}`
+        : `Janam Kundli Chart Sheet — ${escapeHtml(k.meta.name)}`;
       els.printBanner.innerHTML = `
-        <h1 style="font-size:1.6rem;margin-bottom:4px;">${escapeHtml(scopeLabel)} — ${escapeHtml(k.meta.name)}</h1>
-        <p style="margin:0;font-size:0.88rem;color:#4E4036;">
+        ${eyebrow}
+        <h1 style="font-size:1.55rem;margin-bottom:4px;">${heading}</h1>
+        <p style="margin:0;font-size:0.84rem;color:#4E4036;">
           DOB: ${String(k.meta.day).padStart(2, '0')}/${String(k.meta.month).padStart(2, '0')}/${k.meta.year}
           &nbsp;·&nbsp; TOB: ${String(k.meta.hour).padStart(2, '0')}:${String(k.meta.minute).padStart(2, '0')}:${String(k.meta.second).padStart(2, '0')} (${formatUtcOffset(k.meta.tzOffset)})
           &nbsp;·&nbsp; Place: ${escapeHtml(k.meta.place)} (${k.meta.lat.toFixed(2)}°, ${k.meta.lon.toFixed(2)}°)
@@ -1651,7 +1887,7 @@ function init() {
     requestAnimationFrame(() => {
       setTimeout(() => {
         window.print();
-      }, 40);
+      }, 60);
     });
   };
 

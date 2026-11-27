@@ -3100,9 +3100,26 @@ button, input, select {
   .sav-heat-total,
   .status-pill,
   .dignity-badge,
-  .source-tag {
+  .source-tag,
+  .print-cover-frame,
+  .cover-seal-svg,
+  .cover-pillar-box,
+  .cover-cert-title,
+  .exec-card,
+  .toc-roman,
+  .toc-methodology {
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
+  }
+  @page {
+    margin: 12mm 14mm;
+  }
+  .main-content {
+    padding: 0 !important;
+  }
+  .container {
+    max-width: 100% !important;
+    padding: 0 !important;
   }
   .charts-grid {
     display: grid !important;
@@ -3116,10 +3133,27 @@ button, input, select {
     display: block !important;
     margin-bottom: 16px;
     padding-bottom: 10px;
-    border-bottom: 2px solid #8B5A3C;
+    border-bottom: 2px solid #B58C3B;
+  }
+  .print-section-eyebrow,
+  body.print-mode-full #subpage-shell .page-view[data-print-section]::before {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #8A651E;
+    margin-bottom: 4px;
+  }
+  body.print-mode-full #subpage-shell .page-view[data-print-section]::before {
+    content: attr(data-print-section);
   }
 
-  /* Mode 1: Print Charts Only (always shows charts even if triggered from a subpage) */
+  /* Mode 1: Print Charts Only (no cover pages; always shows charts even if triggered from a subpage) */
+  body.print-mode-chart .print-cover {
+    display: none !important;
+  }
   body.print-mode-chart #view-home {
     display: block !important;
   }
@@ -3128,7 +3162,8 @@ button, input, select {
     display: none !important;
   }
 
-  /* Mode 2: Print Entire Analysis Report (Charts + every single analysis tab) */
+  /* Mode 2: Print Entire Analysis Report (2 Personalized Cover Pages + Charts + All 7 Sections) */
+  body.print-mode-full .print-cover,
   body.print-mode-full #view-home,
   body.print-mode-full #subpage-shell,
   body.print-mode-full .subpage-shell[hidden],
@@ -3136,13 +3171,432 @@ button, input, select {
     display: block !important;
   }
   body.print-mode-full #subpage-shell .page-view {
-    margin-top: 20px;
+    margin-top: 0;
     break-before: page;
     page-break-before: always;
   }
   body.print-mode-full .dasha-item.is-current .antardasha-body {
     display: block !important;
   }
+
+  /* ========================================================================
+     Personalized Cover Page 1 — Ceremonial Horoscope Folio
+     ======================================================================== */
+  .print-cover-page {
+    box-sizing: border-box;
+    min-height: 234mm;
+    break-after: page;
+    page-break-after: always;
+    display: flex;
+    flex-direction: column;
+    color: #161A24;
+  }
+
+  .print-cover-frame {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 26px 32px 22px;
+    background: #FCF9F2 !important;
+    border: 2px solid #B58C3B;
+    outline: 1px solid #DFBA69;
+    outline-offset: -8px;
+  }
+
+  .cover-corner {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border-color: #9A7124;
+    border-style: solid;
+    border-width: 0;
+  }
+  .cover-corner--tl { top: 12px; left: 12px; border-top-width: 2px; border-left-width: 2px; }
+  .cover-corner--tr { top: 12px; right: 12px; border-top-width: 2px; border-right-width: 2px; }
+  .cover-corner--bl { bottom: 12px; left: 12px; border-bottom-width: 2px; border-left-width: 2px; }
+  .cover-corner--br { bottom: 12px; right: 12px; border-bottom-width: 2px; border-right-width: 2px; }
+
+  .cover-masthead {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding-top: 6px;
+  }
+
+  .cover-emblem-seal {
+    position: relative;
+    width: 82px;
+    height: 82px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+  }
+
+  .cover-seal-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .cover-emblem-img {
+    position: relative;
+    z-index: 1;
+    width: 54px;
+    height: 54px;
+    object-fit: contain;
+  }
+
+  .cover-brand-name {
+    font-family: var(--font-serif);
+    font-size: 1.55rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    color: #0E172A !important;
+    line-height: 1.1;
+  }
+
+  .cover-brand-tagline {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #8A651E !important;
+    margin-top: 4px;
+  }
+
+  .cover-hero {
+    text-align: center;
+    margin: 18px 0 14px;
+  }
+
+  .cover-eyebrow {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #7B581C;
+    border-top: 1px solid #DFBA69;
+    border-bottom: 1px solid #DFBA69;
+    padding: 4px 14px;
+    margin-bottom: 14px;
+  }
+
+  .cover-prepared-for {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.08rem;
+    color: #5A4D3E;
+    margin-bottom: 4px;
+  }
+
+  .cover-native-name {
+    font-family: var(--font-serif);
+    font-size: 2.85rem !important;
+    font-weight: 700;
+    color: #0E172A !important;
+    line-height: 1.08;
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+
+  .cover-ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 14px auto 12px;
+    width: 240px;
+  }
+
+  .cover-ornament span {
+    flex: 1;
+    height: 1px;
+    background: #C89F48;
+  }
+
+  .cover-ornament em {
+    font-style: normal;
+    font-size: 0.9rem;
+    color: #9A7124;
+  }
+
+  .cover-subtitle {
+    margin: 0 auto;
+    max-width: 500px;
+    font-size: 0.86rem;
+    line-height: 1.5;
+    color: #3D352D;
+  }
+
+  .cover-pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin: 12px 0 16px;
+  }
+
+  .cover-pillar-box {
+    background: #F6EFE0 !important;
+    border: 1px solid #D9C396;
+    border-top: 2.5px solid #B58C3B;
+    border-radius: 5px;
+    padding: 10px 9px;
+    text-align: center;
+  }
+
+  .cover-pillar-label {
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #7B581C;
+  }
+
+  .cover-pillar-val {
+    font-family: var(--font-serif);
+    font-size: 1.18rem;
+    font-weight: 700;
+    color: #0E172A;
+    margin: 3px 0 2px;
+    line-height: 1.15;
+  }
+
+  .cover-pillar-sub {
+    font-size: 0.68rem;
+    color: #4F453B;
+  }
+
+  .cover-cert-card {
+    border: 1px solid #D4BC8B;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #FFFFFF !important;
+    margin-bottom: 14px;
+  }
+
+  .cover-cert-title {
+    padding: 7px 14px;
+    background: #F4E9D2 !important;
+    border-bottom: 1.5px solid #C89F48;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #0E172A;
+    text-align: center;
+  }
+
+  .cover-cert-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0;
+    padding: 10px 16px;
+    gap: 9px 22px;
+  }
+
+  .cover-cert-grid > div {
+    border-bottom: 1px dotted #E2D4B7;
+    padding-bottom: 5px;
+  }
+
+  .cover-cert-grid dt {
+    font-size: 0.64rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #7B581C;
+  }
+
+  .cover-cert-grid dd {
+    margin: 2px 0 0;
+    font-size: 0.81rem;
+    font-weight: 600;
+    color: #161A24;
+  }
+
+  .cover-colophon {
+    text-align: center;
+    padding-top: 10px;
+    border-top: 1px solid #DFBA69;
+  }
+
+  .cover-authority {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 0.92rem;
+    color: #3A322A;
+    margin-bottom: 3px;
+  }
+
+  .cover-date-row {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    font-size: 0.72rem;
+    color: #6B5E50;
+  }
+
+  /* ========================================================================
+     Personalized Cover Page 2 — Executive Profile & Table of Contents
+     ======================================================================== */
+  .print-cover-page--toc {
+    justify-content: space-between;
+    padding: 4px 2px;
+  }
+
+  .toc-top-bar {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+    border-bottom: 2px solid #B58C3B;
+    font-size: 0.78rem;
+    color: #4E4337;
+  }
+
+  .toc-top-brand strong {
+    font-family: var(--font-serif);
+    font-size: 0.95rem;
+    letter-spacing: 0.14em;
+    color: #0E172A;
+  }
+
+  .toc-top-native {
+    font-weight: 600;
+    color: #7B581C;
+  }
+
+  .cover-section-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #8A651E;
+    margin-bottom: 3px;
+  }
+
+  .cover-section-title {
+    font-family: var(--font-serif);
+    font-size: 1.48rem !important;
+    font-weight: 700;
+    color: #0E172A !important;
+    margin: 0 0 10px;
+  }
+
+  .exec-profile-section {
+    margin-bottom: 16px;
+  }
+
+  .exec-highlights-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .exec-card {
+    padding: 10px 12px;
+    background: #FAF6ED !important;
+    border: 1px solid #DFCFAF;
+    border-left: 3.5px solid #B58C3B;
+    border-radius: 4px;
+  }
+
+  .exec-card-label {
+    font-size: 0.64rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #7B581C;
+  }
+
+  .exec-card-headline {
+    font-family: var(--font-serif);
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: #0E172A;
+    margin: 2px 0 4px;
+  }
+
+  .exec-card-body {
+    margin: 0;
+    font-size: 0.76rem;
+    line-height: 1.45;
+    color: #362E27;
+  }
+
+  .toc-section {
+    flex: 1;
+    margin-bottom: 12px;
+  }
+
+  .toc-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid #D4BC8B;
+  }
+
+  .toc-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 7px 4px;
+    border-bottom: 1px solid #E8DEC8;
+  }
+
+  .toc-roman {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 22px;
+    border-radius: 3px;
+    background: #F4E9D2 !important;
+    border: 1px solid #D4BC8B;
+    font-family: var(--font-serif);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #0E172A;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .toc-item-title {
+    font-family: var(--font-serif);
+    font-size: 1.04rem;
+    font-weight: 700;
+    color: #0E172A;
+    line-height: 1.15;
+  }
+
+  .toc-item-desc {
+    font-size: 0.73rem;
+    color: #4E443B;
+    margin-top: 1px;
+    line-height: 1.38;
+  }
+
+  .toc-methodology {
+    padding: 10px 13px;
+    background: #F6F2E8 !important;
+    border: 1px solid #DFCFAF;
+    border-radius: 4px;
+    font-size: 0.72rem;
+    line-height: 1.48;
+    color: #463D34;
+  }
+
   .summary-ribbon,
   .karaka-box,
   .pillar-card,
@@ -3157,6 +3611,7 @@ button, input, select {
   }
 }
 
+.print-cover,
 .print-banner {
   display: none;
 }
