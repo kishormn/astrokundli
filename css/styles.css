@@ -3392,6 +3392,8 @@ button, input, select {
     background: #FFFFFF !important;
     background-image: none !important;
     color: #1A1410 !important;
+    min-height: auto !important;
+    height: auto !important;
   }
   h1, h2, h3, h4,
   .shadbala-chart-head h3,
@@ -3477,7 +3479,7 @@ button, input, select {
     print-color-adjust: exact !important;
   }
   @page {
-    margin: 12mm 14mm;
+    margin: 10mm 12mm;
   }
   .main-content {
     padding: 0 !important;
@@ -3486,10 +3488,34 @@ button, input, select {
     max-width: 100% !important;
     padding: 0 !important;
   }
+  /* Always keep Summary Ribbon as a compact 4-column horizontal row in print (overrides mobile 1-col stack) */
+  .summary-ribbon {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    margin-bottom: 10px !important;
+  }
+  .summary-cell {
+    padding: 8px 10px !important;
+    border-right: 1px solid #E6DDD0 !important;
+    border-bottom: none !important;
+  }
+  .summary-cell:last-child {
+    border-right: none !important;
+  }
+  .summary-label {
+    font-size: 0.64rem !important;
+    margin-bottom: 2px !important;
+  }
+  .summary-value {
+    font-size: 1.05rem !important;
+  }
+  .summary-meta {
+    font-size: 0.7rem !important;
+  }
   .charts-grid:not(.mode-single) {
     display: grid !important;
-    grid-template-columns: repeat(2, 1fr) !important;
-    gap: 18px !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 14px !important;
   }
   .charts-grid.mode-single {
     display: flex !important;
@@ -3500,9 +3526,16 @@ button, input, select {
   }
   .print-banner {
     display: block !important;
-    margin-bottom: 16px;
-    padding-bottom: 10px;
+    margin-bottom: 10px !important;
+    padding-bottom: 8px !important;
     border-bottom: 2px solid #B58C3B;
+  }
+  .print-banner h1 {
+    font-size: 1.38rem !important;
+    margin-bottom: 2px !important;
+  }
+  .print-banner p {
+    font-size: 0.76rem !important;
   }
   .print-section-eyebrow,
   body.print-mode-full #subpage-shell .page-view[data-print-section]::before {
@@ -3519,7 +3552,7 @@ button, input, select {
     content: attr(data-print-section);
   }
 
-  /* Mode 1A: Print Only Active Chart (respects active D-1/D-9/Chandra/D-10 & North/South/Both) */
+  /* Mode 1A: Print Only Active Chart — guaranteed crisp 1-page fit on mobile & desktop */
   body.print-mode-chart .print-cover,
   body.print-mode-chart .print-vargas {
     display: none !important;
@@ -3530,6 +3563,37 @@ button, input, select {
   body.print-mode-chart #subpage-shell,
   body.print-mode-chart .subpage-shell {
     display: none !important;
+  }
+  body.print-mode-chart .charts-stage {
+    padding: 12px 14px !important;
+    margin-bottom: 0 !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+  body.print-mode-chart .chart-header {
+    margin-bottom: 6px !important;
+  }
+  body.print-mode-chart .chart-title-wrap h3 {
+    font-size: 1.04rem !important;
+  }
+  body.print-mode-chart .chart-subtitle {
+    font-size: 0.7rem !important;
+  }
+  body.print-mode-chart .charts-grid:not(.mode-single) .chart-svg-frame {
+    max-width: 280px !important;
+  }
+  body.print-mode-chart .charts-grid.mode-single .chart-column,
+  body.print-mode-chart .charts-grid.mode-single .chart-header {
+    max-width: 390px !important;
+  }
+  body.print-mode-chart .charts-grid.mode-single .chart-svg-frame {
+    max-width: 380px !important;
+  }
+  body.print-mode-chart .chart-legend {
+    margin-top: 10px !important;
+    padding-top: 7px !important;
+    gap: 6px !important;
+    font-size: 0.7rem !important;
   }
 
   /* Mode 1B: Print Only Active Subpage (when triggered from a report tab like Shadbala, Dasha, etc.) */
@@ -3561,12 +3625,6 @@ button, input, select {
   body.print-mode-full #subpage-shell .page-view {
     display: block !important;
   }
-  body.print-mode-full .summary-ribbon {
-    margin-bottom: 12px !important;
-  }
-  body.print-mode-full .summary-cell {
-    padding: 9px 12px !important;
-  }
   body.print-mode-full #subpage-shell .page-view {
     margin-top: 0;
     break-before: page;
@@ -3581,7 +3639,7 @@ button, input, select {
      ======================================================================== */
   .print-cover-page {
     box-sizing: border-box;
-    min-height: 234mm;
+    min-height: 220mm;
     break-after: page;
     page-break-after: always;
     display: flex;
